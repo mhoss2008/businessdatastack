@@ -19,6 +19,23 @@ const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', n
   <div class="brandvars" style={`--pa:${p.brand.accent};--pd:${p.brand.deep};--pt:${p.brand.tint}`}>
   <ProductHero p={p} />
 
+  {p.callout && (
+    <section class="callout" aria-labelledby="callout-h">
+      <div class="wrap cgrid">
+        <div>
+          <p class="ceyebrow">{p.callout.eyebrow}</p>
+          <h2 id="callout-h">{p.callout.title}</h2>
+          <p class="lede">{p.callout.text}</p>
+        </div>
+        <div class="ccard">
+          <ul>{p.callout.points.map((t) => <li>{t}</li>)}</ul>
+          <a class="btn primary" href="#early-access" data-cta={`${p.slug}-callout`} data-prefill={p.callout.prefill}>{p.callout.cta}</a>
+          <p class="small muted" style="margin:10px 0 0">{p.callout.note}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Interactive product: the working app, right after the hero -->
   <section class="appsec" id="app">
     <div class="wrap">
@@ -103,7 +120,22 @@ const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', n
   </section>
   </div>
 </Base>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-prefill]').forEach((a) => a.addEventListener('click', () => {
+    const t = document.querySelector<HTMLTextAreaElement>('#early-access textarea[name="challenge"]');
+    if (t && !t.value.trim()) t.value = a.dataset.prefill || '';
+    setTimeout(() => document.querySelector<HTMLInputElement>('#early-access input:not([type=hidden])')?.focus({ preventScroll: true }), 400);
+  }));
+</script>
+
 <style>
+  .callout { background: var(--pt); padding-block: 48px; border-bottom: 1px solid color-mix(in srgb, var(--pa) 25%, transparent); }
+  .cgrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: center; }
+  .ceyebrow { font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--pd); margin: 0 0 8px; }
+  .callout h2 { margin-bottom: 12px; }
+  .ccard { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px -18px rgba(15, 23, 42, .35); border-top: 4px solid var(--pa); }
+  .ccard ul { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 8px; }
+  @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; gap: 20px; } }
   .appsec { background: linear-gradient(180deg, var(--pd), #0B1B33); padding-block: 56px 64px; }
   .apphead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
   .apphead h2 { color: #fff; margin-bottom: 6px; }

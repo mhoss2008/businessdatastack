@@ -187,22 +187,107 @@ function afterBuilder() {
   $('#badd').addEventListener('click', () => { const s = S.get(); s.urls = s.urls.trim() + '\n' + $<HTMLTextAreaElement>('#bo').value; S.set(s); toast('Added to the UTM checker.'); });
 }
 
+/* -------------------------------------------- spend: manual or NetSuite GL by segment */
+type GL = { date: string; doc: string; account: string; name: string; memo: string; amount: number; segment: string };
+type NS = { mode: 'manual' | 'netsuite'; field: string; from: string; to: string; period: string; gl: GL[]; map: Record<string, string>; pulled: string; src: string };
+const SAMPLE_GL: GL[] = [
+  { date: '2026-11-03', doc: 'VB-20931', account: '6100 Advertising - Digital', name: 'Meta Platforms', memo: 'Meta ads Nov', amount: 7200, segment: 'Paid Social' },
+  { date: '2026-11-04', doc: 'VB-20937', account: '6100 Advertising - Digital', name: 'LinkedIn', memo: 'LinkedIn sponsored content', amount: 4800, segment: 'Paid Social' },
+  { date: '2026-11-05', doc: 'VB-20944', account: '6100 Advertising - Digital', name: 'Google', memo: 'Google Ads Nov', amount: 9500, segment: 'Paid Search' },
+  { date: '2026-11-10', doc: 'VB-20990', account: '6110 Marketing Software', name: 'Mailchimp', memo: 'Email platform', amount: 400, segment: 'Email' },
+  { date: '2026-11-14', doc: 'VB-21012', account: '6130 Agency Fees', name: 'Brightline Marketing', memo: 'Paid social management fee', amount: 3000, segment: 'Paid Social' },
+  { date: '2026-11-18', doc: 'VB-21055', account: '6120 Events', name: 'Expo Partners', memo: 'Trade show booth', amount: 6000, segment: 'Events' },
+  { date: '2026-11-21', doc: 'VB-21080', account: '6100 Advertising - Digital', name: 'Meta Platforms', memo: 'Retargeting top-up', amount: 2500, segment: '' },
+  { date: '2026-11-25', doc: 'JE-4410', account: '6110 Marketing Software', name: 'HubSpot', memo: 'Marketing hub', amount: 1800, segment: 'Brand / overhead' },
+  { date: '2026-11-30', doc: 'JE-4421', account: '6000 Salaries - Marketing', name: 'Payroll', memo: 'Nov payroll accrual', amount: 41000, segment: '' },
+];
+const EXCLUDE = '— Not channel spend (exclude)';
+const UNTAGGED = '(no segment)';
+const nsDefault = (): NS => ({ mode: 'manual', field: 'cseg_mkt_channel', from: '6100', to: '6199', period: 'Nov 2026', gl: [], map: {}, pulled: '', src: '' });
+const nsOf = (s: State): NS => ((s as any).ns ??= nsDefault());
+const acctNo = (a: string) => (a.match(/\d{3,}/)?.[0] ?? '');
+const inRange = (n: NS, g: GL) => { const a = acctNo(g.account); return !!a && a >= n.from && a <= n.to; };
+function autoMap(n: NS, chans: string[]) {
+  for (const seg of new Set(n.gl.filter((g) => inRange(n, g)).map((g) => g.segment || UNTAGGED))) {
+    if (n.map[seg] !== undefined) continue;
+    const hit = chans.find((c) => c.toLowerCase() === seg.toLowerCase());
+    n.map[seg] = hit ?? (seg === UNTAGGED ? '' : /overhead|brand|general/i.test(seg) ? EXCLUDE : seg);
+  }
+}
+function applyGl(s: State) {
+  const n = nsOf(s); const spend: Record<string, number> = {};
+  for (const g of n.gl.filter((g) => inRange(n, g))) { const ch = n.map[g.segment || UNTAGGED]; if (ch && ch !== EXCLUDE) spend[ch] = (spend[ch] ?? 0) + g.amount; }
+  for (const c of Object.keys(s.spend)) if (!(c in spend)) spend[c] = 0;
+  s.spend = spend;
+}
+function pullGl(s: State, gl: GL[], src: string) {
+  const n = nsOf(s); n.gl = gl; n.map = {}; n.mode = 'netsuite'; n.pulled = new Date().toISOString(); n.src = src;
+  autoMap(n, [...new Set(s.leads.map(channelOf))]); applyGl(s);
+}
+function glFromCsv(rows: Record<string, string>[]): GL[] {
+  const pick = (r: Record<string, string>, ...ks: string[]) => { for (const k of ks) { const hit = Object.keys(r).find((x) => x === k || x.includes(k)); if (hit && r[hit] !== '') return r[hit]; } return ''; };
+  return rows.map((r) => ({
+    date: pick(r, 'date', 'trandate'), doc: pick(r, 'document', 'tranid', 'number'), account: pick(r, 'account'), name: pick(r, 'name', 'vendor', 'entity'), memo: pick(r, 'memo', 'description'),
+    amount: +(pick(r, 'amount', 'debit', 'net_amount').replace(/[$,()\s]/g, '')) || 0, segment: pick(r, 'segment', 'cseg', 'channel', 'marketing'),
+  })).filter((g) => g.account && g.amount);
+}
+const suiteql = (n: NS) => `SELECT t.trandate, t.tranid, a.acctnumber, BUILTIN.DF(t.entity) AS name, tl.memo,
+       BUILTIN.DF(tl.${n.field}) AS segment, tal.amount
+FROM transactionaccountingline tal
+JOIN transaction t      ON t.id = tal.transaction
+JOIN transactionline tl ON tl.transaction = tal.transaction AND tl.id = tal.transactionline
+JOIN account a          ON a.id = tal.account
+WHERE t.posting = 'T'
+  AND a.acctnumber BETWEEN '${n.from}' AND '${n.to}'
+  AND t.postingperiod = (SELECT id FROM accountingperiod WHERE periodname = '${n.period}')`;
+
 function vSpend() {
-  const s = S.get();
-  const chans = [...new Set([...Object.keys(s.spend), ...s.leads.map(channelOf)])];
+  const s = S.get(); const n = nsOf(s);
+  const leadChans = [...new Set(s.leads.map(channelOf))];
+  const chans = [...new Set([...Object.keys(s.spend), ...leadChans])];
+  const ns = n.mode === 'netsuite' && n.gl.length;
+  const lines = ns ? n.gl.filter((g) => inRange(n, g)) : [];
   const rows = chans.map((c) => {
     const ls = s.leads.filter((l) => channelOf(l) === c);
     const opps = ls.filter((l) => /true|yes|1/i.test(l.converted || ''));
     const pipe = opps.reduce((a, l) => a + (+l.opportunity_amount || 0), 0);
     const sp = s.spend[c] ?? 0;
-    return { c, sp, leads: ls.length, opps: opps.length, pipe, cpl: ls.length ? sp / ls.length : NaN, cpo: opps.length ? sp / opps.length : NaN, flag: sp > 0 && !ls.length ? 'Spend with no leads' : /organic/i.test(c) && ls.some((l) => l.gclid || l.li_fat_id) ? 'Includes paid clicks' : '' };
+    const gl = lines.filter((g) => n.map[g.segment || UNTAGGED] === c).length;
+    return { c, sp, gl, leads: ls.length, opps: opps.length, pipe, cpl: ls.length ? sp / ls.length : NaN, cpo: opps.length ? sp / opps.length : NaN, flag: sp > 0 && !ls.length ? 'Spend with no leads' : /organic/i.test(c) && ls.some((l) => l.gclid || l.li_fat_id) ? 'Includes paid clicks' : '' };
   });
   const tot = rows.reduce((a, r) => ({ sp: a.sp + r.sp, leads: a.leads + r.leads, pipe: a.pipe + r.pipe }), { sp: 0, leads: 0, pipe: 0 });
-  return `<h2>Spend reconciliation</h2><p class="sub">Enter last month's spend per channel. Cost per lead and per opportunity use the lead data, so channels with broken tracking show up as expensive or empty.</p>
-  ${kpis([[money(tot.sp, 0), 'total spend'], [fmt(tot.leads), 'leads'], [money(tot.sp / Math.max(1, tot.leads), 0), 'blended cost per lead'], [money(tot.pipe, 0), 'pipeline']])}
-  ${table([{ k: 'c', h: 'Channel (lead source)' }, { k: 'sp', h: 'Spend', r: (r) => `<input type="number" min="0" step="100" value="${r.sp}" data-sp="${esc(r.c)}" aria-label="Spend for ${esc(r.c)}" style="width:120px">` }, { k: 'leads', h: 'Leads', num: true }, { k: 'opps', h: 'Opportunities', num: true }, { k: 'pipe', h: 'Pipeline', num: true, r: (r) => money(r.pipe, 0) }, { k: 'cpl', h: 'Cost per lead', num: true, r: (r) => money(r.cpl, 0) }, { k: 'cpo', h: 'Cost per opp', num: true, r: (r) => money(r.cpo, 0) }, { k: 'flag', h: 'Check', r: (r) => (r.flag ? chip(r.flag, 'warn') : '') }], rows)}`;
+  const untagged = lines.filter((g) => !n.map[g.segment || UNTAGGED]);
+  const segs = [...new Set(lines.map((g) => g.segment || UNTAGGED))];
+  const excluded = lines.filter((g) => n.map[g.segment || UNTAGGED] === EXCLUDE).reduce((a, g) => a + g.amount, 0);
+  const opt = (sel: string) => [...new Set([...leadChans, ...segs.filter((x) => x !== UNTAGGED)])].map((c) => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('') + `<option ${sel === EXCLUDE ? 'selected' : ''}>${esc(EXCLUDE)}</option>`;
+  return `<h2>Spend reconciliation</h2><p class="sub">Spend per channel against the leads, opportunities and pipeline each channel produced. Enter spend by hand, or pull actual costs from the NetSuite general ledger using the channel segment on each line.</p>
+  <div class="box"><div class="flex"><b>Spend source</b><button class="b ${n.mode === 'manual' ? '' : 'g'}" data-mode="manual">Enter by hand</button><button class="b ${n.mode === 'netsuite' ? '' : 'g'}" data-mode="netsuite">NetSuite GL by segment</button><span class="spacer"></span>${ns ? `<span class="hint">${esc(n.src)} · ${fmt(lines.length)} GL lines · ${esc(n.period)}</span>` : ''}</div>
+  ${n.mode === 'netsuite' ? `<div class="row" style="margin-top:12px"><label class="fld col">Channel segment field<input id="nsf" value="${esc(n.field)}"></label><label class="fld col">Accounts from<input id="nsa" value="${esc(n.from)}"></label><label class="fld col">to<input id="nsb" value="${esc(n.to)}"></label><label class="fld col">Period<input id="nsp" value="${esc(n.period)}"></label></div>
+  <div class="flex" style="margin-top:12px"><button class="b" id="nspull">Pull from NetSuite</button><label class="file"><input type="file" id="nsfile" accept=".csv,text/csv">Load a saved search export</label><span class="hint">Columns: date, account, amount, and the segment (plus document, name, memo if you have them).</span></div>
+  <details class="help" style="margin:12px 0 0"><summary>How the pull works</summary><p>Each GL line in the account range is grouped by the value of its channel segment (a NetSuite custom segment such as Marketing Channel). In this early-access app, “Pull from NetSuite” loads a sample ledger; the production version runs this SuiteQL against your account through a token-based integration:</p><pre class="code">${esc(suiteql(n))}</pre></details>` : ''}
+  </div>
+  ${kpis([[money(tot.sp, 0), ns ? 'spend from NetSuite' : 'total spend'], [fmt(tot.leads), 'leads'], [money(tot.sp / Math.max(1, tot.leads), 0), 'blended cost per lead'], [money(tot.pipe, 0), 'pipeline'], ...(ns ? [[money(untagged.reduce((a, g) => a + g.amount, 0), 0), `untagged spend on ${untagged.length} line${untagged.length === 1 ? '' : 's'}`, untagged.length ? 'warn' : 'ok'] as [string, string, string]] : [])])}
+  ${table([{ k: 'c', h: 'Channel (lead source)' }, { k: 'sp', h: 'Spend', r: (r) => (ns ? `${money(r.sp, 0)}<br><span class="hint">${r.gl} GL line${r.gl === 1 ? '' : 's'}</span>` : `<input type="number" min="0" step="100" value="${r.sp}" data-sp="${esc(r.c)}" aria-label="Spend for ${esc(r.c)}" style="width:120px">`) }, { k: 'leads', h: 'Leads', num: true }, { k: 'opps', h: 'Opportunities', num: true }, { k: 'pipe', h: 'Pipeline', num: true, r: (r) => money(r.pipe, 0) }, { k: 'cpl', h: 'Cost per lead', num: true, r: (r) => money(r.cpl, 0) }, { k: 'cpo', h: 'Cost per opp', num: true, r: (r) => money(r.cpo, 0) }, { k: 'flag', h: 'Check', r: (r) => (r.flag ? chip(r.flag, 'warn') : '') }], rows)}
+  ${ns ? `<div class="row" style="margin-top:14px"><div class="col box"><h3 style="margin-top:0">Segment to channel</h3><p class="hint" style="margin-top:0">Segment values that match a lead source are mapped automatically. Map the rest, or exclude overhead.</p>
+    ${table([{ k: 'seg', h: 'Segment value', r: (r) => (r.seg === UNTAGGED ? chip('No segment on the line', 'warn') : esc(r.seg)) }, { k: 'amt', h: 'Amount', num: true, r: (r) => money(r.amt, 0) }, { k: 'to', h: 'Counts as', r: (r) => `<select data-seg="${esc(r.seg)}" aria-label="Channel for ${esc(r.seg)}"><option value="">${r.seg === UNTAGGED ? 'Unassigned (fix in NetSuite)' : 'Unassigned'}</option>${opt(n.map[r.seg])}</select>` }], segs.map((seg) => ({ seg, amt: lines.filter((g) => (g.segment || UNTAGGED) === seg).reduce((a, g) => a + g.amount, 0) })))}
+    ${excluded ? `<p class="hint">${money(excluded, 0)} excluded as not channel spend.</p>` : ''}</div>
+  <div class="col box"><h3 style="margin-top:0">GL lines</h3>${table([{ k: 'doc', h: 'Document', r: (g: GL) => `${esc(g.doc)}<br><span class="hint">${esc(g.date)}</span>` }, { k: 'account', h: 'Account', r: (g: GL) => `${esc(g.account)}<br><span class="hint">${esc(g.name)} · ${esc(g.memo)}</span>` }, { k: 'segment', h: 'Segment', r: (g: GL) => (g.segment ? esc(g.segment) : chip('Missing', 'bad')) }, { k: 'amount', h: 'Amount', num: true, r: (g: GL) => money(g.amount, 0) }], lines)}
+    ${n.gl.length > lines.length ? `<p class="hint">${n.gl.length - lines.length} line${n.gl.length - lines.length === 1 ? '' : 's'} outside accounts ${esc(n.from)}–${esc(n.to)} left out.</p>` : ''}
+    <button class="b g" id="nsdl">Download GL lines with channel</button></div></div>` : ''}`;
 }
-function afterSpend() { $$<HTMLInputElement>('[data-sp]').forEach((i) => i.addEventListener('change', () => { const s = S.get(); s.spend[i.dataset.sp!] = +i.value || 0; S.set(s); app.refresh(); })); }
+function afterSpend() {
+  $$<HTMLInputElement>('[data-sp]').forEach((i) => i.addEventListener('change', () => { const s = S.get(); s.spend[i.dataset.sp!] = +i.value || 0; S.set(s); app.refresh(); }));
+  $$('[data-mode]').forEach((b) => b.addEventListener('click', () => { const s = S.get(); nsOf(s).mode = b.dataset.mode as NS['mode']; if (nsOf(s).mode === 'netsuite' && nsOf(s).gl.length) applyGl(s); S.set(s); app.refresh(); }));
+  const save = () => { const s = S.get(); const n = nsOf(s); n.field = $<HTMLInputElement>('#nsf').value.trim() || n.field; n.from = $<HTMLInputElement>('#nsa').value.trim(); n.to = $<HTMLInputElement>('#nsb').value.trim(); n.period = $<HTMLInputElement>('#nsp').value.trim(); if (n.gl.length) { autoMap(n, [...new Set(s.leads.map(channelOf))]); applyGl(s); } S.set(s); app.refresh(); };
+  ['#nsf', '#nsa', '#nsb', '#nsp'].forEach((id) => document.querySelector(id)?.addEventListener('change', save));
+  document.querySelector('#nspull')?.addEventListener('click', () => { const s = S.get(); pullGl(s, structuredClone(SAMPLE_GL), 'Sample NetSuite ledger'); S.set(s); app.track('netsuite_pull'); toast(`Pulled ${SAMPLE_GL.length} GL lines from NetSuite (sample).`); app.refresh(); });
+  document.querySelector<HTMLInputElement>('#nsfile')?.addEventListener('change', async (e) => {
+    try { const gl = glFromCsv(parseCSV(await readFile(e.target as HTMLInputElement))); if (!gl.length) throw new Error('No GL lines found. The file needs account and amount columns.'); const s = S.get(); pullGl(s, gl, (e.target as HTMLInputElement).files?.[0]?.name ?? 'Saved search export'); S.set(s); toast(`Loaded ${gl.length} GL lines.`); app.refresh(); }
+    catch (err: any) { toast(err.message || 'Could not read that file.'); }
+  });
+  $$<HTMLSelectElement>('[data-seg]').forEach((sel) => sel.addEventListener('change', () => { const s = S.get(); nsOf(s).map[sel.dataset.seg!] = sel.value; applyGl(s); S.set(s); app.refresh(); }));
+  document.querySelector('#nsdl')?.addEventListener('click', () => { const s = S.get(); const n = nsOf(s); download('netsuite-marketing-spend.csv', toCSV(n.gl.filter((g) => inRange(n, g)).map((g) => ({ ...g, channel: n.map[g.segment || UNTAGGED] || 'Unassigned' })))); });
+}
 
 const app = mountApp({
   product: 'revenue-assurance',

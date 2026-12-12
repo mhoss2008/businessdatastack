@@ -53,6 +53,11 @@ BEATS = {
         ('budgets', '', '#app-main .tw', 'See which budgets run out before the work is done.'),
         ('approvals', '', '#app-main .box', 'Follow-on POs are drafted and routed to the right reviewer.'),
     ],
+    'automated-contracts': [
+        ('portal', "document.querySelector('[data-redline=\"payment\"]').click(); const t=document.querySelector('[data-edit=\"payment\"]'); t.value='Customer pays each invoice within 45 days of the invoice date. Fees are billed annually in advance.'; t.dispatchEvent(new Event('input'));", '#app-main .clause.changed', 'Customers and vendors fill in details and redline in a portal.'),
+        ('legal', '', '#app-main .redline', 'Every change reaches legal as a redline: accept, reject or counter.'),
+        ('licenses', '', '#app-main .tw', 'Licenses and prices are extracted from the signed contract.'),
+    ],
 }
 
 def capture(pg, base, slug):

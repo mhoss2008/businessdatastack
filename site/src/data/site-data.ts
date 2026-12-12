@@ -33,6 +33,7 @@ export const FIXES: { finding: string; fix: string; href: string; kind: 'Product
   { finding: 'Labor cost is not connected to work delivered', fix: 'Workforce Analytics', href: '/products/workforce-analytics/', kind: 'Product' },
   { finding: 'Month-end close takes a week or more', fix: '3-Day Close', href: '/products/three-day-close/', kind: 'Product' },
   { finding: 'POs run out mid-project and invoices go on hold', fix: 'Modern AP', href: '/products/modern-ap/', kind: 'Product' },
+  { finding: 'Renewals and license counts are buried in signed PDFs', fix: 'Automated Contracts', href: '/products/automated-contracts/', kind: 'Product' },
   { finding: 'The ERP no longer fits how the business runs', fix: 'ERP modernization', href: '/consulting/#erp', kind: 'Consulting' },
   { finding: 'Salesforce is cluttered, slow to change or poorly integrated', fix: 'Salesforce and CRM', href: '/consulting/#salesforce', kind: 'Consulting' },
   { finding: 'Teams disagree on the numbers', fix: 'Data and analytics', href: '/consulting/#data', kind: 'Consulting' },

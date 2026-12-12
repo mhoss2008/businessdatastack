@@ -20,6 +20,8 @@ export type Product = {
   video: string;
   /** Product identity. Rules in site/BRAND.md. */
   brand: { accent: string; deep: string; tint: string; glyph: string };
+  /** Optional call-out band shown right after the hero. */
+  callout?: { eyebrow: string; title: string; text: string; points: string[]; cta: string; note: string; prefill: string };
 };
 
 export const GLYPHS = {
@@ -29,6 +31,7 @@ export const GLYPHS = {
   bars: 'M5 20v-5M11 20v-9M17 20V5M3 21h18',
   calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',
   receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
+  contract: 'M7 3h7l5 5v13H7zM14 3v5h5M10 12h6M10 15h6M10 18l1.5-1.5 1.5 1.5 1.5-1.5',
 };
 
 const commonFaq = [
@@ -122,6 +125,15 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'revenue-assurance', appView: 'report', screenshot: '/screens/revenue-assurance.webp', video: '/video/revenue-assurance.mp4', brand: { accent: '#F97316', deep: '#4A1D0A', tint: '#FFEDD5', glyph: GLYPHS.funnel }, order: 3,
+    callout: {
+      eyebrow: 'Audience check',
+      title: 'Are you targeting your audience correctly?',
+      text: 'Leads in nurture already know you. It is easy to forget to feed them back into paid campaigns as targeted audiences, so budget goes to cold traffic while warm leads go quiet. We check whether your nurture, MQL and closed-lost segments flow from the CRM into your ad platforms, and how many valuable leads are left out.',
+      points: ['Nurture and closed-lost leads synced to Google, LinkedIn and Meta audiences', 'Current customers excluded from prospecting spend', 'Audience lists refreshed automatically, not exported by hand'],
+      cta: 'Sign up for a free demo',
+      note: 'See if you’re missing valuable leads.',
+      prefill: 'Free demo: check whether our nurture leads are being fed back into paid campaigns as targeted audiences.',
+    },
     name: 'Revenue Funnel Assurance',
     short: 'Pressure-tests the tracking, routing and attribution behind your revenue numbers.',
     headline: 'Don’t just measure your revenue funnel. Pressure-test it.',
@@ -132,7 +144,7 @@ export const PRODUCTS: Product[] = [
       'Missing UTMs, broken pixels, failed integrations and wrong CRM attribution can distort performance and investment decisions. Most organizations report on their funnel without ever testing it.',
     ],
     solution: 'An independent audit and continuous testing platform that verifies the whole lead generation and revenue attribution chain, from ad click to closed revenue.',
-    capabilities: ['Marketing channel discovery', 'UTM coverage and consistency audits', 'Tracking pixel verification', 'Website conversion event testing', 'Synthetic lead generation', 'End-to-end lead tracing', 'Marketing automation integration testing', 'CRM lead routing verification', 'Campaign attribution validation', 'Opportunity attribution verification', 'Lead leakage detection', 'Duplicate record identification', 'Marketing spend reconciliation', 'Continuous funnel monitoring', 'Executive assurance reports'],
+    capabilities: ['Marketing channel discovery', 'UTM coverage and consistency audits', 'Tracking pixel verification', 'Website conversion event testing', 'Synthetic lead generation', 'End-to-end lead tracing', 'Marketing automation integration testing', 'CRM lead routing verification', 'Campaign attribution validation', 'Opportunity attribution verification', 'Lead leakage detection', 'Duplicate record identification', 'Marketing spend reconciliation, with costs pulled from the NetSuite GL by channel segment', 'Audience sync check: nurture leads fed back into paid campaigns', 'Continuous funnel monitoring', 'Executive assurance reports'],
     how: [
       { title: 'Map', text: 'Discover every channel, form, integration and report in the funnel.' },
       { title: 'Test', text: 'Send clearly labeled synthetic leads through each path and trace them end to end.' },
@@ -144,7 +156,7 @@ export const PRODUCTS: Product[] = [
       { title: 'After a website or CRM change', text: 'Confirm forms still reach Salesforce and attribution still works.' },
       { title: 'Due diligence', text: 'Give investors and operating partners an independent view of funnel integrity.' },
     ],
-    integrations: ['Google Ads and Google Analytics', 'LinkedIn Ads', 'Meta Ads', 'HubSpot and Marketo', 'Salesforce', 'Website form tools'],
+    integrations: ['Google Ads and Google Analytics', 'LinkedIn Ads', 'Meta Ads', 'HubSpot and Marketo', 'Salesforce', 'Website form tools', 'NetSuite'],
     benefits: [
       { title: 'Numbers you can defend', text: 'Know which parts of the funnel are measured correctly and which are not.' },
       { title: 'Recovered leads', text: 'Find leads that never reached sales, and fix the path they fell through.' },
@@ -282,6 +294,48 @@ export const PRODUCTS: Product[] = [
       { label: 'PO-1042 Contract engineering', value: 'Runs out in 12 days', tone: 'flag' },
       { label: 'Follow-on PO drafted', value: '$38,800', tone: 'plain' },
       { label: 'Routed to', value: 'Engineering director', tone: 'fixed' },
+    ],
+  },
+  {
+    slug: 'automated-contracts', appView: 'legal', screenshot: '/screens/automated-contracts.webp', video: '/video/automated-contracts.mp4', brand: { accent: '#D946EF', deep: '#3B0A45', tint: '#FAE8FF', glyph: GLYPHS.contract }, order: 7,
+    name: 'Automated Contracts',
+    short: 'Contract requests, a counterparty portal with redlining, legal routing, renewals and a license ledger extracted from the signed paper.',
+    headline: 'Contracts that collect, negotiate and renew themselves.',
+    subhead: 'Create a contract request in minutes. Customers and vendors fill in what you need and redline in a portal. Changes route to legal, renewals draft themselves, and every license and price is extracted from the signed contract.',
+    value: 'Faster signatures, no missed renewals, and license costs that match the paper.',
+    problem: [
+      'Contracts live in email threads and shared drives. Sales and procurement chase counterparties for signer details and PO numbers, redlines arrive as Word attachments, and legal reviews them without context.',
+      'Once signed, the terms disappear into a PDF. Notice deadlines pass, renewals happen at whatever price the other side sends, and nobody knows how many licenses you pay for versus use.',
+    ],
+    solution: 'A contract workspace that drafts from your templates, sends a secure portal to the customer or vendor to collect information and suggested changes, routes every redline to legal with finance copied on commercial terms, and extracts terms, dates and license lines from the signed contract into a ledger that drives renewals and license additions.',
+    capabilities: ['Contract requests from standard templates', 'Counterparty portal to collect signer, billing, PO and tax details', 'Clause-by-clause redlining in the portal', 'Redlines routed to legal, finance copied on fees and payment', 'Accept, reject or counter each change, with rounds tracked', 'Term, renewal, notice, price cap and payment terms extracted from the contract', 'License ledger with quantity, unit price, annual cost and usage', 'License additions at contracted pricing, prorated to the term end', 'Renewal monitor drafts renewals before notice deadlines', 'True-ups for customers, right-sizing for vendors', 'E-signature and CRM/ERP sync in production', 'Complete activity history'],
+    how: [
+      { title: 'Request', text: 'Describe the deal once. The contract is drafted from your template.' },
+      { title: 'Collect', text: 'The counterparty fills in what you asked for and redlines in a portal.' },
+      { title: 'Review', text: 'Legal accepts, rejects or counters each change; finance sees commercial terms.' },
+      { title: 'Manage', text: 'Signed terms and licenses are extracted, and renewals and add-ons run from them.' },
+    ],
+    useCases: [
+      { title: 'SaaS sales contracts', text: 'Order forms with seat counts, true-ups and capped renewal pricing.' },
+      { title: 'Software vendor management', text: 'See every license you pay for, what is used, and right-size at renewal.' },
+      { title: 'Procurement and legal', text: 'One queue for every redline, with history and routing rules.' },
+    ],
+    integrations: ['Salesforce', 'NetSuite', 'Acumatica', 'DocuSign and Adobe Sign', 'Microsoft Word and PDF', 'Okta and Entra ID (seat usage)', 'Slack and Microsoft Teams'],
+    benefits: [
+      { title: 'Days off every signature', text: 'Counterparties give you everything you need in one pass, in a portal.' },
+      { title: 'No missed renewals', text: 'Notice deadlines are tracked from the contract, and renewals are drafted in time.' },
+      { title: 'License costs you can trust', text: 'Quantities and prices come from the signed paper, next to actual usage.' },
+    ],
+    audience: ['General counsel and legal operations', 'Sales operations', 'Procurement and IT asset managers', 'CFOs and controllers'],
+    faq: [
+      { q: 'Does it replace our e-signature tool?', a: 'No. Contracts go to DocuSign or Adobe Sign for signature; this manages everything before and after.' },
+      { q: 'How are terms extracted?', a: 'The early-access app reads standard contract wording with pattern rules. The production version uses an AI model on PDF and Word contracts and asks a person to confirm each value.' },
+      ...commonFaq,
+    ],
+    preview: [
+      { label: 'Pinecrest Health redlines', value: '3 to legal', tone: 'flag' },
+      { label: 'Contoso renewal drafted', value: 'Saves $7,560/yr', tone: 'plain' },
+      { label: 'Licenses extracted', value: '5 lines', tone: 'fixed' },
     ],
   },
 ];
