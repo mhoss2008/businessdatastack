@@ -1,0 +1,6 @@
+---
+const { size = 32, light = false } = Astro.props;
+const top = light ? '#DBEAFE' : '#1E3A8A';
+const stroke = light ? '#0B1B33' : '#FFFFFF';
+---
+<svg viewBox="2 6 60 52" width={size} height={Math.round(size * 0.87)} aria-hidden="true"><path fill="#93C5FD" stroke={stroke} stroke-width="2" stroke-linejoin="round" d="M32 28 58 41 32 54 6 41Z"/><path fill="#3B82F6" stroke={stroke} stroke-width="2" stroke-linejoin="round" d="M32 19 58 32 32 45 6 32Z"/><path fill={top} stroke={stroke} stroke-width="2" stroke-linejoin="round" d="M32 10 58 23 32 36 6 23Z"/></svg>

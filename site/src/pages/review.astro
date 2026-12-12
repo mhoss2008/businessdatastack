@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import { SYSTEMS } from '../data/site-data';
+import { SITE } from '../config';
+const hours = [
+  ['Hour 1', 'Inventory', 'Every application, its owner, its cost and the data it is the source of truth for. Then how data moves between them, and who moves it by hand.'],
+  ['Hour 2', 'Workflows', 'We follow one real example through order to cash, procure to pay, lead to revenue and hire to retire, on a screen-share.'],
+  ['Hour 3', 'Findings', 'Risk, rework and blind spots, each sized so the roadmap starts with what matters most rather than what is loudest.'],
+  ['Hour 4', 'Roadmap', 'The first three moves, with effort and payoff for each. Sometimes a configuration change, sometimes a project, sometimes software.'],
+];
+const top = ['crm', 'mkt', 'idn', 'pay'].map((k) => SYSTEMS[k]);
+const road = [
+  ['Now', ['Tag paid campaigns and fix form-to-CRM routing', 'Remove stale admin access']],
+  ['Next', ['Document and revalidate Salesforce flows', 'Replace the weekly payroll export']],
+  ['Later', ['Plan the ERP upgrade path', 'One shared revenue definition']],
+] as const;
+const faq = [
+  { q: 'Is the review really free?', a: 'Yes. There is no charge and no commitment to buy anything afterwards. You keep everything we produce.' },
+  { q: 'Who should attend?', a: 'Two to five people: whoever owns finance and operations, the person who runs your core systems day to day, and someone who can speak for sales or service.' },
+  { q: 'Do you need access to our systems?', a: 'No. We work from conversation and screen-sharing. We never ask for passwords or credentials.' },
+  { q: 'Remote or on site?', a: 'Either. Most reviews are remote. For teams in the San Diego area we can come to you.' },
+  { q: 'What happens afterwards?', a: 'You get the written map, findings and roadmap within a few business days. If you want help with any of it, we can talk about that separately.' },
+  { q: 'Will you share what we discuss?', a: 'No. What you show us stays confidential. We are happy to sign your NDA before the session.' },
+];
+---
+<Base title="Free half-day architecture review" description="A free four-hour review of your company's systems: an architecture map, ranked findings and a modernization roadmap you keep.">
+  <section class="wrap hero split">
+    <div>
+      <span class="chip product">Free · Half day · No obligation</span>
+      <h1 style="margin:16px 0 18px">Half a day with us. A roadmap you keep.</h1>
+      <p class="lede">We map your ERP, CRM, payroll, identity, marketing and reporting, trace the workflows that make and spend money, and hand you a written plan to modernize them.</p>
+      <div class="actions" style="margin-top:22px">
+        <a class="btn" href="#request" data-cta="review-hero">Request your review</a>
+        {SITE.bookingUrl && <a class="btn ghost" href={SITE.bookingUrl} data-cta="review-book">Pick a time</a>}
+      </div>
+    </div>
+    <article class="report" aria-label="Sample report">
+      <header><div><span class="mono">Architecture review</span><b>Example Company</b></div><span class="mono right">Prepared by Business Data Stack<br>Sample report</span></header>
+      <h3>1 · Top findings</h3>
+      <ul>{top.map((s) => <li><span><b>{s.name}</b> · {s.flag}</span><span class:list={['chip', s.kind === 'Product' && 'product']}>{s.kind}</span></li>)}</ul>
+      <h3>2 · Roadmap</h3>
+      <div class="road">{road.map(([c, xs]) => <div><b>{c}</b>{xs.map((x) => <span>{x}</span>)}</div>)}</div>
+    </article>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="head"><h2>How the four hours run</h2><p>On site or remote, with the people who run your systems day to day.</p></div>
+      <ol class="hours">{hours.map(([h, t, d]) => <li><span class="mono">{h}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>What you get</h2>
+        <ul class="gets">
+          <li><b>An architecture map.</b> Every system, integration and owner on one page, with manual hand-offs marked.</li>
+          <li><b>Ranked findings.</b> Risk, rework and blind spots, each with a rough size.</li>
+          <li><b>A roadmap.</b> Now, next and later, with effort and payoff for each move.</li>
+          <li><b>Straight answers.</b> What to build, what to buy and what to leave alone.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who it's for</h2>
+        <ul class="gets">
+          <li>Companies running an ERP, a CRM and payroll, with gaps between them.</li>
+          <li>Teams planning an ERP change, a Salesforce cleanup, or a data and reporting project.</li>
+          <li>Regulated businesses that need their systems documented and controlled.</li>
+          <li>Owners and operating partners who want an outside view before spending.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="request">
+    <div class="wrap split">
+      <div>
+        <h2 style="margin-bottom:12px">Request your review</h2>
+        <p class="lede">Tell us a little about your company and systems. We reply within one business day to agree a date.</p>
+        <p class="muted">Prefer email? Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      </div>
+      <LeadForm kind="review" id="review-page-form" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><div class="head"><h2>Questions</h2></div><Faq items={faq} /></div>
+  </section>
+</Base>
+<style>
+  .hero { padding-block: 56px 80px; align-items: center; }
+  .report { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 48px rgba(11,27,51,.10); padding: 28px; flex: 1.2 1 460px !important; }
+  .report header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 16px; }
+  .report header b { display: block; font-size: 22px; color: var(--ink); }
+  .report .right { text-align: right; }
+  .report h3 { font-size: 15px; margin-bottom: 6px; }
+  .report ul { list-style: none; margin: 0 0 18px; padding: 0; }
+  .report li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .report li b { color: var(--ink); }
+  .road { display: flex; flex-wrap: wrap; gap: 10px; }
+  .road div { flex: 1 1 140px; background: var(--panel); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .road b { color: var(--ink); font-size: 14px; }
+  .road span { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .hours { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px; }
+  .hours li { border-top: 3px solid var(--accent); padding-top: 16px; }
+  .hours h3 { margin: 6px 0; }
+  .hours p { margin: 0; font-size: 15px; }
+  .gets { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .gets li { padding-left: 30px; position: relative; }
+  .gets li::before { content: ''; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 5px #DBEAFE; }
+  .gets b { color: var(--ink); }
+</style>

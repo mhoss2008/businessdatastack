@@ -1,0 +1,25 @@
+---
+import { FIXES } from '../data/site-data';
+---
+<div class="table-wrap">
+  <table class="fixes">
+    <thead><tr><th scope="col">What we often find</th><th scope="col">The fix</th><th scope="col">Type</th></tr></thead>
+    <tbody>
+      {FIXES.map((f) => (
+        <tr>
+          <td>{f.finding}</td>
+          <td><a class="link" href={f.href}>{f.fix}</a></td>
+          <td><span class:list={['chip', f.kind === 'Product' && 'product']}>{f.kind}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  @media (max-width: 640px) {
+    .fixes thead { display: none; }
+    .fixes tr { display: grid; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .fixes tr:last-child { border-bottom: 0; }
+    .fixes td { padding: 0; border: 0; }
+  }
+</style>

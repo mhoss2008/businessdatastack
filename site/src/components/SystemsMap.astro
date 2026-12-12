@@ -1,0 +1,91 @@
+---
+import { SYSTEMS } from '../data/site-data';
+const order = [['mkt', 'crm', 'erp'], ['idn', 'rpt', 'pay']];
+// Connections: top row lines, verticals per column, bottom row lines. true = manual/broken today.
+const topLines = [true, false];
+const verticals = [false, false, true];
+const bottomLines = [false, false];
+const sys = Object.values(SYSTEMS);
+---
+<div class="panel sysmap" data-sysmap>
+  <div class="top">
+    <div class="toggle" role="group" aria-label="Map view">
+      <button type="button" data-v="today" aria-pressed="true">Today</button>
+      <button type="button" data-v="after" aria-pressed="false">After modernization</button>
+    </div>
+    <span class="mono" data-cap>Example company · 6 findings, 2 manual hand-offs · click a system</span>
+  </div>
+  <div class="map" data-view="today">
+    {order[0].map((k, i) => (
+      <>
+        <button type="button" class="node" data-k={k} aria-pressed={k === 'crm' ? 'true' : 'false'}>
+          <b>{SYSTEMS[k].name}</b><small>{SYSTEMS[k].tool}</small>
+          <span class="flag t">{SYSTEMS[k].flag}</span><span class="fixed a" hidden>Fixed: {SYSTEMS[k].fix}</span>
+        </button>
+        {i < 2 && <div class:list={['ln', topLines[i] && 'bad']}></div>}
+      </>
+    ))}
+    {verticals.map((bad, i) => (
+      <>
+        <div class="vr"><i class:list={[bad && 'bad']}></i></div>
+        {i < 2 && <div class="gap"></div>}
+      </>
+    ))}
+    {order[1].map((k, i) => (
+      <>
+        <button type="button" class="node" data-k={k} aria-pressed="false">
+          <b>{SYSTEMS[k].name}</b><small>{SYSTEMS[k].tool}</small>
+          <span class="flag t">{SYSTEMS[k].flag}</span><span class="fixed a" hidden>Fixed: {SYSTEMS[k].fix}</span>
+        </button>
+        {i < 2 && <div class:list={['ln', bottomLines[i] && 'bad']}></div>}
+      </>
+    ))}
+  </div>
+  <div class="detail" aria-live="polite" data-detail></div>
+  <script type="application/json" data-sys set:html={JSON.stringify(sys)}></script>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sysmap]').forEach((root) => {
+    const data: any[] = JSON.parse(root.querySelector('[data-sys]')!.textContent!);
+    const by = Object.fromEntries(data.map((d) => [d.key, d]));
+    const nodes = [...root.querySelectorAll<HTMLButtonElement>('.node')];
+    const detail = root.querySelector<HTMLElement>('[data-detail]')!;
+    const cap = root.querySelector<HTMLElement>('[data-cap]')!;
+    const map = root.querySelector<HTMLElement>('.map')!;
+    let view = 'today', picked = 'crm';
+    const render = () => {
+      const s = by[picked];
+      nodes.forEach((n) => n.setAttribute('aria-pressed', String(n.dataset.k === picked)));
+      detail.replaceChildren();
+      const head = document.createElement('div'); head.className = 'dh';
+      const t = document.createElement('b'); t.textContent = view === 'today' ? `${s.name}: ${s.flag}` : `${s.name}: fixed with ${s.fix}`;
+      const chip = document.createElement('span'); chip.className = 'chip' + (s.kind === 'Product' ? ' product' : ''); chip.textContent = s.kind;
+      head.append(t, chip);
+      const p = document.createElement('p'); p.textContent = view === 'today' ? s.detail : s.after;
+      const a = document.createElement('a'); a.href = s.fixHref; a.className = 'link'; a.textContent = `${s.kind === 'Product' ? 'See' : 'Read about'} ${s.fix} →`;
+      a.dataset.cta = 'map-fix';
+      detail.append(head, p, a);
+    };
+    nodes.forEach((n) => n.addEventListener('click', () => { picked = n.dataset.k!; render(); (window as any).bdsTrack?.('map_click', { system: picked, view }); }));
+    root.querySelectorAll<HTMLButtonElement>('.toggle button').forEach((b) => b.addEventListener('click', () => {
+      view = b.dataset.v!;
+      root.querySelectorAll('.toggle button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      map.dataset.view = view;
+      root.querySelectorAll<HTMLElement>('.t').forEach((x) => (x.hidden = view !== 'today'));
+      root.querySelectorAll<HTMLElement>('.a').forEach((x) => (x.hidden = view === 'today'));
+      cap.textContent = view === 'today' ? 'Example company · 6 findings, 2 manual hand-offs · click a system' : 'Example company · findings fixed, hand-offs automated';
+      render();
+      (window as any).bdsTrack?.('map_toggle', { view });
+    }));
+    render();
+  });
+</script>
+<style>
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .map[data-view="after"] :global(.ln.bad), .map[data-view="after"] :global(.vr i.bad) { border: 0; background: var(--accent); height: 2px; }
+  .map[data-view="after"] :global(.vr i.bad) { width: 2px; height: auto; }
+  .detail { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-height: 128px; }
+  .detail :global(.dh) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 6px; }
+  .detail :global(.dh b) { color: var(--ink); font-size: 17px; }
+  .detail :global(p) { margin: 0 0 10px; }
+</style>

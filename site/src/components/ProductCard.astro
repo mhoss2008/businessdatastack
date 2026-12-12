@@ -1,0 +1,25 @@
+---
+import type { Product } from '../data/products';
+interface Props { p: Product; }
+const { p } = Astro.props;
+---
+<a class="card pcard" href={`/products/${p.slug}/`}>
+  <span class="chip early">Early access</span>
+  <h3>{p.name}</h3>
+  <p>{p.short}</p>
+  <ul class="pv" aria-label="Example preview">
+    {p.preview.map((r) => <li><span>{r.label}</span><span class={r.tone === 'flag' ? 'flag' : r.tone === 'fixed' ? 'fixed' : 'plainv'}>{r.value}</span></li>)}
+  </ul>
+  <span class="link">See the product and demo →</span>
+</a>
+<style>
+  .pcard { display: flex !important; flex-direction: column; gap: 10px; }
+  .pcard .chip { align-self: flex-start; }
+  .pcard h3 { margin: 4px 0 0; }
+  .pcard p { margin: 0; }
+  .pv { list-style: none; margin: 6px 0 6px; padding: 10px 14px; background: var(--panel); border-radius: 10px; font-size: 14px; flex-grow: 1; }
+  .pv li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .pv li:last-child { border-bottom: 0; }
+  .plainv { font-weight: 650; color: var(--ink); }
+  .link { color: var(--accent); }
+</style>

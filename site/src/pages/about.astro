@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const steps = [
+  ['Map', 'Every engagement starts with how your systems actually connect, not how the diagram says they do.'],
+  ['Fix', 'We fix what matters most first, with a configuration change, a project or software, whichever is simplest.'],
+  ['Measure', 'Each fix has a measure agreed in advance, so you can tell whether it worked.'],
+];
+---
+<Base title="About" description="Business Data Stack builds software and delivers consulting for ERP, Salesforce, data and automation. Based in San Diego, California.">
+  <section class="wrap hero split">
+    <div>
+      <h1>We make business systems work like one stack.</h1>
+    </div>
+    <div>
+      <p class="lede">Business Data Stack is a San Diego company that builds software and delivers consulting for the systems companies run on: ERP, Salesforce, payroll, identity, data and the automation between them.</p>
+      <p>Our view is simple: most companies don't need more software. They need the systems they already pay for to be connected, documented, governed and measured.</p>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="head"><h2>How we work</h2></div>
+      <ol class="steps">{steps.map(([t, d], i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>How we build products</h2>
+        <p style="margin-top:12px">Our products come from problems we keep finding in architecture reviews. We publish each one early, with a working demo on simulated data, and build the production version with pilot customers who have the problem today.</p>
+        <p>Everything marked <span class="chip early">Early access</span> on this site is at that stage. We say so plainly, and we don't claim integrations or results we haven't delivered.</p>
+        <a class="link" href="/products/">See the products →</a>
+      </div>
+      <div class="card facts">
+        <h3>Company details</h3>
+        <dl>
+          <dt>Legal name</dt><dd>{SITE.legalName}</dd>
+          <dt>Type</dt><dd>California limited liability company</dd>
+          <dt>Location</dt><dd>{SITE.location}</dd>
+          <dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section navy">
+    <div class="wrap cta">
+      <h2>Start with a free half-day architecture review.</h2>
+      <a class="btn light" href="/review/" data-cta="about-review">Book the free review</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding-block: 64px 72px; align-items: flex-end; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px; }
+  .steps li { border-top: 3px solid var(--accent); padding-top: 16px; }
+  .steps h3 { margin: 6px 0; }
+  .facts dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 18px; margin: 12px 0 0; }
+  .facts dt { color: var(--muted); font-size: 14px; }
+  .facts dd { margin: 0; color: var(--ink); font-weight: 550; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+</style>

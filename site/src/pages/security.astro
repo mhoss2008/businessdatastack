@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', (p) => !p.data.draft && p.data.tags.includes('Security'))).sort((a, b) => +b.data.date - +a.data.date);
+const checks = [
+  ['Call-back rule', 'Any new or changed bank details get confirmed by phone, using a number you already had on file. Never the number in the email.'],
+  ['Two people on every wire', 'One person sets up a wire or vendor bank change. A second person approves it. Your bank can enforce this.'],
+  ['Lock vendor bank details', 'In your accounting or ERP system, limit who can edit vendor payment details, require approval, and keep a change log.'],
+  ['MFA on every mailbox', 'Turn on multi-factor sign-in for email, and look for forwarding or inbox rules nobody remembers creating.'],
+  ['Read your insurance policy', 'Check whether it covers social engineering or funds transfer fraud, the limit, and how fast you must report a loss.'],
+];
+---
+<Base title="Security notes" description="Plain-language cybersecurity notes for small and mid-size businesses: real scams, how they worked, and the controls that stop them.">
+  <section class="wrap hero">
+    <h1>Security notes for working businesses</h1>
+    <p class="lede" style="margin-top:16px">Plain-language write-ups of the scams and security gaps that hit small and mid-size businesses: what happened, why it worked, and the controls that stop it.</p>
+  </section>
+  <section class="wrap">
+    <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>Five checks to run this week</h2><p>None of these need new software. Most take an afternoon.</p></div>
+      <ol class="checks">{checks.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="wrap split">
+      <div><h2>Questions about your payment controls?</h2></div>
+      <div><p class="lede">We work on accounting and ERP systems, including how vendor bank details are stored, changed and approved. A free architecture review covers it.</p><div class="actions"><a class="btn" href="/review/" data-cta="security-review">Book the free review</a><a class="btn ghost" href="/contact/">Contact us</a></div></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding-block: 64px 40px; }
+  .hero h1 { max-width: 760px; }
+  .checks { list-style: none; counter-reset: c; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px; }
+  .checks li { counter-increment: c; border-top: 3px solid var(--accent); padding-top: 14px; }
+  .checks li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .checks h3 { margin: 4px 0 6px; }
+  .checks p { margin: 0; font-size: 15px; }
+</style>

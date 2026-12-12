@@ -1,20 +1,35 @@
-# Business Data Stack site (businessdatastack.com)
+# Business Data Stack website (businessdatastack.com)
 
-Static site for Business Data Stack LLC. It reuses the 626 Therapeutics
-Research Foundation shell (`app.js`,
-`styles.css`, section `kind`s) with its own blue palette, stack mark, and
-copy. No build step.
+Products, consulting, blog and the free half-day architecture review offer for Business Data Stack LLC. Built with [Astro](https://astro.build) and served by GitHub Pages from the root of `main`.
 
-- **Copy:** `content/site.js` (name, nav, footer, email) and
-  `content/pages.js` (one entry per route: `#/`, `#/security`,
-  `#/security/vendor-wire-fraud` and `#/contact`).
-- **After any change:** bump `BUILD_VERSION` in `version.js` (keys the
-  service-worker cache) and `lastmod` in `sitemap.xml`.
-- **Local preview:** `python3 -m http.server 8633`, then open
-  `http://localhost:8633/index.html#/`.
-- **Hosting:** Cloudflare Pages project `businessdatastack` (account
-  mhoss2020@gmail.com), production branch `main`, no build command, output
-  directory `/` (repo root), custom domain businessdatastack.com.
-  businessdatastack.com runs Google Workspace email: never remove or change
-  its MX, SPF, DKIM (`google._domainkey`), DMARC or
-  google-site-verification records.
+## Where things are
+
+| What | Where |
+|---|---|
+| Site source | `site/` |
+| Settings (email, lead endpoint, analytics ID, booking link) | `site/src/config.ts` |
+| Products (one entry per product page) | `site/src/data/products.ts` |
+| Product demos | `site/src/demos/` |
+| Systems map, problem→fix table, consulting services | `site/src/data/site-data.ts` |
+| Blog posts (Markdown) | `site/src/content/blog/` |
+| Pages | `site/src/pages/` |
+| Lead capture (Google Apps Script) | `apps-script/` |
+| Built site (generated, don't edit) | repo root: `index.html`, `_astro/`, `products/`, `blog/`, … listed in `.generated` |
+
+## Common changes
+
+- **New blog post:** add `site/src/content/blog/my-post.md` with `title`, `description`, `date`, `tags` (and optional `product`, `featured`).
+- **New product:** add an entry to `site/src/data/products.ts`. Optionally add a demo in `site/src/demos/` and map it in `site/src/pages/products/[slug].astro`.
+- **Turn on lead storage:** follow `apps-script/README.md`, then set `leadEndpoint` in `site/src/config.ts`.
+- **Turn on analytics:** set `gaId` in `site/src/config.ts`. A consent banner appears automatically.
+
+## Build and publish
+
+Pushing changes under `site/` runs the **Build site** GitHub Action, which builds and commits the output to the repo root. To build locally instead:
+
+```bash
+bash site/deploy.sh      # builds, then replaces the files listed in .generated
+cd site && npm run dev   # local preview at http://localhost:4321
+```
+
+`.nojekyll` must stay at the root so GitHub Pages serves the `_astro/` folder. `CNAME` holds the custom domain.

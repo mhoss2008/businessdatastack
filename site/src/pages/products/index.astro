@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { PRODUCTS } from '../../data/products';
+const sorted = [...PRODUCTS].sort((a, b) => a.order - b.order);
+---
+<Base title="Products" description="Early-access software from Business Data Stack: Salesforce Continuous Validation, Access Governance, Revenue Funnel Assurance and Workforce Analytics.">
+  <section class="wrap hero split">
+    <h1>Software for the problems architecture reviews keep finding.</h1>
+    <div>
+      <p class="lede">Four products, each focused on one operational problem with a measurable outcome. All four are in early access, with working demos on simulated data.</p>
+      <div class="actions"><a class="btn" href="#list" data-cta="products-demos">Try the demos</a><a class="btn ghost" href="/review/" data-cta="products-review">Book a free review</a></div>
+    </div>
+  </section>
+  <section class="section band" id="list">
+    <div class="wrap">
+      <div class="grid two">{sorted.map((p) => <ProductCard p={p} />)}</div>
+      <p class="sample" style="margin-top:14px">Previews show example data.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div><h2>What early access means</h2></div>
+      <div>
+        <p class="lede">Each product has a working demo you can use today on simulated data. We are building the production versions with a small number of pilot customers who have the problem now.</p>
+        <p>Pilot customers get a scoped engagement on their own systems, a named contact, agreed success measures and a decision point at the end. If that interests you, request early access from any product page.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding-block: 64px 64px; align-items: flex-end; }
+  .hero h1 { flex: 1.2 1 480px; }
+  .hero .lede { margin-bottom: 20px; }
+</style>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { SITE } from '../config';
+---
+<Base title="Contact" description={`Contact Business Data Stack at ${SITE.email}, or book a free half-day architecture review.`}>
+  <section class="wrap hero">
+    <h1>Contact</h1>
+    <p class="lede" style="margin-top:14px">Two ways to reach us. We reply within one business day.</p>
+  </section>
+  <section class="wrap paths">
+    <a class="card path" href="/review/" data-cta="contact-review">
+      <span class="chip product">Most popular</span>
+      <h2>Book a free architecture review</h2>
+      <p>Four hours, a systems map, ranked findings and a roadmap you keep.</p>
+      <span class="link">Request a review →</span>
+    </a>
+    <div class="card path">
+      <h2>Email us</h2>
+      <p>For anything else: products, consulting, partnerships, billing.</p>
+      <a href={`mailto:${SITE.email}`} class="link">{SITE.email}</a>
+      <p class="muted small" style="margin-top:10px">{SITE.legalName} · {SITE.location}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Send a message</h2>
+        <p style="margin-top:10px">Tell us what you're working on. Please don't include passwords or other sensitive information.</p>
+      </div>
+      <LeadForm kind="contact" id="contact-form" submitLabel="Send message" />
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding-block: 64px 28px; }
+  .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px; }
+  .path { display: flex !important; flex-direction: column; gap: 10px; }
+  .path h2 { font-size: 1.5rem; }
+  .path p { margin: 0; }
+  .path .chip { align-self: flex-start; }
+  .link { color: var(--accent); font-weight: 650; }
+</style>

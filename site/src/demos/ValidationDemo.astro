@@ -1,0 +1,122 @@
+---
+// Salesforce Continuous Validation demo: a modified complaint workflow, traced through to approval.
+---
+<div class="demo" id="vd">
+  <div class="demo-bar"><b>Change CR-2026-118 · Complaint Intake flow</b><span class="sim">Simulated data · prototype</span></div>
+  <div class="demo-body">
+    <div class="tabs" role="tablist" aria-label="Change review steps">
+      <button role="tab" aria-selected="true" data-t="0">1 · Detected change</button>
+      <button role="tab" aria-selected="false" data-t="1">2 · Impacted SOP</button>
+      <button role="tab" aria-selected="false" data-t="2">3 · Proposed revision</button>
+      <button role="tab" aria-selected="false" data-t="3">4 · Validation</button>
+      <button role="tab" aria-selected="false" data-t="4">5 · Approval</button>
+    </div>
+
+    <div role="tabpanel" data-p="0">
+      <p class="muted small">Detected by comparing the live org with the approved baseline (flow version 7).</p>
+      <div class="cols">
+        <div><h4>Approved baseline · v7</h4><ol class="flow">
+          <li>Receive complaint (web, email, phone)</li><li>Classify product and severity</li>
+          <li class="del">If potentially reportable: escalate to QA review</li>
+          <li>Create investigation record</li><li>Acknowledge to customer within 1 business day</li></ol></div>
+        <div><h4>Live org · v8</h4><ol class="flow">
+          <li>Receive complaint (web, email, phone)</li><li>Classify product and severity</li>
+          <li class="add">If severity = Low: auto-route to support queue</li>
+          <li class="add">Else: escalate to QA review</li>
+          <li>Create investigation record</li><li>Acknowledge to customer within 1 business day</li></ol></div>
+      </div>
+      <div class="note"><span class="flag">Risk: High</span> Low-severity complaints can now bypass QA review, including ones that may be reportable.</div>
+      <button class="btn" type="button" data-go="1">See impacted SOP →</button>
+    </div>
+
+    <div role="tabpanel" data-p="1" hidden>
+      <div class="sop">
+        <div class="mono">SOP QA-014 · Complaint Handling · v3.1 · effective 2026-03-02</div>
+        <h4>4.2 Escalation</h4>
+        <p><mark>All complaints classified as potentially reportable are escalated to Quality Assurance for review within 2 business days.</mark> QA determines whether a regulatory report is required.</p>
+        <h4>4.3 Investigation</h4><p>An investigation record is opened for every complaint and closed only after QA approval.</p>
+      </div>
+      <ul class="impact">
+        <li><b>Conflict:</b> §4.2 requires QA review for potentially reportable complaints. The live flow skips QA for Low severity.</li>
+        <li><b>Also affected:</b> Work instruction WI-031 (complaint triage), test script TS-QA-014-02.</li>
+      </ul>
+      <button class="btn" type="button" data-go="2">See proposed revision →</button>
+    </div>
+
+    <div role="tabpanel" data-p="2" hidden>
+      <p class="muted small">Drafted for review. Nothing changes until an authorized approver signs.</p>
+      <div class="sop redline">
+        <h4>4.2 Escalation</h4>
+        <p>All complaints classified as potentially reportable are escalated to Quality Assurance for review within 2 business days<ins>, regardless of severity. Complaints classified as Low severity and not potentially reportable may be routed to the support queue; QA reviews a weekly sample of these</ins>. QA determines whether a regulatory report is required.</p>
+      </div>
+      <p class="small"><b>Also proposed:</b> add a reportability check before the Low-severity route in the flow, so the SOP and the system agree.</p>
+      <div class="actions"><button class="btn" type="button" data-accept>Accept draft</button><button class="btn ghost" type="button" data-reject>Request changes</button></div>
+      <p class="small status" data-draft-status aria-live="polite"></p>
+    </div>
+
+    <div role="tabpanel" data-p="3" hidden>
+      <div class="ctl" style="justify-content:space-between"><span class="small"><b>Risk-based plan:</b> 6 tests, 2 new, 4 regression</span><button class="btn" type="button" data-run>Run revalidation</button></div>
+      <table><thead><tr><th scope="col">Test</th><th scope="col">Type</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead><tbody data-tests></tbody></table>
+    </div>
+
+    <div role="tabpanel" data-p="4" hidden>
+      <ul class="appr" data-appr></ul>
+      <div class="done" data-done hidden><span class="fixed">Change closed</span> CR-2026-118 approved. SOP QA-014 v3.2 effective. Flow v8 baseline updated. Evidence filed with the change record.</div>
+      <button class="btn ghost" type="button" data-reset style="margin-top:14px">Start over</button>
+    </div>
+  </div>
+</div>
+<script>
+  const root = document.getElementById('vd')!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const panels = [...root.querySelectorAll<HTMLElement>('[role=tabpanel]')];
+  const track = (a: string, x: any = {}) => (window as any).bdsTrack?.('demo_interaction', { product: 'salesforce-validation', action: a, ...x });
+  const show = (i: number) => { tabs.forEach((t, j) => t.setAttribute('aria-selected', String(i === j))); panels.forEach((p, j) => (p.hidden = i !== j)); track('step', { step: i + 1 }); };
+  tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+  root.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.go!)));
+  const ds = root.querySelector<HTMLElement>('[data-draft-status]')!;
+  root.querySelector('[data-accept]')!.addEventListener('click', () => { ds.innerHTML = '<span class="fixed">Draft accepted</span> Moving to validation.'; track('accept'); setTimeout(() => show(3), 700); });
+  root.querySelector('[data-reject]')!.addEventListener('click', () => { ds.innerHTML = '<span class="flag">Changes requested</span> The draft returns to the author with your comments.'; track('reject'); });
+  const tests = [
+    ['Low severity, not reportable → support queue', 'New'], ['Low severity, potentially reportable → QA review', 'New'],
+    ['High severity → QA review', 'Regression'], ['Investigation record created for every complaint', 'Regression'],
+    ['Customer acknowledgement within 1 business day', 'Regression'], ['Audit trail captures routing decision', 'Regression'],
+  ];
+  const tb = root.querySelector<HTMLElement>('[data-tests]')!;
+  const paint = (n: number) => { tb.innerHTML = tests.map(([t, k], i) => `<tr><td>${t}</td><td>${k}</td><td>${i < n ? '<span class="ok-t">Passed</span>' : '<span class="muted">Not run</span>'}</td><td>${i < n ? `Screen recording · 0:${(31 + i * 7) % 60}` : ''}</td></tr>`).join(''); };
+  paint(0);
+  root.querySelector('[data-run]')!.addEventListener('click', (e) => {
+    const b = e.currentTarget as HTMLButtonElement; b.disabled = true; track('run_tests');
+    let n = 0; const id = setInterval(() => { paint(++n); if (n >= tests.length) { clearInterval(id); b.disabled = false; b.textContent = 'Go to approval →'; b.onclick = () => show(4); } }, 450);
+  });
+  const appr = ['QA Manager', 'Regulatory Affairs', 'Salesforce Administrator'];
+  const state = appr.map(() => false);
+  const ul = root.querySelector<HTMLElement>('[data-appr]')!, done = root.querySelector<HTMLElement>('[data-done]')!;
+  const paintA = () => {
+    ul.innerHTML = appr.map((a, i) => `<li><span><b>${a}</b><br><span class="small muted">${state[i] ? 'Signed electronically' : 'Awaiting signature'}</span></span>${state[i] ? '<span class="fixed">Approved</span>' : `<button class="btn" type="button" data-i="${i}">Approve</button>`}</li>`).join('');
+    ul.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => { state[+b.dataset.i!] = true; track('approve', { approver: appr[+b.dataset.i!] }); paintA(); }));
+    done.hidden = !state.every(Boolean);
+  };
+  paintA();
+  root.querySelector('[data-reset]')!.addEventListener('click', () => { state.fill(false); paintA(); paint(0); ds.textContent = ''; const r = root.querySelector<HTMLButtonElement>('[data-run]')!; r.textContent = 'Run revalidation'; r.onclick = null; show(0); });
+</script>
+<style>
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; margin: 10px 0 16px; }
+  h4 { margin: 0 0 8px; color: var(--ink); font-size: 15px; }
+  .flow { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .flow li { padding: 8px 10px; border-radius: 8px; background: var(--panel); }
+  .flow .del { background: #FEE2E2; color: #991B1B; text-decoration: line-through; }
+  .flow .add { background: #DCFCE7; color: #166534; }
+  .note { margin: 0 0 16px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .sop { background: #FFFDF7; border: 1px solid #E7E2D3; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; font-size: 15px; }
+  .sop h4 { margin-top: 12px; }
+  .sop mark { background: #FEF3C7; color: inherit; }
+  .redline ins { background: #DCFCE7; color: #166534; text-decoration: underline; }
+  .impact { margin: 0 0 16px; padding-left: 1.2em; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
+  .appr { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .appr :global(li) { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .appr :global(b) { color: var(--ink); }
+  .done { margin-top: 16px; padding: 14px 16px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; }
+  table { font-size: 14px; }
+  .status { margin-top: 12px; }
+</style>

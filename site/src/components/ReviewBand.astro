@@ -1,0 +1,29 @@
+---
+import LeadForm from './LeadForm.astro';
+interface Props { heading?: string; }
+const { heading = 'Get your free half-day architecture review' } = Astro.props;
+const tiles = [
+  ['Architecture map', 'Systems, integrations and owners on one page'],
+  ['Findings', 'Ranked by cost and risk'],
+  ['Roadmap', 'The first three moves, with effort for each'],
+  ['No credentials', 'Conversation and screen-share only'],
+];
+---
+<section class="section" id="review-form">
+  <div class="wrap split">
+    <div>
+      <h2 style="margin-bottom:12px">{heading}</h2>
+      <p class="lede">Four hours with the people who run your systems. You keep the map and the roadmap, whether or not we work together afterwards.</p>
+      <div class="tiles">
+        {tiles.map(([a, b]) => <div><b>{a}</b><span>{b}</span></div>)}
+      </div>
+      <p class="small muted" style="margin-top:18px">We reply within one business day to set a date. <a href="/review/">What happens in the review</a></p>
+    </div>
+    <LeadForm kind="review" id="review-band-form" />
+  </div>
+</section>
+<style>
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; margin-top: 24px; }
+  .tiles div { border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  .tiles b { color: var(--ink); font-size: 16px; }
+</style>

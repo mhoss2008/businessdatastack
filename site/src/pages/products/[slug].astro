@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Faq from '../../components/Faq.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { PRODUCTS, type Product } from '../../data/products';
+import ValidationDemo from '../../demos/ValidationDemo.astro';
+import AccessDemo from '../../demos/AccessDemo.astro';
+import FunnelDemo from '../../demos/FunnelDemo.astro';
+import WorkforceDemo from '../../demos/WorkforceDemo.astro';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const demos: Record<string, any> = {
+  'salesforce-validation': ValidationDemo,
+  'access-governance': AccessDemo,
+  'revenue-assurance': FunnelDemo,
+  'workforce-analytics': WorkforceDemo,
+};
+const Demo = demos[p.slug];
+const others = PRODUCTS.filter((x) => x.slug !== p.slug).slice(0, 2);
+const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, description: p.subhead, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@type': 'Organization', name: 'Business Data Stack LLC' } };
+---
+<Base title={p.name} description={`${p.headline} ${p.subhead}`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <!-- 1–2. Hero, value proposition, primary call to action, interface preview -->
+  <section class="wrap hero">
+    <div class="ht">
+      <div class="crumbs"><a href="/products/">Products</a> / <span>{p.name}</span></div>
+      <span class="chip early">Early access</span>
+      <h1>{p.headline}</h1>
+      <p class="lede">{p.subhead}</p>
+      <div class="actions">
+        <a class="btn" href="#early-access" data-cta={`${p.slug}-hero-early-access`}>Request early access</a>
+        <a class="btn ghost" href="#demo" data-cta={`${p.slug}-hero-demo`}>Try the demo</a>
+      </div>
+    </div>
+    <div class="preview" aria-label="Interface preview">
+      <div class="pbar"><b>{p.name}</b><span>Example data</span></div>
+      <ul>{p.preview.map((r) => <li><span>{r.label}</span><span class={r.tone === 'flag' ? 'flag' : r.tone === 'fixed' ? 'fixed' : 'pv'}>{r.value}</span></li>)}</ul>
+      <p class="value">{p.value}</p>
+    </div>
+  </section>
+
+  <!-- 3. The business problem -->
+  <section class="section band">
+    <div class="wrap split">
+      <div><h2>The problem</h2></div>
+      <div>{p.problem.map((t) => <p class="lede">{t}</p>)}<p class="sol"><b>The solution.</b> {p.solution}</p></div>
+    </div>
+  </section>
+
+  <!-- 4–5. Interactive demonstration -->
+  <section class="section" id="demo">
+    <div class="wrap">
+      <div class="head"><h2>Try it</h2><p>A working demo on simulated data. Nothing you enter leaves your browser, and no real systems are connected.</p></div>
+      {Demo && <Demo />}
+    </div>
+  </section>
+
+  <!-- 6. Core capabilities -->
+  <section class="section band">
+    <div class="wrap">
+      <div class="head"><h2>What it does</h2></div>
+      <ul class="caps">{p.capabilities.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- 7. How it works -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>How it works</h2></div>
+      <ol class="how">{p.how.map((h, i) => <li><span class="mono">Step {i + 1}</span><h3>{h.title}</h3><p>{h.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <!-- 8. Use cases + audience -->
+  <section class="section band">
+    <div class="wrap">
+      <div class="head"><h2>Where it helps</h2></div>
+      <div class="grid">{p.useCases.map((u) => <div class="card"><h3>{u.title}</h3><p>{u.text}</p></div>)}</div>
+      <p class="aud"><b>Built for:</b> {p.audience.join(' · ')}</p>
+    </div>
+  </section>
+
+  <!-- 9–10. Integrations + benefits -->
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Integrations</h2>
+        <p style="margin:10px 0 16px">Planned for the production version. We build integrations with pilot customers, starting with the systems they run.</p>
+        <div class="ints">{p.integrations.map((i) => <span class="chip">{i}</span>)}</div>
+      </div>
+      <div>
+        <h2>Benefits</h2>
+        <div class="bens">{p.benefits.map((b) => <div><h3>{b.title}</h3><p>{b.text}</p></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FAQ -->
+  <section class="section band">
+    <div class="wrap"><div class="head"><h2>Questions</h2></div><Faq items={p.faq} /></div>
+  </section>
+
+  <!-- 12. Early access / pilot registration -->
+  <section class="section" id="early-access">
+    <div class="wrap split">
+      <div>
+        <h2 style="margin-bottom:12px">Request early access</h2>
+        <p class="lede">Ask for a live walkthrough, early access or a pilot on your own systems. We reply within one business day.</p>
+        <p class="muted small">{p.name} is in early access. The production version is being built with pilot customers.</p>
+      </div>
+      <LeadForm kind="product" product={p.slug} id={`form-${p.slug}`} />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="head"><h2>Other products</h2></div>
+      <div class="grid two">{others.map((o) => <ProductCard p={o} />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding-block: 40px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .ht { flex: 1.3 1 480px; }
+  .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+  .ht h1 { margin: 14px 0 16px; font-size: clamp(2.1rem, 4.4vw, 3.2rem); }
+  .ht .lede { margin-bottom: 22px; }
+  .preview { flex: 1 1 360px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 48px rgba(11,27,51,.10); overflow: hidden; }
+  .pbar { display: flex; justify-content: space-between; gap: 8px; background: var(--navy); color: #94A3B8; padding: 12px 18px; font-size: 13px; }
+  .pbar b { color: #fff; }
+  .preview ul { list-style: none; margin: 0; padding: 8px 18px; }
+  .preview li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink); }
+  .preview .pv { font-weight: 650; }
+  .value { margin: 0; padding: 14px 18px 18px; font-weight: 650; color: var(--accent-dark); }
+  .sol { margin-top: 8px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .sol b { color: var(--ink); }
+  .caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px 24px; }
+  .caps li { padding: 10px 0 10px 30px; border-bottom: 1px solid var(--line); position: relative; color: var(--ink); }
+  .caps li::before { content: ''; position: absolute; left: 0; top: 14px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-soft); box-shadow: inset 0 0 0 4px var(--accent); }
+  .how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px; }
+  .how li { border-top: 3px solid var(--accent); padding-top: 14px; }
+  .how h3 { margin: 6px 0; }
+  .how p { margin: 0; font-size: 15px; }
+  .aud { margin-top: 22px; }
+  .aud b { color: var(--ink); }
+  .ints { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bens { display: flex; flex-direction: column; gap: 18px; margin-top: 14px; }
+  .bens h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .bens p { margin: 0; }
+</style>

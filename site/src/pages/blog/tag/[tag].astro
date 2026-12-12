@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  const s = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return tags.map((t) => ({ params: { tag: s(t) }, props: { name: t, posts: posts.filter((p) => p.data.tags.includes(t)), tags } }));
+}
+const { name, posts, tags } = Astro.props;
+---
+<Base title={`${name} — Blog`} description={`Business Data Stack posts about ${name}.`}>
+  <section class="wrap hero">
+    <a class="link" href="/blog/" style="font-weight:600;text-decoration:none">← All posts</a>
+    <h1 style="margin-top:14px">{name}</h1>
+    <nav class="tags" aria-label="Topics">{tags.sort().map((t: string) => <a href={`/blog/tag/${slug(t)}/`} aria-current={t === name ? 'page' : undefined}>{t}</a>)}</nav>
+  </section>
+  <section class="section tight"><div class="wrap"><div class="grid">{posts.map((p: any) => <PostCard post={p} />)}</div></div></section>
+</Base>
+<style>
+  .hero { padding-block: 56px 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tags a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; }
+  .tags a[aria-current], .tags a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+</style>

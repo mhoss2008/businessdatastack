@@ -1,0 +1,99 @@
+---
+import { SITE } from '../config';
+import { PRODUCTS } from '../data/products';
+
+interface Props {
+  kind: 'review' | 'product' | 'contact';
+  product?: string;
+  id?: string;
+  submitLabel?: string;
+  dark?: boolean;
+}
+const { kind, product = '', id = `form-${kind}`, submitLabel, dark = true } = Astro.props;
+const label = submitLabel ?? (kind === 'review' ? 'Request my free review' : kind === 'product' ? 'Send request' : 'Send message');
+const sizes = ['1–50', '51–200', '201–1,000', '1,001–5,000', '5,000+'];
+---
+<div class:list={[dark && 'form-card']}>
+<form class="form" id={id} data-lead={kind} data-endpoint={SITE.leadEndpoint} data-email={SITE.email} novalidate>
+  {kind === 'contact' ? (
+    <>
+      <label>Name<input name="first_name" autocomplete="name" required></label>
+      <label>Business email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Company<input name="company" autocomplete="organization"></label>
+      <label>Topic<select name="topic"><option>General question</option><option>Architecture review</option><option>Products and early access</option><option>Consulting project</option><option>Partnership</option><option>Billing or vendor</option></select></label>
+      <label class="full">Message<textarea name="challenge" required></textarea></label>
+    </>
+  ) : (
+    <>
+      <label>First name<input name="first_name" autocomplete="given-name" required></label>
+      <label>Last name<input name="last_name" autocomplete="family-name" required></label>
+      <label>Business email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Company<input name="company" autocomplete="organization" required></label>
+      <label>Job title<input name="job_title" autocomplete="organization-title"></label>
+      <label>Company size<select name="company_size"><option value="">Select</option>{sizes.map((s) => <option>{s}</option>)}</select></label>
+      {kind === 'review' ? (
+        <label class="full">Main systems<input name="systems" placeholder="e.g. NetSuite, Salesforce, ADP, Entra"></label>
+      ) : (
+        <>
+          <label>Product of interest<select name="product">{PRODUCTS.map((p) => <option value={p.slug} selected={p.slug === product}>{p.name}</option>)}</select></label>
+          <label>I'd like to<select name="request"><option>Request early access</option><option>Schedule a demo</option><option>Become a pilot customer</option></select></label>
+        </>
+      )}
+      <label class="full">{kind === 'review' ? 'What should we look at first?' : 'Primary business challenge'}<textarea name="challenge"></textarea></label>
+      {kind === 'product' && <label class="full check"><input type="checkbox" name="pilot" value="yes">I'm interested in a pilot program</label>}
+    </>
+  )}
+  <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <div class="full actions"><button class="btn" type="submit">{label}</button></div>
+  <p class="full status" role="status" aria-live="polite"></p>
+  <p class="full small" style="margin:0;opacity:.85">We use your details only to reply. See our <a href="/privacy/">privacy notice</a>.</p>
+</form>
+</div>
+<script>
+  const started = Date.now();
+  const read = (k: string, store: Storage) => { try { return JSON.parse(store.getItem(k) || 'null'); } catch { return null; } };
+  document.querySelectorAll<HTMLFormElement>('form[data-lead]').forEach((f) => {
+    let touched = false;
+    f.addEventListener('input', () => { if (!touched) { touched = true; (window as any).bdsTrack?.('form_start', { form: f.dataset.lead }); } }, { once: false });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = f.querySelector<HTMLElement>('.status')!;
+      status.classList.remove('err');
+      const missing = [...f.querySelectorAll<HTMLInputElement>('[required]')].filter((i) => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+      if (missing.length) { status.textContent = 'Please complete the required fields, with a valid email address.'; status.classList.add('err'); missing[0].focus(); return; }
+      const fd = new FormData(f);
+      const data: Record<string, any> = Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v).slice(0, 4000)]));
+      if (data.website) return; // honeypot
+      const payload = {
+        ...data,
+        form: f.dataset.lead,
+        page: location.pathname,
+        submitted_at: new Date().toISOString(),
+        seconds_on_form: Math.round((Date.now() - started) / 1000),
+        first_touch: read('bds_ft', localStorage),
+        last_touch: read('bds_lt', localStorage),
+        pages_this_visit: read('bds_pages', sessionStorage),
+      };
+      const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const endpoint = f.dataset.endpoint;
+      if (endpoint) {
+        btn.disabled = true; status.textContent = 'Sending…';
+        try {
+          await fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+          (window as any).bdsTrack?.('generate_lead', { form: f.dataset.lead, product: data.product || '' });
+          location.href = `/thanks/?form=${encodeURIComponent(f.dataset.lead!)}`;
+        } catch {
+          btn.disabled = false; status.classList.add('err');
+          status.textContent = `That didn't go through. Please email ${f.dataset.email} instead.`;
+        }
+        return;
+      }
+      // No endpoint configured yet: hand off to the visitor's email app.
+      const subject = { review: 'Free architecture review request', product: `Product interest: ${data.product || ''}`, contact: `Website question: ${data.topic || ''}` }[f.dataset.lead!] || 'Website enquiry';
+      const body = Object.entries(data).filter(([k, v]) => k !== 'website' && v).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`).join('\n');
+      (window as any).bdsTrack?.('generate_lead', { form: f.dataset.lead, product: data.product || '', method: 'mailto' });
+      location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = `Your email app should open with this message ready to send. If it doesn't, email ${f.dataset.email}.`;
+    });
+  });
+</script>

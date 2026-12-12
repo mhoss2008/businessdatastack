@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../config';
+import { PRODUCTS } from '../data/products';
+import { SERVICES } from '../data/site-data';
+---
+<footer class="site-footer navy">
+  <div class="wrap cols">
+    <div class="about">
+      <a class="brand" href="/"><Logo light />Business Data Stack</a>
+      <p>Software products and consulting for ERP, Salesforce, data and automation.</p>
+      <a class="btn" href="/review/" data-cta="footer-review">Book a free architecture review</a>
+    </div>
+    <nav aria-label="Products">
+      <h2>Products</h2>
+      {PRODUCTS.map((p) => <a href={`/products/${p.slug}/`}>{p.name}</a>)}
+    </nav>
+    <nav aria-label="Consulting">
+      <h2>Consulting</h2>
+      {SERVICES.map((s) => <a href={`/consulting/#${s.id}`}>{s.name}</a>)}
+    </nav>
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <a href="/review/">Architecture review</a>
+      <a href="/blog/">Blog</a>
+      <a href="/security/">Security notes</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <span>© {SITE.legalName} {new Date().getFullYear()} · {SITE.location}</span>
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+  </div>
+</footer>
+<style>
+  .site-footer { padding-top: 64px; font-size: 15px; }
+  .cols { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 40px; padding-bottom: 48px; }
+  @media (max-width: 900px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff !important; text-decoration: none; font-weight: 800; font-size: 19px; margin-bottom: 12px; }
+  .about p { max-width: 340px; }
+  nav { display: flex; flex-direction: column; gap: 10px; }
+  nav h2 { font-size: 13px; font-weight: 700; color: #94A3B8; letter-spacing: .04em; margin-bottom: 4px; }
+  nav a { color: #E2E8F0 !important; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #1E3A5F; padding-block: 24px 36px; color: #94A3B8; font-size: 14px; }
+</style>

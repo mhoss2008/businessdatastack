@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Thanks" noindex>
+  <section class="wrap section" style="min-height:50vh">
+    <h1>Thanks. We've got it.</h1>
+    <p class="lede" style="margin-top:16px" id="msg">We'll reply within one business day.</p>
+    <div class="actions" style="margin-top:24px"><a class="btn" href="/blog/">Read the blog</a><a class="btn ghost" href="/products/">Try a product demo</a></div>
+  </section>
+</Base>
+<script is:inline>
+  (function(){ var f = new URLSearchParams(location.search).get('form');
+    var m = { review: 'We will reply within one business day to set a date for your architecture review.', product: 'We will reply within one business day about early access.', contact: 'We will reply within one business day.' };
+    if (m[f]) document.getElementById('msg').textContent = m[f]; })();
+</script>
