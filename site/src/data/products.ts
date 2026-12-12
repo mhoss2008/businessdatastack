@@ -12,16 +12,20 @@ export type Product = {
   audience: string[];
   faq: { q: string; a: string }[];
   preview: { label: string; value: string; tone?: 'flag' | 'fixed' | 'plain' }[];
+  /** App view shown in the screenshot and opened first in the embedded app. */
+  appView: string;
+  /** Screenshot of the app. Required: every product shows one (run scripts/screenshots.py). */
+  screenshot: string;
 };
 
 const commonFaq = [
-  { q: 'Is this available today?', a: 'It is in early access. The demo on this page runs on simulated data. We are working with a small number of pilot customers to build the production version around real environments.' },
+  { q: 'Is this available today?', a: 'It is in early access. The app on this page works today in your browser, on sample data or on exports from your own systems. The production version connects directly to your systems; we are building it with a small number of pilot customers.' },
   { q: 'What does a pilot involve?', a: 'A scoped engagement on your own systems, with a named contact on our side, agreed success measures and a decision point at the end. Tell us about your environment in the form below.' },
 ];
 
 export const PRODUCTS: Product[] = [
   {
-    slug: 'salesforce-validation', order: 1,
+    slug: 'salesforce-validation', appView: 'detail', screenshot: '/screens/salesforce-validation.webp', order: 1,
     name: 'Salesforce Continuous Validation',
     short: 'Keeps SOPs and validation evidence in step with every Salesforce change.',
     headline: 'Your Salesforce workflows change. Does your compliance documentation?',
@@ -62,7 +66,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'access-governance', order: 2,
+    slug: 'access-governance', appView: 'overview', screenshot: '/screens/access-governance.webp', order: 2,
     name: 'Access Governance',
     short: 'Define a role once, then provision, review and revoke access everywhere.',
     headline: 'Define a role once. Manage access everywhere.',
@@ -103,7 +107,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'revenue-assurance', order: 3,
+    slug: 'revenue-assurance', appView: 'report', screenshot: '/screens/revenue-assurance.webp', order: 3,
     name: 'Revenue Funnel Assurance',
     short: 'Pressure-tests the tracking, routing and attribution behind your revenue numbers.',
     headline: 'Don’t just measure your revenue funnel. Pressure-test it.',
@@ -144,7 +148,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'workforce-analytics', order: 4,
+    slug: 'workforce-analytics', appView: 'dashboard', screenshot: '/screens/workforce-analytics.webp', order: 4,
     name: 'Workforce Analytics',
     short: 'Connects payroll hours to the work your teams actually deliver.',
     headline: 'Connect what you pay your workforce to what your workforce delivers.',

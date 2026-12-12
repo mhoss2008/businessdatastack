@@ -4,16 +4,20 @@ interface Props { p: Product; }
 const { p } = Astro.props;
 ---
 <a class="card pcard" href={`/products/${p.slug}/`}>
+  <span class="thumb"><img src={p.screenshot} alt={`Screenshot of the ${p.name} app`} width="1440" height="900" loading="lazy"></span>
   <span class="chip early">Early access</span>
   <h3>{p.name}</h3>
   <p>{p.short}</p>
-  <ul class="pv" aria-label="Example preview">
-    {p.preview.map((r) => <li><span>{r.label}</span><span class={r.tone === 'flag' ? 'flag' : r.tone === 'fixed' ? 'fixed' : 'plainv'}>{r.value}</span></li>)}
-  </ul>
-  <span class="link">See the product and demo →</span>
+  <span class="link">See the product and try the app →</span>
 </a>
 <style>
-  .pcard { display: flex !important; flex-direction: column; gap: 10px; }
+  .pcard { display: flex !important; flex-direction: column; gap: 10px; padding: 0 !important; overflow: hidden; }
+  .pcard > :not(.thumb) { margin-inline: 24px !important; }
+  .pcard > .link { margin-bottom: 22px !important; margin-top: auto !important; }
+  .thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel); border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .3s; }
+  .pcard:hover .thumb img { transform: scale(1.02); }
+  .pcard p { flex-grow: 1; }
   .pcard .chip { align-self: flex-start; }
   .pcard h3 { margin: 4px 0 0; }
   .pcard p { margin: 0; }

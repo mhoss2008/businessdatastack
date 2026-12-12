@@ -1,19 +1,36 @@
 ---
 import Logo from './Logo.astro';
+import { PRODUCTS } from '../data/products';
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/products/', label: 'Products' },
   { href: '/consulting/', label: 'Consulting' },
   { href: '/blog/', label: 'Blog' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
 const current = (h: string) => path === h || path.startsWith(h);
+const products = [...PRODUCTS].sort((a, b) => a.order - b.order);
 ---
 <header class="site-header">
   <div class="wrap hbar">
     <a class="brand" href="/"><Logo />Business Data Stack</a>
     <nav aria-label="Main" class="nav" id="nav">
+      <div class="dd" id="dd">
+        <button type="button" class="ddbtn" aria-expanded="false" aria-controls="ddmenu" aria-current={current('/products/') ? 'page' : undefined}>
+          Products <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="ddmenu" id="ddmenu">
+          <ul>
+            {products.map((p) => (
+              <li><a href={`/products/${p.slug}/`}>
+                <img src={p.screenshot} alt="" width="96" height="60" loading="lazy">
+                <span><b>{p.name}</b><small>{p.short}</small></span>
+              </a></li>
+            ))}
+          </ul>
+          <a class="all" href="/products/">All products →</a>
+        </div>
+      </div>
       {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
       <a class="btn cta" href="/review/" data-cta="header-review">Free architecture review</a>
     </nav>
@@ -26,21 +43,47 @@ const current = (h: string) => path === h || path.startsWith(h);
 <script>
   const b = document.getElementById('menu')!, n = document.getElementById('nav')!;
   b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
+  const dd = document.getElementById('dd')!, db = dd.querySelector<HTMLButtonElement>('.ddbtn')!;
+  const set = (o: boolean) => { dd.classList.toggle('open', o); db.setAttribute('aria-expanded', String(o)); };
+  db.addEventListener('click', (e) => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+  const hover = matchMedia('(hover: hover) and (min-width: 961px)');
+  let t: number | undefined;
+  dd.addEventListener('mouseenter', () => { if (hover.matches) { clearTimeout(t); set(true); } });
+  dd.addEventListener('mouseleave', () => { if (hover.matches) t = window.setTimeout(() => set(false), 150); });
+  document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dd.classList.contains('open')) { set(false); db.focus(); } });
 </script>
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
-  .hbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
+  .hbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; position: relative; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
   .nav { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 550; }
-  .nav a:not(.btn) { color: var(--body); text-decoration: none; padding-block: 8px; }
-  .nav a:not(.btn):hover, .nav a[aria-current] { color: var(--accent); }
+  .nav > a:not(.btn), .ddbtn { color: var(--body); text-decoration: none; padding-block: 8px; }
+  .nav > a:not(.btn):hover, .nav > a[aria-current], .ddbtn:hover, .ddbtn[aria-current] { color: var(--accent); }
   .nav .cta { min-height: 42px; padding: 9px 16px; font-size: 15px; }
+  .dd { position: relative; }
+  .ddbtn { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-weight: 550; background: none; border: 0; cursor: pointer; min-height: 44px; }
+  .ddbtn svg { transition: transform .15s; }
+  .dd.open .ddbtn svg { transform: rotate(180deg); }
+  .ddmenu { display: none; position: absolute; top: calc(100% + 10px); left: -20px; width: 480px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(11,27,51,.16); padding: 10px; }
+  .ddmenu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+  .dd.open .ddmenu { display: block; }
+  .ddmenu ul { list-style: none; margin: 0; padding: 0; }
+  .ddmenu li a { display: flex; gap: 14px; align-items: center; padding: 10px; border-radius: 10px; text-decoration: none; color: var(--body); }
+  .ddmenu li a:hover, .ddmenu li a:focus-visible { background: var(--panel); }
+  .ddmenu img { width: 96px; height: 60px; object-fit: cover; object-position: top left; border-radius: 6px; border: 1px solid var(--line); flex: none; }
+  .ddmenu b { display: block; color: var(--ink); font-size: 15px; }
+  .ddmenu small { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); font-weight: 450; }
+  .ddmenu .all { display: block; padding: 10px; margin-top: 4px; border-top: 1px solid var(--line); font-weight: 650; text-decoration: none; }
   .menu { display: none; align-items: center; gap: 6px; font: inherit; font-weight: 600; font-size: 15px; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: var(--ink); cursor: pointer; min-height: 44px; }
   @media (max-width: 960px) {
     .menu { display: inline-flex; }
-    .nav { display: none; position: absolute; left: 0; right: 0; top: 72px; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 18px 18px; box-shadow: 0 18px 30px rgba(11,27,51,.08); }
+    .nav { display: none; position: absolute; left: 0; right: 0; top: 72px; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 18px 18px; box-shadow: 0 18px 30px rgba(11,27,51,.08); max-height: calc(100vh - 72px); overflow-y: auto; }
     .nav.open { display: flex; }
-    .nav a:not(.btn) { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .nav > a:not(.btn), .ddbtn { padding: 13px 0; border-bottom: 1px solid var(--line); width: 100%; justify-content: space-between; text-align: left; }
     .nav .cta { margin-top: 14px; min-height: 48px; }
+    .ddmenu { position: static; width: auto; box-shadow: none; border: 0; padding: 4px 0 8px; }
+    .ddmenu::before { display: none; }
+    .ddmenu img { width: 72px; height: 45px; }
   }
 </style>

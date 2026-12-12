@@ -4,22 +4,11 @@ import LeadForm from '../../components/LeadForm.astro';
 import Faq from '../../components/Faq.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { PRODUCTS, type Product } from '../../data/products';
-import ValidationDemo from '../../demos/ValidationDemo.astro';
-import AccessDemo from '../../demos/AccessDemo.astro';
-import FunnelDemo from '../../demos/FunnelDemo.astro';
-import WorkforceDemo from '../../demos/WorkforceDemo.astro';
 
 export function getStaticPaths() {
   return PRODUCTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: Product };
-const demos: Record<string, any> = {
-  'salesforce-validation': ValidationDemo,
-  'access-governance': AccessDemo,
-  'revenue-assurance': FunnelDemo,
-  'workforce-analytics': WorkforceDemo,
-};
-const Demo = demos[p.slug];
 const others = PRODUCTS.filter((x) => x.slug !== p.slug).slice(0, 2);
 const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, description: p.subhead, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@type': 'Organization', name: 'Business Data Stack LLC' } };
 ---
@@ -34,13 +23,23 @@ const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', n
       <p class="lede">{p.subhead}</p>
       <div class="actions">
         <a class="btn" href="#early-access" data-cta={`${p.slug}-hero-early-access`}>Request early access</a>
-        <a class="btn ghost" href="#demo" data-cta={`${p.slug}-hero-demo`}>Try the demo</a>
+        <a class="btn ghost" href="#app" data-cta={`${p.slug}-hero-app`}>Try the app</a>
       </div>
     </div>
-    <div class="preview" aria-label="Interface preview">
-      <div class="pbar"><b>{p.name}</b><span>Example data</span></div>
-      <ul>{p.preview.map((r) => <li><span>{r.label}</span><span class={r.tone === 'flag' ? 'flag' : r.tone === 'fixed' ? 'fixed' : 'pv'}>{r.value}</span></li>)}</ul>
-      <p class="value">{p.value}</p>
+    <a class="shot" href={`/products/${p.slug}/app/#${p.appView}`} data-cta={`${p.slug}-hero-shot`}>
+      <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>businessdatastack.com/products/{p.slug}/app</span></span>
+      <img src={p.screenshot} alt={`Screenshot of the ${p.name} app`} width="1440" height="900" loading="eager">
+    </a>
+  </section>
+
+  <!-- Interactive product: the working app, right after the hero -->
+  <section class="appsec" id="app">
+    <div class="wrap">
+      <div class="apphead">
+        <div><h2>Try the app</h2><p>Working software, running in your browser. Start with the sample data, or load exports from your own systems. Nothing leaves your device.</p></div>
+        <a class="btn ghost" href={`/products/${p.slug}/app/#${p.appView}`} data-cta={`${p.slug}-app-fullscreen`}>Open full screen</a>
+      </div>
+      <iframe class="appframe" src={`/products/${p.slug}/app/?embed=1#${p.appView}`} title={`${p.name} app`} loading="lazy"></iframe>
     </div>
   </section>
 
@@ -49,14 +48,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', n
     <div class="wrap split">
       <div><h2>The problem</h2></div>
       <div>{p.problem.map((t) => <p class="lede">{t}</p>)}<p class="sol"><b>The solution.</b> {p.solution}</p></div>
-    </div>
-  </section>
-
-  <!-- 4–5. Interactive demonstration -->
-  <section class="section" id="demo">
-    <div class="wrap">
-      <div class="head"><h2>Try it</h2><p>A working demo on simulated data. Nothing you enter leaves your browser, and no real systems are connected.</p></div>
-      {Demo && <Demo />}
     </div>
   </section>
 
@@ -131,13 +122,17 @@ const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', n
   .crumbs a { color: var(--muted); }
   .ht h1 { margin: 14px 0 16px; font-size: clamp(2.1rem, 4.4vw, 3.2rem); }
   .ht .lede { margin-bottom: 22px; }
-  .preview { flex: 1 1 360px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 48px rgba(11,27,51,.10); overflow: hidden; }
-  .pbar { display: flex; justify-content: space-between; gap: 8px; background: var(--navy); color: #94A3B8; padding: 12px 18px; font-size: 13px; }
-  .pbar b { color: #fff; }
-  .preview ul { list-style: none; margin: 0; padding: 8px 18px; }
-  .preview li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink); }
-  .preview .pv { font-weight: 650; }
-  .value { margin: 0; padding: 14px 18px 18px; font-weight: 650; color: var(--accent-dark); }
+  .shot { flex: 1.1 1 440px; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(11,27,51,.16); background: #fff; text-decoration: none; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .chrome { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #E9EEF6; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #C3CEE0; }
+  .chrome span { margin-left: 8px; background: #fff; border-radius: 6px; padding: 2px 10px; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .appsec { background: var(--navy); padding-block: 56px 64px; }
+  .apphead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+  .apphead h2 { color: #fff; margin-bottom: 6px; }
+  .apphead p { color: #CBD5E1; margin: 0; max-width: 640px; }
+  .apphead .btn.ghost { color: #fff; border-color: #fff; }
+  .appframe { display: block; width: 100%; height: min(860px, 88vh); border: 0; border-radius: 14px; background: #F5F7FB; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
   .sol { margin-top: 8px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
   .sol b { color: var(--ink); }
   .caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px 24px; }

@@ -46,4 +46,4 @@ The durable fix is to treat documentation and validation as part of every change
 - **Assess** each change: which SOPs and tests does it touch, and how risky is it?
 - **Revise and revalidate** in the same change record, with review and approval by the right people.
 
-That is the workflow we are building into [Salesforce Continuous Validation](/products/salesforce-validation/). It detects the change, drafts the SOP redline and test plan, and leaves every approval with your quality team. You can try it on simulated data on the product page.
+That is the workflow we are building into [Salesforce Continuous Validation](/products/salesforce-validation/). It detects the change, drafts the SOP redline and test plan, and leaves every approval with your quality team. You can try the app on the product page, with sample flows or your own Flow metadata files.
