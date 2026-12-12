@@ -3,9 +3,9 @@ import type { Product } from '../data/products';
 interface Props { p: Product; }
 const { p } = Astro.props;
 ---
-<a class="card pcard" href={`/products/${p.slug}/`}>
+<a class="card pcard" href={`/products/${p.slug}/`} style={`--pa:${p.brand.accent};--pd:${p.brand.deep};--pt:${p.brand.tint}`}>
   <span class="thumb"><img src={p.screenshot} alt={`Screenshot of the ${p.name} app`} width="1440" height="900" loading="lazy"></span>
-  <span class="chip early">Early access</span>
+  <span class="tags"><span class="gl"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d={p.brand.glyph} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="chip early">Early access</span></span>
   <h3>{p.name}</h3>
   <p>{p.short}</p>
   <span class="link">See the product and try the app →</span>
@@ -14,11 +14,12 @@ const { p } = Astro.props;
   .pcard { display: flex !important; flex-direction: column; gap: 10px; padding: 0 !important; overflow: hidden; }
   .pcard > :not(.thumb) { margin-inline: 24px !important; }
   .pcard > .link { margin-bottom: 22px !important; margin-top: auto !important; }
-  .thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel); border-bottom: 1px solid var(--line); margin-bottom: 8px; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .3s; }
+  .thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: 8px; padding: 22px 0 0 26px; background: radial-gradient(420px 240px at 85% 10%, color-mix(in srgb, var(--pa) 60%, transparent), transparent 70%), linear-gradient(150deg, var(--pd), #0B1B33); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; border-radius: 10px 0 0 0; box-shadow: 0 18px 40px rgba(0,0,0,.4); transition: transform .3s; }
+  .tags { display: flex; gap: 10px; align-items: center; }
+  .gl { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--pt); color: var(--pd); }
   .pcard:hover .thumb img { transform: scale(1.02); }
   .pcard p { flex-grow: 1; }
-  .pcard .chip { align-self: flex-start; }
   .pcard h3 { margin: 4px 0 0; }
   .pcard p { margin: 0; }
   .pv { list-style: none; margin: 6px 0 6px; padding: 10px 14px; background: var(--panel); border-radius: 10px; font-size: 14px; flex-grow: 1; }

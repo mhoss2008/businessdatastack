@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import Faq from '../../components/Faq.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import ProductHero from '../../components/ProductHero.astro';
 import { PRODUCTS, type Product } from '../../data/products';
 
 export function getStaticPaths() {
@@ -14,23 +15,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', n
 ---
 <Base title={p.name} description={`${p.headline} ${p.subhead}`}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <!-- 1–2. Hero, value proposition, primary call to action, interface preview -->
-  <section class="wrap hero">
-    <div class="ht">
-      <div class="crumbs"><a href="/products/">Products</a> / <span>{p.name}</span></div>
-      <span class="chip early">Early access</span>
-      <h1>{p.headline}</h1>
-      <p class="lede">{p.subhead}</p>
-      <div class="actions">
-        <a class="btn" href="#early-access" data-cta={`${p.slug}-hero-early-access`}>Request early access</a>
-        <a class="btn ghost" href="#app" data-cta={`${p.slug}-hero-app`}>Try the app</a>
-      </div>
-    </div>
-    <a class="shot" href={`/products/${p.slug}/app/#${p.appView}`} data-cta={`${p.slug}-hero-shot`}>
-      <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>businessdatastack.com/products/{p.slug}/app</span></span>
-      <img src={p.screenshot} alt={`Screenshot of the ${p.name} app`} width="1440" height="900" loading="eager">
-    </a>
-  </section>
+  <!-- 1–2. Branded hero (rules: site/BRAND.md) -->
+  <div class="brandvars" style={`--pa:${p.brand.accent};--pd:${p.brand.deep};--pt:${p.brand.tint}`}>
+  <ProductHero p={p} />
 
   <!-- Interactive product: the working app, right after the hero -->
   <section class="appsec" id="app">
@@ -114,20 +101,10 @@ const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', n
       <div class="grid two">{others.map((o) => <ProductCard p={o} />)}</div>
     </div>
   </section>
+  </div>
 </Base>
 <style>
-  .hero { padding-block: 40px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
-  .ht { flex: 1.3 1 480px; }
-  .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
-  .crumbs a { color: var(--muted); }
-  .ht h1 { margin: 14px 0 16px; font-size: clamp(2.1rem, 4.4vw, 3.2rem); }
-  .ht .lede { margin-bottom: 22px; }
-  .shot { flex: 1.1 1 440px; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(11,27,51,.16); background: #fff; text-decoration: none; }
-  .shot img { display: block; width: 100%; height: auto; }
-  .chrome { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #E9EEF6; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-  .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #C3CEE0; }
-  .chrome span { margin-left: 8px; background: #fff; border-radius: 6px; padding: 2px 10px; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .appsec { background: var(--navy); padding-block: 56px 64px; }
+  .appsec { background: linear-gradient(180deg, var(--pd), #0B1B33); padding-block: 56px 64px; }
   .apphead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
   .apphead h2 { color: #fff; margin-bottom: 6px; }
   .apphead p { color: #CBD5E1; margin: 0; max-width: 640px; }
@@ -137,9 +114,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', n
   .sol b { color: var(--ink); }
   .caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px 24px; }
   .caps li { padding: 10px 0 10px 30px; border-bottom: 1px solid var(--line); position: relative; color: var(--ink); }
-  .caps li::before { content: ''; position: absolute; left: 0; top: 14px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-soft); box-shadow: inset 0 0 0 4px var(--accent); }
+  .caps li::before { content: ''; position: absolute; left: 0; top: 14px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-soft); box-shadow: inset 0 0 0 4px var(--pa); background: var(--pt); }
   .how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px; }
-  .how li { border-top: 3px solid var(--accent); padding-top: 14px; }
+  .how li { border-top: 3px solid var(--pa); padding-top: 14px; }
   .how h3 { margin: 6px 0; }
   .how p { margin: 0; font-size: 15px; }
   .aud { margin-top: 22px; }

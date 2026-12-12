@@ -126,6 +126,12 @@ const { title, slug, description } = Astro.props;
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; }
   .clickrow { cursor: pointer; }
   .mark { background: #FEF3C7; }
+  .chat .msgs { display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto; padding: 4px; }
+  .msg { max-width: 86%; padding: 10px 14px; border-radius: 14px; font-size: 15px; line-height: 1.45; }
+  .msg.you { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.agent { align-self: flex-start; background: var(--panel); color: var(--ink); border-bottom-left-radius: 4px; }
+  .sugs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .sugs .b { font-size: 13px; min-height: 34px; padding: 6px 10px; font-weight: 600; }
 </style>
 </body>
 </html>

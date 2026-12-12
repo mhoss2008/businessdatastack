@@ -11,7 +11,7 @@ export const SYSTEMS: Record<string, SystemNode> = {
     fix: 'Revenue Funnel Assurance', fixHref: '/products/revenue-assurance/', kind: 'Product' },
   crm: { key: 'crm', name: 'CRM', tool: 'Salesforce', flag: 'Undocumented flow changes', after: 'Each flow change is detected, the SOP revision is drafted and revalidation runs before release.',
     detail: 'The complaint intake flow changed after validation. The SOP that describes it no longer matches.',
-    fix: 'Salesforce Continuous Validation', fixHref: '/products/salesforce-validation/', kind: 'Product' },
+    fix: 'Automated System Validation', fixHref: '/products/system-validation/', kind: 'Product' },
   erp: { key: 'erp', name: 'ERP', tool: 'Acumatica or NetSuite', flag: 'Upgrade-blocking customizations', after: 'Old customizations are replaced with standard features, so upgrades are routine again.',
     detail: 'Custom screens built years ago turn every upgrade into a project.',
     fix: 'ERP modernization', fixHref: '/consulting/#erp', kind: 'Consulting' },
@@ -27,10 +27,12 @@ export const SYSTEMS: Record<string, SystemNode> = {
 };
 
 export const FIXES: { finding: string; fix: string; href: string; kind: 'Product' | 'Consulting' }[] = [
-  { finding: 'Salesforce changes are not reflected in SOPs or validation evidence', fix: 'Salesforce Continuous Validation', href: '/products/salesforce-validation/', kind: 'Product' },
+  { finding: 'System changes are not reflected in SOPs or validation evidence', fix: 'Automated System Validation', href: '/products/system-validation/', kind: 'Product' },
   { finding: 'People keep access after they change roles or leave', fix: 'Access Governance', href: '/products/access-governance/', kind: 'Product' },
   { finding: 'Marketing numbers cannot be traced to real leads and revenue', fix: 'Revenue Funnel Assurance', href: '/products/revenue-assurance/', kind: 'Product' },
   { finding: 'Labor cost is not connected to work delivered', fix: 'Workforce Analytics', href: '/products/workforce-analytics/', kind: 'Product' },
+  { finding: 'Month-end close takes a week or more', fix: '3-Day Close', href: '/products/three-day-close/', kind: 'Product' },
+  { finding: 'POs run out mid-project and invoices go on hold', fix: 'Modern AP', href: '/products/modern-ap/', kind: 'Product' },
   { finding: 'The ERP no longer fits how the business runs', fix: 'ERP modernization', href: '/consulting/#erp', kind: 'Consulting' },
   { finding: 'Salesforce is cluttered, slow to change or poorly integrated', fix: 'Salesforce and CRM', href: '/consulting/#salesforce', kind: 'Consulting' },
   { finding: 'Teams disagree on the numbers', fix: 'Data and analytics', href: '/consulting/#data', kind: 'Consulting' },

@@ -55,7 +55,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     <div class="wrap">
       <div class="head">
         <h2>Products</h2>
-        <p>Software for the problems these reviews keep finding. All four are in early access, each with a working app you can try in your browser on sample data or your own exports.</p>
+        <p>Software for the problems these reviews keep finding. All are in early access, each with a working app you can try in your browser on sample data or your own exports.</p>
       </div>
       <div class="grid two">{PRODUCTS.map((p) => <ProductCard p={p} />)}</div>
       <p class="sample" style="margin-top:14px">Screenshots show each app running on sample data.</p>

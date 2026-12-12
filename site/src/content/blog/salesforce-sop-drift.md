@@ -3,7 +3,7 @@ title: "Your Salesforce flows changed. Did your SOPs?"
 description: "Why validated Salesforce processes drift away from their SOPs and validation evidence, how to spot it, and how to keep documentation in step with every change."
 date: 2026-12-10
 tags: ["Salesforce", "Compliance"]
-product: "salesforce-validation"
+product: "system-validation"
 ---
 
 In regulated companies, Salesforce often runs processes that an auditor cares about: complaint intake, service records, field corrections, returns. Those processes were validated once, and the SOPs that describe them were approved once. Salesforce, however, keeps changing.
@@ -46,4 +46,4 @@ The durable fix is to treat documentation and validation as part of every change
 - **Assess** each change: which SOPs and tests does it touch, and how risky is it?
 - **Revise and revalidate** in the same change record, with review and approval by the right people.
 
-That is the workflow we are building into [Salesforce Continuous Validation](/products/salesforce-validation/). It detects the change, drafts the SOP redline and test plan, and leaves every approval with your quality team. You can try the app on the product page, with sample flows or your own Flow metadata files.
+That is the workflow behind [Automated System Validation](/products/system-validation/). It links each SOP to the artifacts it depends on in Salesforce and your other systems, detects changes, re-runs the linked validation workflows automatically, and leaves every approval with your quality team. You can try the app on the product page, with sample flows or your own Flow metadata files.

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video storyboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; font-family: Inter, system-ui, sans-serif; background: #0B1B33; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .field { position: absolute; inset: 0; background:
+      radial-gradient(700px 420px at 78% 25%, color-mix(in srgb, var(--pa) 55%, transparent), transparent 70%),
+      radial-gradient(600px 400px at 5% 110%, color-mix(in srgb, var(--pa) 25%, transparent), transparent 70%),
+      linear-gradient(160deg, var(--pd) 0%, #0B1B33 100%); }
+  .field::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1.2px); background-size: 22px 22px; }
+  .title { position: absolute; left: 96px; top: 150px; width: 1000px; color: #fff; }
+  .glyph { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: var(--pa); color: var(--pd); margin-bottom: 26px; box-shadow: 0 14px 36px color-mix(in srgb, var(--pa) 50%, transparent); }
+  .pname { font-size: 26px; font-weight: 700; color: var(--pt); margin-bottom: 14px; }
+  .head { font-size: 62px; line-height: 1.04; font-weight: 800; letter-spacing: -0.025em; }
+  .brand { position: absolute; left: 96px; bottom: 56px; display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 20px; }
+  .shotwrap { position: absolute; left: 80px; top: 54px; width: 1120px; height: 630px; border-radius: 16px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.5); background: #fff; }
+  .shotwrap img { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+  .chrome { position: absolute; left: 0; right: 0; top: 0; height: 34px; background: #E9EEF6; display: flex; align-items: center; gap: 7px; padding: 0 14px; z-index: 2; font-size: 13px; color: #5B6578; }
+  .chrome i { width: 11px; height: 11px; border-radius: 50%; background: #C3CEE0; }
+  .chrome span { margin-left: 10px; background: #fff; border-radius: 6px; padding: 3px 12px; }
+  .cap { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; background: rgba(11,27,51,.92); color: #fff; font-size: 27px; font-weight: 700; padding: 16px 26px 16px 18px; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.35); white-space: nowrap; z-index: 3; }
+  .num { width: 40px; height: 40px; border-radius: 12px; background: var(--pa); color: var(--pd); display: grid; place-items: center; font-size: 20px; font-weight: 800; }
+  .ring { position: absolute; border: 4px solid var(--pa); border-radius: 14px; box-shadow: 0 0 0 9999px rgba(11,27,51,.18); z-index: 2; }
+  .end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; }
+  .end .head { font-size: 58px; margin: 0 0 18px; }
+  .end .url { font-size: 24px; color: var(--pt); font-weight: 600; }
+  .pill { margin-top: 30px; background: #fff; color: var(--pd); font-weight: 800; font-size: 24px; padding: 16px 30px; border-radius: 12px; }
+  .early { display: inline-block; margin-bottom: 20px; font-size: 18px; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.12); color: var(--pt); border: 1px solid rgba(255,255,255,.25); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* window.CFG is injected: { name, headline, glyph, pa, pd, pt, slug, beats: [{src, cap, fx, fy, ring:[x,y,w,h]}] } */
+const C = window.CFG;
+const S = document.documentElement.style;
+S.setProperty('--pa', C.pa); S.setProperty('--pd', C.pd); S.setProperty('--pt', C.pt);
+const logo = '<svg viewBox="2 6 60 52" width="34" height="30"><path fill="#93C5FD" stroke="#0B1B33" stroke-width="2" d="M32 28 58 41 32 54 6 41Z"/><path fill="#3B82F6" stroke="#0B1B33" stroke-width="2" d="M32 19 58 32 32 45 6 32Z"/><path fill="#DBEAFE" stroke="#0B1B33" stroke-width="2" d="M32 10 58 23 32 36 6 23Z"/></svg>';
+const glyph = (s) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}"><path d="${C.glyph}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const T_TITLE = 3.2, T_BEAT = 4.2, T_END = 3.4, FADE = 0.45;
+const scenes = [];
+let t0 = 0;
+scenes.push({ start: t0, dur: T_TITLE, kind: 'title' }); t0 += T_TITLE;
+C.beats.forEach((b, i) => { scenes.push({ start: t0, dur: T_BEAT, kind: 'beat', b, i }); t0 += T_BEAT; });
+scenes.push({ start: t0, dur: T_END, kind: 'end' }); t0 += T_END;
+window.DURATION = t0;
+const root = document.getElementById('root');
+root.innerHTML = scenes.map((s, k) => {
+  if (s.kind === 'title') return `<div class="scene" id="s${k}"><div class="field"></div><div class="title"><div class="glyph">${glyph(34)}</div><div class="pname">${C.name}</div><div class="head">${C.headline}</div></div><div class="brand">${logo}Business Data Stack</div></div>`;
+  if (s.kind === 'end') return `<div class="scene" id="s${k}"><div class="field"></div><div class="end"><span class="early">Early access</span><div class="head">Try it in your browser.</div><div class="url">businessdatastack.com/products/${C.slug}</div><div class="pill">Request early access</div></div><div class="brand">${logo}Business Data Stack</div></div>`;
+  const r = s.b.ring;
+  return `<div class="scene" id="s${k}"><div class="field"></div><div class="shotwrap"><div class="chrome"><i></i><i></i><i></i><span>businessdatastack.com/products/${C.slug}/app</span></div><img src="${s.b.src}" alt="">${r ? `<div class="ring" style="left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px"></div>` : ''}</div><div class="cap"><span class="num">${s.i + 1}</span>${s.b.cap}</div></div>`;
+}).join('');
+const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
+window.seek = (t) => {
+  scenes.forEach((s, k) => {
+    const el = document.getElementById('s' + k);
+    const local = t - s.start;
+    let a = local < 0 || local > s.dur + FADE ? 0 : (k === 0 ? 1 : ease(local / FADE));
+    if (k === scenes.length - 1 && local >= 0) a = ease(local / FADE);
+    el.style.opacity = a;
+    if (a === 0) return;
+    const p = Math.max(0, Math.min(1, local / s.dur));
+    if (s.kind === 'title') {
+      const ti = el.querySelector('.title'); const q = ease(local / 0.9);
+      ti.style.transform = `translateY(${(1 - q) * 26}px)`; ti.style.opacity = q;
+    } else if (s.kind === 'beat') {
+      const img = el.querySelector('img'), b = s.b, sx = 0.875, S = sx * (1 + 0.07 * ease(p));
+      const fx = b.fx ?? 640, fy = b.fy ?? 360;
+      const tx = fx * sx - fx * S, ty = 34 + fy * sx - fy * S;
+      img.style.transform = `translate(${tx}px, ${ty}px) scale(${S})`;
+      const ring = el.querySelector('.ring');
+      if (ring) { const r = b.ring, rp = ease((local - 0.9) / 0.5); ring.style.opacity = rp;
+        ring.style.left = tx + r[0] * S - 6 + 'px'; ring.style.top = ty + r[1] * S - 6 + 'px'; ring.style.width = r[2] * S + 12 + 'px'; ring.style.height = r[3] * S + 12 + 'px'; }
+      const cap = el.querySelector('.cap'); const cp = ease((local - 0.35) / 0.5);
+      cap.style.opacity = cp; cap.style.transform = `translateX(-50%) translateY(${(1 - cp) * 18}px)`;
+    } else {
+      el.querySelector('.end').style.transform = `scale(${0.96 + 0.04 * ease(local / 0.8)})`;
+    }
+  });
+};
+window.seek(0);
+</script>
+</body>
+</html>

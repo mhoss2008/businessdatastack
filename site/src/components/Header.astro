@@ -23,7 +23,7 @@ const products = [...PRODUCTS].sort((a, b) => a.order - b.order);
           <ul>
             {products.map((p) => (
               <li><a href={`/products/${p.slug}/`}>
-                <img src={p.screenshot} alt="" width="96" height="60" loading="lazy">
+                <span class="dthumb" style={`background:linear-gradient(150deg, ${p.brand.deep}, ${p.brand.accent})`}><img src={p.screenshot} alt="" width="96" height="60" loading="lazy"></span>
                 <span><b>{p.name}</b><small>{p.short}</small></span>
               </a></li>
             ))}
@@ -65,18 +65,20 @@ const products = [...PRODUCTS].sort((a, b) => a.order - b.order);
   .ddbtn { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-weight: 550; background: none; border: 0; cursor: pointer; min-height: 44px; }
   .ddbtn svg { transition: transform .15s; }
   .dd.open .ddbtn svg { transform: rotate(180deg); }
-  .ddmenu { display: none; position: absolute; top: calc(100% + 10px); left: -20px; width: 480px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(11,27,51,.16); padding: 10px; }
+  .ddmenu { display: none; position: absolute; top: calc(100% + 10px); left: -20px; width: 440px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(11,27,51,.16); padding: 10px; }
   .ddmenu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
   .dd.open .ddmenu { display: block; }
   .ddmenu ul { list-style: none; margin: 0; padding: 0; }
   .ddmenu li a { display: flex; gap: 14px; align-items: center; padding: 10px; border-radius: 10px; text-decoration: none; color: var(--body); }
   .ddmenu li a:hover, .ddmenu li a:focus-visible { background: var(--panel); }
-  .ddmenu img { width: 96px; height: 60px; object-fit: cover; object-position: top left; border-radius: 6px; border: 1px solid var(--line); flex: none; }
+  .dthumb { width: 104px; height: 64px; border-radius: 8px; padding: 6px 0 0 8px; overflow: hidden; flex: none; }
+  .dthumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 5px 0 0 0; display: block; }
   .ddmenu b { display: block; color: var(--ink); font-size: 15px; }
   .ddmenu small { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); font-weight: 450; }
   .ddmenu .all { display: block; padding: 10px; margin-top: 4px; border-top: 1px solid var(--line); font-weight: 650; text-decoration: none; }
   .menu { display: none; align-items: center; gap: 6px; font: inherit; font-weight: 600; font-size: 15px; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: var(--ink); cursor: pointer; min-height: 44px; }
   @media (max-width: 960px) {
+    .dthumb { width: 80px; height: 50px; }
     .menu { display: inline-flex; }
     .nav { display: none; position: absolute; left: 0; right: 0; top: 72px; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 18px 18px; box-shadow: 0 18px 30px rgba(11,27,51,.08); max-height: calc(100vh - 72px); overflow-y: auto; }
     .nav.open { display: flex; }
@@ -84,6 +86,5 @@ const products = [...PRODUCTS].sort((a, b) => a.order - b.order);
     .nav .cta { margin-top: 14px; min-height: 48px; }
     .ddmenu { position: static; width: auto; box-shadow: none; border: 0; padding: 4px 0 8px; }
     .ddmenu::before { display: none; }
-    .ddmenu img { width: 72px; height: 45px; }
   }
 </style>

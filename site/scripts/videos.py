@@ -1,0 +1,125 @@
+"""Render a short looping marketing video for each product (1280x720, 30 fps, silent, ~19 s).
+
+Usage (from site/):  npm run build && python3 scripts/videos.py [slug ...]
+Needs: pip install playwright pillow && playwright install chromium, and ffmpeg on PATH.
+Each video: title card in the product's colors -> three real app moments with captions -> end card.
+Rules: BRAND.md.
+"""
+import base64, functools, http.server, json, os, pathlib, re, socketserver, subprocess, sys, threading
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = (ROOT / 'src/data/products.ts').read_text()
+GLYPHS = dict(re.findall(r"^\s+(\w+): '([^']+)',$", SRC[SRC.index('export const GLYPHS'):SRC.index('};', SRC.index('export const GLYPHS'))], re.M))
+
+def product(slug):
+    i = SRC.index(f"slug: '{slug}'")
+    block = SRC[i:SRC.index("\n  },\n", i)]
+    m = re.search(r"brand: \{ accent: '([^']+)', deep: '([^']+)', tint: '([^']+)', glyph: GLYPHS\.(\w+) \}", block)
+    name = re.search(r"name: '([^']+)'", block).group(1)
+    head = re.search(r"headline: '((?:[^'\\]|\\.)+)'", block).group(1)
+    return dict(slug=slug, name=name, headline=head, pa=m.group(1), pd=m.group(2), pt=m.group(3), glyph=GLYPHS[m.group(4)])
+
+# Each beat: app view, JS to run first (sets up the moment), element to ring (CSS selector), caption.
+SIGN = "for (const n of ['Dana Ortiz','Quinn Hart','Lee Chen']) { const i=document.querySelector('[data-signname]'); const b=document.querySelector('[data-sign]'); if(!i||!b) break; i.value=n; b.click(); }"
+BEATS = {
+    'system-validation': [
+        ('overview', '', '#app-main .tw', 'Every SOP linked to what it depends on, in five systems.'),
+        ('review', '', '#app-main .box:has(table)', 'A dbt model changes. Validation re-runs on its own.'),
+        ('review', "const t=document.querySelector('#devnote'); t.value='Severity mapping restored for Medium.'; document.querySelector('#fix').click();", None, None),
+    ],
+    'access-governance': [
+        ('overview', '', '#app-main .kpis', 'Every person, every system, checked against their role.'),
+        ('drift', '', '#app-main .tw', 'Leavers and excess access, found and fixed.'),
+        ('lifecycle', None, '#plog', 'Joiners get exactly their role’s access, after approval.'),
+    ],
+    'revenue-assurance': [
+        ('report', '', '#app-main .kpis', 'Find the leads and credit your funnel is losing.'),
+        ('leads', "document.querySelector('details.help')?.removeAttribute('open');", '#app-main .tw', 'Trace every lead from ad click to the CRM.'),
+        ('utm', '', '#app-main .tw', 'Check every campaign link before you spend.'),
+    ],
+    'workforce-analytics': [
+        ('dashboard', '', '#app-main .kpis', 'Payroll hours meet the work people actually complete.'),
+        ('dashboard', '', '#app-main .tw', 'Targets adjust for time off and shorter schedules.'),
+        ('capacity', '', '#app-main .tw', 'Plan capacity before the week starts.'),
+    ],
+    'three-day-close': [
+        ('checklist', '', '#app-main .kpis', 'Every step of your close, documented. Today: day 9.'),
+        ('checklist', "document.querySelector('#sw').click();", '#app-main .kpis', 'Flip the switch: every step automated. Closed on day 3.'),
+        ('timeline', '', '#app-main .gantt', 'Steps run in parallel instead of waiting in line.'),
+    ],
+    'modern-ap': [
+        ('agent', '', '#app-main .chat', 'Ask for a PO in plain language. The agent drafts it.'),
+        ('budgets', '', '#app-main .tw', 'See which budgets run out before the work is done.'),
+        ('approvals', '', '#app-main .box', 'Follow-on POs are drafted and routed to the right reviewer.'),
+    ],
+}
+
+def capture(pg, base, slug):
+    out = []
+    pg.goto(f'{base}/products/{slug}/app/?embed=1#{BEATS[slug][0][0]}')
+    pg.evaluate('localStorage.clear()')
+    for view, setup, ring, cap in BEATS[slug]:
+        pg.goto(f'{base}/products/{slug}/app/?embed=1#{view}'); pg.reload(); pg.wait_for_timeout(500)
+        pg.add_style_tag(content='.banner{display:none!important}')
+        if slug == 'system-validation' and cap is None:
+            pg.evaluate(setup); pg.wait_for_timeout(200); pg.evaluate(SIGN); pg.wait_for_timeout(200)
+            pg.evaluate("document.querySelector('.grid2').scrollIntoView({block:'center'})"); pg.wait_for_timeout(200)
+            ring, cap = '#app-main .grid2', 'Fix, retest and sign off, with a full audit trail.'
+        elif slug == 'access-governance' and setup is None:
+            pg.fill('#on', 'Riley Chen'); pg.dispatch_event('#on', 'change')
+            pg.select_option('#ot', 'Financial Controller'); pg.wait_for_timeout(200)
+            pg.click('[data-oapp="0"]'); pg.wait_for_timeout(100); pg.click('[data-oapp="1"]'); pg.wait_for_timeout(100)
+            pg.click('#prov'); pg.wait_for_timeout(300)
+        else:
+            if setup: pg.evaluate(setup); pg.wait_for_timeout(250)
+        if ring: pg.evaluate(f"document.querySelector({json.dumps(ring)}).scrollIntoView({{block:'center'}})"); pg.wait_for_timeout(200)
+        box = pg.locator(ring).first.bounding_box() if ring else None
+        jpg = pg.screenshot(type='jpeg', quality=92)
+        r = [round(box['x']), round(max(0, box['y'])), round(min(box['width'], 1280 - box['x'] - 8)), round(min(box['height'], 700 - max(0, box['y'])))] if box else None
+        out.append(dict(src='data:image/jpeg;base64,' + base64.b64encode(jpg).decode(), cap=cap, ring=r,
+                        fx=(r[0] + r[2] / 2) if r else 640, fy=(r[1] + r[3] / 2) if r else 360))
+    return out
+
+def render(pg, cfg, dest, preview=None):
+    pg.add_init_script(f'window.CFG = {json.dumps(cfg)};')
+    pg.goto((ROOT / 'scripts/video-template.html').as_uri()); pg.wait_for_timeout(600)
+    dur = pg.evaluate('window.DURATION'); n = int(round(dur * 30))
+    if preview:
+        for t in preview:
+            pg.evaluate(f'window.seek({t})'); pg.screenshot(path=f'{preview_dir}/{cfg["slug"]}_{t:05.2f}.jpg', type='jpeg', quality=85)
+        return dur
+    tmp = str(dest) + '.part.mp4'
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-',
+                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', tmp], stdin=subprocess.PIPE)
+    for i in range(n):
+        pg.evaluate(f'window.seek({i / 30})')
+        ff.stdin.write(pg.screenshot(type='jpeg', quality=92))
+    ff.stdin.close()
+    if ff.wait() == 0: os.replace(tmp, dest)
+    else: raise SystemExit('ffmpeg failed')
+    return dur
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    preview = [1.5, 4.4, 6.9, 9.0, 15.5, 18.0] if '--preview' in args else None
+    preview_dir = os.environ.get('PREVIEW_DIR', '/tmp')
+    slugs = [a for a in args if not a.startswith('--')] or list(BEATS)
+    httpd = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT / 'dist')))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = f'http://127.0.0.1:{httpd.server_address[1]}'
+    (ROOT / 'public/video').mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for slug in slugs:
+            cap_pg = b.new_page(viewport={'width': 1280, 'height': 720})
+            beats = capture(cap_pg, base, slug); cap_pg.close()
+            cfg = product(slug); cfg['beats'] = beats
+            vid_pg = b.new_page(viewport={'width': 1280, 'height': 720})
+            dur = render(vid_pg, cfg, ROOT / f'public/video/{slug}.mp4', preview); vid_pg.close()
+            print(f'{slug}: {dur:.1f}s')
+        b.close()
+    httpd.shutdown()

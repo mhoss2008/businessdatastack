@@ -16,6 +16,19 @@ export type Product = {
   appView: string;
   /** Screenshot of the app. Required: every product shows one (run scripts/screenshots.py). */
   screenshot: string;
+  /** Short looping marketing video (scripts/videos.py). */
+  video: string;
+  /** Product identity. Rules in site/BRAND.md. */
+  brand: { accent: string; deep: string; tint: string; glyph: string };
+};
+
+export const GLYPHS = {
+  shield: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3zM9 12l2 2 4-4',
+  key: 'M8 11a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM10.8 12.2L20 3M17 6l3 3M14.5 8.5l2 2',
+  funnel: 'M3 4h18l-7 8v6l-4 2v-8L3 4z',
+  bars: 'M5 20v-5M11 20v-9M17 20V5M3 21h18',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',
+  receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
 };
 
 const commonFaq = [
@@ -25,48 +38,49 @@ const commonFaq = [
 
 export const PRODUCTS: Product[] = [
   {
-    slug: 'salesforce-validation', appView: 'detail', screenshot: '/screens/salesforce-validation.webp', order: 1,
-    name: 'Salesforce Continuous Validation',
-    short: 'Keeps SOPs and validation evidence in step with every Salesforce change.',
-    headline: 'Your Salesforce workflows change. Does your compliance documentation?',
-    subhead: 'Continuously align Salesforce workflows, system configuration, controlled documentation and software validation evidence.',
+    slug: 'system-validation', appView: 'review', screenshot: '/screens/system-validation.webp', video: '/video/system-validation.mp4', brand: { accent: '#14B8A6', deep: '#0B3B3A', tint: '#CCFBF1', glyph: GLYPHS.shield }, order: 1,
+    name: 'Automated System Validation',
+    short: 'Links every SOP to the systems it depends on and revalidates automatically when anything changes.',
+    headline: 'Maintain ISO compliance while your systems keep changing.',
+    subhead: 'Link each SOP to the flows, workflows, searches, tasks and models it depends on across Arena, Salesforce, NetSuite, Snowflake and dbt. When any of them changes, validation runs again automatically.',
     value: 'Continuous validation instead of periodic documentation exercises.',
     problem: [
-      'Organizations invest heavily in software validation and compliance documentation. But Salesforce workflows, configuration and business processes keep changing after the initial validation.',
-      'Documentation drifts out of date, changes go unnoticed, and earlier validation evidence may no longer reflect how the system actually works.',
+      'Quality systems are validated once, but the systems underneath them keep changing: a Salesforce flow gets a new branch, a NetSuite approval threshold moves, a dbt model regroups a field, an Arena workflow renames an approver.',
+      'Each change is small and made by a different team. Few of them reach change control, so SOPs, test evidence and reality drift apart until an audit finds it.',
     ],
-    solution: 'A change control and continuous validation platform that monitors Salesforce, detects changes and drafts the documentation and validation updates for formal review.',
-    capabilities: ['Salesforce Flow and configuration discovery', 'Automated workflow documentation', 'Configuration baseline management', 'Detection of workflow and configuration changes', 'Comparison against approved SOPs', 'AI-drafted controlled document revisions', 'Risk and impact assessments', 'Automated end-to-end validation testing', 'Screen recordings and supporting test evidence', 'Change control review and approval', 'Document version history and audit trails', 'Risk-based revalidation'],
+    solution: 'A validation platform that maps every SOP to the artifacts it calls directly or that act on its data, watches those artifacts for changes in every system, and automatically re-runs the validation workflows that cover them, with evidence, deviations and sign-off in one record.',
+    capabilities: ['SOP-to-artifact traceability across systems', 'Links tagged as “calls directly” or “acts on data”', 'Artifact discovery in Arena, Salesforce, NetSuite, Snowflake and dbt', 'Change detection with version history', 'Impact analysis to the SOP section', 'Automatic re-run of linked validation workflows', 'Step-level results with captured evidence', 'Deviations with investigation and fix verification', 'Risk-based revalidation', 'Salesforce Flow version comparison', 'Electronic sign-off by Quality and the system owner', 'Exportable validation records and full audit trail'],
     how: [
-      { title: 'Baseline', text: 'Read-only discovery of flows, objects, fields and permissions, linked to your approved SOPs.' },
-      { title: 'Detect', text: 'Every change in Salesforce is compared with the baseline and the SOPs that describe it.' },
-      { title: 'Draft', text: 'Proposed SOP redlines, a risk assessment and a revalidation test plan are drafted for review.' },
-      { title: 'Approve', text: 'Your quality team reviews, edits and approves. Tests run and evidence is filed with the change record.' },
+      { title: 'Link', text: 'Tag each SOP section with the artifacts it calls directly and the ones that act on its data.' },
+      { title: 'Watch', text: 'Every linked artifact is monitored for new versions in its own system.' },
+      { title: 'Revalidate', text: 'When one changes, the workflows that cover it run again automatically and capture evidence.' },
+      { title: 'Approve', text: 'Deviations are investigated and retested; Quality and the system owner sign off.' },
     ],
     useCases: [
-      { title: 'Complaint handling', text: 'A change to complaint intake triggers a review of the complaint-handling SOP before the next audit, not after it.' },
-      { title: 'Service and field service', text: 'Changes to work orders and service appointments are documented and tested as they happen.' },
-      { title: 'Release management', text: 'Each Salesforce release ships with its documentation updates and validation evidence attached.' },
+      { title: 'Complaint handling', text: 'A Salesforce flow change triggers the complaint-intake workflow and flags the SOP sections to update.' },
+      { title: 'Data you trend on', text: 'A dbt model change that breaks reconciliation to Salesforce is caught before management review uses it.' },
+      { title: 'Returns and change orders', text: 'NetSuite RMA approvals and Arena ECO routing are retested whenever their workflows change.' },
     ],
-    integrations: ['Salesforce Sales, Service and Field Service Cloud', 'Document control systems', 'Jira', 'SharePoint and Google Drive', 'Electronic signature tools'],
+    integrations: ['Arena PLM and QMS', 'Salesforce', 'NetSuite', 'Snowflake', 'dbt', 'Jira', 'Document control systems'],
     benefits: [
-      { title: 'Audit-ready all the time', text: 'Documentation and evidence stay current, so audits stop being a scramble.' },
-      { title: 'Fewer undetected changes', text: 'Every configuration change is seen, assessed and recorded.' },
-      { title: 'Less manual documentation', text: 'Your team reviews drafts instead of writing from scratch.' },
+      { title: 'Audit-ready all the time', text: 'Every change has its impact, test evidence and approvals in one record.' },
+      { title: 'No silent drift', text: 'Changes in any system are seen and traced to the SOPs that depend on them.' },
+      { title: 'Revalidation without the busywork', text: 'Workflows run themselves on change; people review results instead of rerunning scripts.' },
     ],
-    audience: ['Medical device manufacturers', 'Life sciences companies', 'Quality assurance leaders', 'Regulatory affairs teams', 'Salesforce administrators', 'Business systems leaders'],
+    audience: ['ISO 13485 and ISO 9001 manufacturers', 'Medical device and life sciences companies', 'Quality and regulatory teams', 'Business systems and data teams'],
     faq: [
-      { q: 'Does the AI approve changes?', a: 'No. It drafts revisions and test plans. Every change to a controlled document is reviewed and approved by your authorized people.' },
+      { q: 'Does this make us ISO compliant?', a: 'No software does that on its own. It keeps the evidence your quality system needs current: what changed, which SOPs depend on it, how it was retested and who approved it.' },
+      { q: 'What counts as an artifact?', a: 'Anything a process calls or that touches its data: Salesforce flows and validation rules, NetSuite workflows and saved searches, Arena change-order workflows and lifecycles, Snowflake tasks, dbt models and tests.' },
       ...commonFaq,
     ],
     preview: [
-      { label: 'Complaint intake flow', value: 'Changed', tone: 'flag' },
-      { label: 'SOP QA-014 §4.2', value: 'Revision drafted', tone: 'plain' },
-      { label: 'Revalidation tests', value: '6 of 6 passed', tone: 'fixed' },
+      { label: 'dbt model fct_complaints', value: 'Changed', tone: 'flag' },
+      { label: 'Linked SOPs traced', value: 'QA-014, QA-030', tone: 'plain' },
+      { label: 'Revalidation re-ran', value: 'Automatically', tone: 'fixed' },
     ],
   },
   {
-    slug: 'access-governance', appView: 'overview', screenshot: '/screens/access-governance.webp', order: 2,
+    slug: 'access-governance', appView: 'overview', screenshot: '/screens/access-governance.webp', video: '/video/access-governance.mp4', brand: { accent: '#8B5CF6', deep: '#2A1660', tint: '#EDE9FE', glyph: GLYPHS.key }, order: 2,
     name: 'Access Governance',
     short: 'Define a role once, then provision, review and revoke access everywhere.',
     headline: 'Define a role once. Manage access everywhere.',
@@ -107,7 +121,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'revenue-assurance', appView: 'report', screenshot: '/screens/revenue-assurance.webp', order: 3,
+    slug: 'revenue-assurance', appView: 'report', screenshot: '/screens/revenue-assurance.webp', video: '/video/revenue-assurance.mp4', brand: { accent: '#F97316', deep: '#4A1D0A', tint: '#FFEDD5', glyph: GLYPHS.funnel }, order: 3,
     name: 'Revenue Funnel Assurance',
     short: 'Pressure-tests the tracking, routing and attribution behind your revenue numbers.',
     headline: 'Don’t just measure your revenue funnel. Pressure-test it.',
@@ -148,7 +162,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'workforce-analytics', appView: 'dashboard', screenshot: '/screens/workforce-analytics.webp', order: 4,
+    slug: 'workforce-analytics', appView: 'dashboard', screenshot: '/screens/workforce-analytics.webp', video: '/video/workforce-analytics.mp4', brand: { accent: '#84CC16', deep: '#1C2E08', tint: '#ECFCCB', glyph: GLYPHS.bars }, order: 4,
     name: 'Workforce Analytics',
     short: 'Connects payroll hours to the work your teams actually deliver.',
     headline: 'Connect what you pay your workforce to what your workforce delivers.',
@@ -186,6 +200,88 @@ export const PRODUCTS: Product[] = [
       { label: 'Field Service · week 48', value: '96% of target', tone: 'fixed' },
       { label: 'Target adjusted for PTO', value: '−8 hrs', tone: 'plain' },
       { label: 'Cost per appointment', value: '$84', tone: 'plain' },
+    ],
+  },
+  {
+    slug: 'three-day-close', appView: 'checklist', screenshot: '/screens/three-day-close.webp', video: '/video/three-day-close.mp4', brand: { accent: '#F43F5E', deep: '#4C0519', tint: '#FFE4E6', glyph: GLYPHS.calendar }, order: 5,
+    name: '3-Day Close',
+    short: 'Documents every step of your month-end close, then automates the busywork so you close in three days.',
+    headline: 'Close the books in three days, not ten.',
+    subhead: 'Document every step of your month-end close, see where the days go, then flip the switch to see each step automated, from bank reconciliations to the flux review.',
+    value: 'A documented, automated close that finishes on business day 3.',
+    problem: [
+      'Most month-end closes run on a spreadsheet checklist, email reminders and people waiting for other people. Reconciliations, accruals and intercompany entries are rebuilt by hand every month.',
+      'The work isn’t hard; it’s serial. One late subledger or missing accrual pushes every step behind it, and the close stretches to eight or ten business days.',
+    ],
+    solution: 'A close workspace that documents every step with its owner, system, dependency and effort, then applies proven automation patterns to each one: scheduled reconciliations, rule-based accruals, auto-matched intercompany, generated flux commentary, so steps run in parallel and finish on day three.',
+    capabilities: ['Standard close checklist, ready to adapt', 'Owners, systems, dependencies and effort for every step', 'Critical path and day-by-day timeline', 'Manual versus automated view of every step', 'Bank and subledger reconciliation automation', 'Rule-based accruals and prepaids', 'Intercompany matching and eliminations', 'Fixed asset and depreciation runs', 'Flux analysis with drafted commentary', 'Reviewer sign-off on every step', 'Close calendar and reminders', 'Hours and days saved, by step'],
+    how: [
+      { title: 'Document', text: 'Start from a standard close and adjust each step to how your team works today.' },
+      { title: 'Measure', text: 'See the timeline, critical path and hours each step takes.' },
+      { title: 'Automate', text: 'Turn on the automation pattern for each step: scheduled, rule-based or matched.' },
+      { title: 'Review', text: 'People review exceptions and sign off; the close finishes on day three.' },
+    ],
+    useCases: [
+      { title: 'Growing finance teams', text: 'Close faster without adding headcount as transaction volume grows.' },
+      { title: 'Multi-entity companies', text: 'Intercompany and consolidation steps run in parallel instead of in sequence.' },
+      { title: 'ERP migrations', text: 'Document the close before moving to NetSuite or Acumatica, and rebuild it automated.' },
+    ],
+    integrations: ['NetSuite', 'Acumatica', 'Bank feeds', 'Bill.com and AP tools', 'Payroll (ADP)', 'Excel and Google Sheets', 'Snowflake'],
+    benefits: [
+      { title: 'Days back every month', text: 'Parallel, automated steps compress the close to three business days.' },
+      { title: 'Fewer late adjustments', text: 'Reconciliations run daily, so surprises show up before month-end.' },
+      { title: 'A close anyone can run', text: 'Every step is documented with its owner, system and evidence.' },
+    ],
+    audience: ['CFOs and controllers', 'Accounting managers', 'Private equity operating partners', 'Finance systems teams'],
+    faq: [
+      { q: 'Do we need a new ERP?', a: 'No. Most close steps can be automated around NetSuite, Acumatica and the tools you already use.' },
+      ...commonFaq,
+    ],
+    preview: [
+      { label: 'Close today', value: 'Day 9', tone: 'flag' },
+      { label: 'Steps automated', value: '27 of 30', tone: 'plain' },
+      { label: 'Close with automation', value: 'Day 3', tone: 'fixed' },
+    ],
+  },
+  {
+    slug: 'modern-ap', appView: 'agent', screenshot: '/screens/modern-ap.webp', video: '/video/modern-ap.mp4', brand: { accent: '#38BDF8', deep: '#0C2D48', tint: '#E0F2FE', glyph: GLYPHS.receipt }, order: 6,
+    name: 'Modern AP',
+    short: 'Ask for a PO in plain language. Budgets that are about to run out renew themselves and route to the right reviewer.',
+    headline: 'Purchase orders that write, renew and route themselves.',
+    subhead: 'Ask for a PO in plain language. See which budgets will run out before the work is done. Follow-on POs are drafted automatically and routed to the right person to review.',
+    value: 'Simple POs, no surprise budget overruns, and AP that isn’t a bottleneck.',
+    problem: [
+      'AP is slow because the process is slow, not because people are. Requesters don’t know how to raise a PO, so they email AP. POs run out mid-project, invoices bounce, and vendors wait.',
+      'Approvers get the wrong requests, or the right ones too late, and the AP team spends its days chasing people instead of paying invoices.',
+    ],
+    solution: 'An AP workspace with a purchasing agent anyone can talk to, budget burn projections on every open PO, automatically drafted follow-on POs before money runs out, and routing rules that send each request to the right reviewer with everything they need to decide.',
+    capabilities: ['Plain-language PO requests through an agent', 'Vendor, cost center and GL coding suggested from history', 'Budget burn rate and projected run-out date per PO', 'Alerts before budgets are exhausted', 'Automatically drafted follow-on POs', 'Routing by amount, cost center, category and vendor risk', 'Approvals inbox with context and one-click decisions', 'Escalation when approvals stall', 'Invoice to PO matching', 'Vendor bank detail change controls', 'Complete activity history', 'Works with NetSuite and Acumatica purchasing'],
+    how: [
+      { title: 'Ask', text: 'Requesters describe what they need. The agent drafts a coded PO for them to confirm.' },
+      { title: 'Project', text: 'Spend on every open PO is tracked against its budget, with a projected run-out date.' },
+      { title: 'Renew', text: 'Before a budget runs out, a follow-on PO is drafted with the projected amount.' },
+      { title: 'Route', text: 'Rules send each PO to the right reviewer; AP only handles exceptions.' },
+    ],
+    useCases: [
+      { title: 'Professional services', text: 'Consulting and contractor POs renew before invoices start bouncing.' },
+      { title: 'Recurring spend', text: 'Software, facilities and maintenance POs are extended on schedule.' },
+      { title: 'Project purchasing', text: 'Project managers raise POs without learning the ERP.' },
+    ],
+    integrations: ['NetSuite', 'Acumatica', 'Slack and Microsoft Teams', 'Email', 'Bill.com', 'Ramp and card platforms'],
+    benefits: [
+      { title: 'POs in a minute', text: 'Anyone can request a correctly coded PO without knowing the ERP.' },
+      { title: 'No surprise overruns', text: 'Budgets are renewed or reviewed before they run out, not after.' },
+      { title: 'AP that isn’t a bottleneck', text: 'Routine work is automated; people review only what needs judgment.' },
+    ],
+    audience: ['Controllers and AP managers', 'Procurement teams', 'Project and operations managers', 'CFOs'],
+    faq: [
+      { q: 'Does the agent approve spending?', a: 'No. It drafts POs and follow-ons. Approval stays with the people your rules name, every time.' },
+      ...commonFaq,
+    ],
+    preview: [
+      { label: 'PO-1042 Contract engineering', value: 'Runs out in 12 days', tone: 'flag' },
+      { label: 'Follow-on PO drafted', value: '$38,800', tone: 'plain' },
+      { label: 'Routed to', value: 'Engineering director', tone: 'fixed' },
     ],
   },
 ];
