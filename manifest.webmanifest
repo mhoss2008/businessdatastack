@@ -1,7 +1,7 @@
 {
   "name": "Business Data Stack",
   "short_name": "BDS",
-  "description": "Business Data Stack LLC, a San Diego company and the parent company of MiKai Bio.",
+  "description": "Business Data Stack LLC is a California limited liability company based in San Diego.",
   "start_url": "./index.html#/",
   "scope": "./",
   "display": "standalone",

@@ -1,5 +1,5 @@
 /* =========================================================================
-   Business Data Stack (adapted from the MiKai Bio / 626 Therapeutics "Open Door" shell) — application logic
+   Business Data Stack (adapted from the 626 Therapeutics "Open Door" shell) — application logic
 
    THIS FILE CONTAINS NO PROSE. Every user-visible string lives in content/:
 

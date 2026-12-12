@@ -1,7 +1,7 @@
 # Business Data Stack site (businessdatastack.com)
 
-Static site for Business Data Stack LLC, the parent company of MiKai Bio. It
-reuses the MiKai Bio / 626 Therapeutics Research Foundation shell (`app.js`,
+Static site for Business Data Stack LLC. It reuses the 626 Therapeutics
+Research Foundation shell (`app.js`,
 `styles.css`, section `kind`s) with its own blue palette, stack mark, and
 copy. No build step.
 
@@ -17,6 +17,3 @@ copy. No build step.
   businessdatastack.com runs Google Workspace email: never remove or change
   its MX, SPF, DKIM (`google._domainkey`), DMARC or
   google-site-verification records.
-
-Set up the same way as `mhoss2008/mikaibio` (one repo per Cloudflare Pages
-project).

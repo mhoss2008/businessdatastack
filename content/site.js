@@ -5,7 +5,7 @@
    labels, the footer, the disclaimers, and the standard button labels.
    Page-by-page copy lives in content/pages.js.
 
-   This site reuses the MiKai Bio / 626 Therapeutics shell (app.js,
+   This site reuses the 626 Therapeutics shell (app.js,
    styles.css). After ANY edit here, bump BUILD_VERSION in version.js or
    returning visitors keep the old text.
    ========================================================================= */
@@ -18,7 +18,7 @@
     name: "Business Data&nbsp;Stack",
     namePlain: "Business Data Stack",
     expandedName: "",
-    tagline: "A San Diego company and the parent company of MiKai Bio.",
+    tagline: "A California company based in San Diego.",
     email: "tucker@businessdatastack.com",
     /* Booking link (e.g. a Google Calendar appointment schedule). Empty = the
        header button goes to #/contact instead. */
@@ -34,8 +34,7 @@
     statusLine: "Business Data Stack LLC is a California limited liability company.",
 
     disclaimer:
-      "Business Data Stack LLC does business as MiKai Bio. Research consulting and lab services " +
-      "are offered to organizations through MiKai Bio. Content on this site is informational.",
+      "Content on this site is informational.",
 
     copyright: "&copy; Business Data Stack LLC 2026",
 
