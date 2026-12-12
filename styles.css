@@ -387,6 +387,7 @@ strong, b { color: var(--ink-soft); }
 
 .prose h3 { margin-top: 1.6em; }
 .prose h3:first-child { margin-top: 0; }
+.prose + .prose { margin-top: 2em; }
 .prose > p:last-child { margin-bottom: 0; }
 
 /* =========================================================================

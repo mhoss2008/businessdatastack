@@ -63,8 +63,9 @@
 
     /* ------------------------------------------------------------ the menu */
     nav: [
-      { href: "#/",        num: "01", label: "Home",    footerGroup: 1 },
-      { href: "#/contact", num: "02", label: "Contact", footerGroup: 1 }
+      { href: "#/",         num: "01", label: "Home",     footerGroup: 1 },
+      { href: "#/security", num: "02", label: "Security", footerGroup: 1 },
+      { href: "#/contact",  num: "03", label: "Contact",  footerGroup: 1 }
     ],
 
     navLandmarkLabel: "Main",

@@ -6,7 +6,8 @@ Research Foundation shell (`app.js`,
 copy. No build step.
 
 - **Copy:** `content/site.js` (name, nav, footer, email) and
-  `content/pages.js` (one entry per route: `#/` and `#/contact`).
+  `content/pages.js` (one entry per route: `#/`, `#/security`,
+  `#/security/vendor-wire-fraud` and `#/contact`).
 - **After any change:** bump `BUILD_VERSION` in `version.js` (keys the
   service-worker cache) and `lastmod` in `sitemap.xml`.
 - **Local preview:** `python3 -m http.server 8633`, then open
