@@ -243,10 +243,14 @@ function vActivity() {
   ${table([{ k: 'who', h: 'Who' }, { k: 'what', h: 'Event' }], S.get().log)}`;
 }
 
+const teamsSlot = () => `<h2>Microsoft Teams</h2><p class="sub">Request, review and approve POs without leaving Teams. Switch “Viewing Teams as” to see each person’s chat: the requester, and the approver the routing rules picked.</p><div id="tslot"></div>`;
+export { S as apStore, route, submit, nextPo, project, fmtDate, addDays, CC, VENDORS, PEOPLE, log as apLog, autoDraft };
+export type { PO };
 const app = mountApp({
   product: 'modern-ap',
   onReset: () => S.reset(),
   views: [
+    { id: 'teams', label: 'Microsoft Teams', render: teamsSlot, after: () => { void import('./hub').then((h) => h.mountTeams($('#tslot'), 'modern-ap')); } },
     { id: 'agent', label: 'Request a purchase', render: vAgent, after: afterAgent },
     { id: 'budgets', label: 'Budgets and POs', render: vBudgets, after: afterBudgets },
     { id: 'approvals', label: 'Approvals', render: vApprovals, after: afterApprovals },

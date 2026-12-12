@@ -155,6 +155,8 @@ function afterEdit() {
   });
 }
 
+export { S as closeStore, schedule };
+export type { Step };
 const app = mountApp({
   product: 'three-day-close',
   onReset: () => S.reset(),

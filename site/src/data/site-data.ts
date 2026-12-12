@@ -27,6 +27,7 @@ export const SYSTEMS: Record<string, SystemNode> = {
 };
 
 export const FIXES: { finding: string; fix: string; href: string; kind: 'Product' | 'Consulting' }[] = [
+  { finding: 'Requests and approvals live in email and nobody uses the portals', fix: 'BDS Assistant for Teams', href: '/products/teams-assistant/', kind: 'Product' },
   { finding: 'System changes are not reflected in SOPs or validation evidence', fix: 'Automated System Validation', href: '/products/system-validation/', kind: 'Product' },
   { finding: 'People keep access after they change roles or leave', fix: 'Access Governance', href: '/products/access-governance/', kind: 'Product' },
   { finding: 'Marketing numbers cannot be traced to real leads and revenue', fix: 'Revenue Funnel Assurance', href: '/products/revenue-assurance/', kind: 'Product' },

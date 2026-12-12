@@ -29,7 +29,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', n
         </div>
         <div class="ccard">
           <ul>{p.callout.points.map((t) => <li>{t}</li>)}</ul>
-          <a class="btn primary" href="#early-access" data-cta={`${p.slug}-callout`} data-prefill={p.callout.prefill}>{p.callout.cta}</a>
+          <a class="btn primary" href={p.callout.href ?? "#early-access"} data-cta={`${p.slug}-callout`} data-prefill={p.callout.prefill}>{p.callout.cta}</a>
           <p class="small muted" style="margin:10px 0 0">{p.callout.note}</p>
         </div>
       </div>

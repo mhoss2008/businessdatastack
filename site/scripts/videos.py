@@ -29,9 +29,9 @@ BEATS = {
         ('review', "const t=document.querySelector('#devnote'); t.value='Severity mapping restored for Medium.'; document.querySelector('#fix').click();", None, None),
     ],
     'access-governance': [
-        ('overview', '', '#app-main .kpis', 'Every person, every system, checked against their role.'),
+        ('teams', "const s=document.querySelector('#tm-persona'); s.value='Taylor Reed'; s.dispatchEvent(new Event('change')); document.querySelector('#tm-q').value='I need wire approver access to the banking portal'; document.querySelector('#tm-form').requestSubmit();", '#tm-msgs .tm-row:last-child .tm-card', 'Request access in Teams. It is checked against your role.'),
+        ('teams', "const s=document.querySelector('#tm-persona'); s.value='Jo Bennett'; s.dispatchEvent(new Event('change'));", '#tm-msgs .tm-row:last-child .tm-card', 'Managers and IT security approve in the chat.'),
         ('drift', '', '#app-main .tw', 'Leavers and excess access, found and fixed.'),
-        ('lifecycle', None, '#plog', 'Joiners get exactly their role’s access, after approval.'),
     ],
     'revenue-assurance': [
         ('report', '', '#app-main .kpis', 'Find the leads and credit your funnel is losing.'),
@@ -49,9 +49,14 @@ BEATS = {
         ('timeline', '', '#app-main .gantt', 'Steps run in parallel instead of waiting in line.'),
     ],
     'modern-ap': [
-        ('agent', '', '#app-main .chat', 'Ask for a PO in plain language. The agent drafts it.'),
-        ('budgets', '', '#app-main .tw', 'See which budgets run out before the work is done.'),
-        ('approvals', '', '#app-main .box', 'Follow-on POs are drafted and routed to the right reviewer.'),
+        ('teams', '', '#tm-msgs .tm-row:last-child .tm-card', 'Budgets about to run out raise an alert in Teams.'),
+        ('teams', "const s=document.querySelector('#tm-persona'); s.value='Taylor Reed'; s.dispatchEvent(new Event('change')); document.querySelector('#tm-q').value='Brightline Marketing campaign, $12,500 for two months'; document.querySelector('#tm-form').requestSubmit();", '#tm-msgs .tm-row:last-child .tm-card', 'Ask for a PO in plain language. It is drafted and coded.'),
+        ('budgets', '', '#app-main .tw', 'Every PO’s burn rate and run-out date, in the app.'),
+    ],
+    'teams-assistant': [
+        ('teams', "const s=document.querySelector('#tm-persona'); s.value='Taylor Reed'; s.dispatchEvent(new Event('change')); document.querySelector('#tm-q').value='I need wire approver access to the banking portal'; document.querySelector('#tm-form').requestSubmit();", '#app-main .tm-main', 'Ask in Teams. Requests are checked against your role.'),
+        ('teams', "const s=document.querySelector('#tm-persona'); s.value='Jo Bennett'; s.dispatchEvent(new Event('change'));", '#tm-msgs .tm-row:last-child .tm-card', 'Approvals reach the right person as cards, in the chat.'),
+        ('teams', "const s=document.querySelector('#tm-persona'); s.value='Morgan Lee'; s.dispatchEvent(new Event('change'));", '#tm-msgs .tm-row:last-child .tm-card', 'Legal redlines, purchasing and the close run from one bot.'),
     ],
     'automated-contracts': [
         ('portal', "document.querySelector('[data-redline=\"payment\"]').click(); const t=document.querySelector('[data-edit=\"payment\"]'); t.value='Customer pays each invoice within 45 days of the invoice date. Fees are billed annually in advance.'; t.dispatchEvent(new Event('input'));", '#app-main .clause.changed', 'Customers and vendors fill in details and redline in a portal.'),

@@ -250,10 +250,14 @@ function vAudit() {
   ${table([{ k: 'at', h: 'When', r: (a) => esc(when(a.at)) }, { k: 'who', h: 'Who' }, { k: 'what', h: 'Event' }], s.audit)}`;
 }
 
+const teamsSlot = () => `<h2>Microsoft Teams</h2><p class="sub">Access requests, manager and security approvals, access reviews and leaver alerts, all in Teams. Switch “Viewing Teams as” to act as the requester, their manager or IT security.</p><div id="tslot"></div>`;
+export { S as accessStore, analyze, key, roleOf, uname, SENSITIVE, log as accessLog, same };
+export type { Grant, User, Perm };
 const app = mountApp({
   product: 'access-governance',
   onReset: () => { S.reset(); filt = { sys: '', q: '' }; },
   views: [
+    { id: 'teams', label: 'Microsoft Teams', render: teamsSlot, after: () => { void import('./hub').then((h) => h.mountTeams($('#tslot'), 'access-governance')); } },
     { id: 'overview', label: 'Overview', render: vOverview },
     { id: 'inventory', label: 'Access inventory', render: vInventory, after: afterInventory },
     { id: 'roles', label: 'Roles', render: vRoles, after: afterRoles },

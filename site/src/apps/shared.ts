@@ -116,6 +116,9 @@ export const bars = (items: { label: string; value: number; max?: number; tone?:
 export type View = { id: string; label: string; render: () => string; after?: () => void };
 
 export function mountApp(opts: { product: string; views: View[]; onReset: () => void }) {
+  // Engines are shared between apps (the Teams bot drives several); only the page's own app mounts.
+  const page = document.body.dataset.app;
+  if (page && page !== opts.product) return { go: (_id: string) => {}, refresh: () => {}, track: (_a: string, _x: any = {}) => {} };
   const nav = $('#app-nav'), main = $('#app-main');
   const track = (a: string, x: any = {}) => (window as any).bdsTrack?.('app_interaction', { product: opts.product, action: a, ...x });
   let current = opts.views[0].id;

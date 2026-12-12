@@ -21,7 +21,7 @@ export type Product = {
   /** Product identity. Rules in site/BRAND.md. */
   brand: { accent: string; deep: string; tint: string; glyph: string };
   /** Optional call-out band shown right after the hero. */
-  callout?: { eyebrow: string; title: string; text: string; points: string[]; cta: string; note: string; prefill: string };
+  callout?: { eyebrow: string; title: string; text: string; points: string[]; cta: string; note: string; prefill?: string; href?: string };
 };
 
 export const GLYPHS = {
@@ -32,6 +32,7 @@ export const GLYPHS = {
   calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',
   receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
   contract: 'M7 3h7l5 5v13H7zM14 3v5h5M10 12h6M10 15h6M10 18l1.5-1.5 1.5 1.5 1.5-1.5',
+  chat: 'M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12h5',
 };
 
 const commonFaq = [
@@ -40,6 +41,57 @@ const commonFaq = [
 ];
 
 export const PRODUCTS: Product[] = [
+  {
+    slug: 'teams-assistant', appView: 'teams', screenshot: '/screens/teams-assistant.webp', video: '/video/teams-assistant.mp4', brand: { accent: '#7C83FD', deep: '#1E1B4B', tint: '#E0E7FF', glyph: GLYPHS.chat }, order: 0,
+    name: 'BDS Assistant for Teams',
+    short: 'One Microsoft Teams bot for access requests, contracts, purchasing and the month-end close. Your people are already in Teams.',
+    headline: 'Your people are already in Teams. Run the business there.',
+    subhead: 'One Teams bot for access requests, contract approvals, purchase orders and the month-end close. Better compliance, faster turnaround and cleaner data, without asking anyone to learn another app.',
+    value: 'Every request and approval in the tool people already use, recorded and routed by rule.',
+    problem: [
+      'Every system wants its own portal, its own login and its own inbox. People don’t move, so requests arrive by email and chat, approvals wait in queues nobody checks, and the audit trail lives in someone’s mailbox.',
+      'The result is slow approvals, shadow processes and data that has to be re-keyed, which is exactly where compliance gaps and errors come from.',
+    ],
+    solution: 'A single Teams bot over your business systems. People ask in plain language; the bot raises a structured request, checks it against your rules, routes it to the right approver as an actionable card, and writes every decision back to the system of record with who, when and why.',
+    capabilities: ['Plain-language requests in Teams chat', 'Actionable approval cards routed by rule', 'Access requests checked against roles, with manager and IT security approval', 'Access review and leaver alerts with one-click revoke', 'Contract redlines to legal, clause by clause', 'Contract signature, renewals and license additions', 'PO requests and budget run-out alerts', 'Month-end close steps posted to owners on the right day', 'Close status and sign-off for the controller and CFO', 'Every decision written back to the system of record', 'Complete audit trail across products', 'Works with Entra ID single sign-on'],
+    how: [
+      { title: 'Ask', text: 'People ask the bot in Teams, in their own words.' },
+      { title: 'Check', text: 'The request is structured and checked against roles, budgets, contracts and policy.' },
+      { title: 'Route', text: 'The right approver gets an actionable card, in Teams.' },
+      { title: 'Record', text: 'Decisions are written back to the system, with a full audit trail.' },
+    ],
+    useCases: [
+      { title: 'Access requests', text: 'Request, approve and provision access without a ticket.' },
+      { title: 'Deals and contracts', text: 'Legal reviews redlines and sales sends for signature from the same chat.' },
+      { title: 'Finance operations', text: 'POs, budget alerts and the close run from Teams.' },
+    ],
+    integrations: ['Microsoft Teams', 'Microsoft Entra ID', 'Salesforce', 'NetSuite', 'Acumatica', 'DocuSign', 'Jira'],
+    benefits: [
+      { title: 'Better compliance', text: 'Every request follows the rules and every decision is recorded.' },
+      { title: 'Faster turnaround', text: 'Approvals happen where people already are, not in a queue they never open.' },
+      { title: 'Better quality', text: 'Structured cards replace free-text email, so data arrives right the first time.' },
+    ],
+    audience: ['COOs and CFOs', 'IT and security leaders', 'Legal and finance operations', 'Microsoft 365 organizations'],
+    faq: [
+      { q: 'Do we need all the products?', a: 'No. The bot works with whichever products you use, and can call your existing systems directly.' },
+      { q: 'How is it installed?', a: 'As a Microsoft Teams app your IT team approves and deploys, with Entra ID single sign-on. Cards are Adaptive Cards.' },
+      ...commonFaq,
+    ],
+    preview: [
+      { label: 'Access request', value: 'Approved in Teams', tone: 'fixed' },
+      { label: 'Pinecrest redlines', value: '3 to legal', tone: 'flag' },
+      { label: 'Close', value: 'Day 3', tone: 'plain' },
+    ],
+    callout: {
+      eyebrow: 'Why Teams',
+      title: 'Why ask your people to move?',
+      text: 'They already live in Microsoft Teams. Put requests, approvals and tasks there, and keep your systems of record exactly where they are. The bot does the routing, checking and record-keeping.',
+      points: ['Compliance: every decision recorded with who, when and why', 'Speed: approvals in the chat people already read', 'Quality: structured requests instead of free-text email'],
+      cta: 'Try it today',
+      note: 'The demo below runs in your browser on sample data.',
+      href: '#app',
+    },
+  },
   {
     slug: 'system-validation', appView: 'review', screenshot: '/screens/system-validation.webp', video: '/video/system-validation.mp4', brand: { accent: '#14B8A6', deep: '#0B3B3A', tint: '#CCFBF1', glyph: GLYPHS.shield }, order: 1,
     name: 'Automated System Validation',
@@ -83,7 +135,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'access-governance', appView: 'overview', screenshot: '/screens/access-governance.webp', video: '/video/access-governance.mp4', brand: { accent: '#8B5CF6', deep: '#2A1660', tint: '#EDE9FE', glyph: GLYPHS.key }, order: 2,
+    slug: 'access-governance', appView: 'teams', screenshot: '/screens/access-governance.webp', video: '/video/access-governance.mp4', brand: { accent: '#8B5CF6', deep: '#2A1660', tint: '#EDE9FE', glyph: GLYPHS.key }, order: 2,
     name: 'Access Governance',
     short: 'Define a role once, then provision, review and revoke access everywhere.',
     headline: 'Define a role once. Manage access everywhere.',
@@ -256,7 +308,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'modern-ap', appView: 'agent', screenshot: '/screens/modern-ap.webp', video: '/video/modern-ap.mp4', brand: { accent: '#38BDF8', deep: '#0C2D48', tint: '#E0F2FE', glyph: GLYPHS.receipt }, order: 6,
+    slug: 'modern-ap', appView: 'teams', screenshot: '/screens/modern-ap.webp', video: '/video/modern-ap.mp4', brand: { accent: '#38BDF8', deep: '#0C2D48', tint: '#E0F2FE', glyph: GLYPHS.receipt }, order: 6,
     name: 'Modern AP',
     short: 'Ask for a PO in plain language. Budgets that are about to run out renew themselves and route to the right reviewer.',
     headline: 'Purchase orders that write, renew and route themselves.',

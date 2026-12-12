@@ -556,8 +556,10 @@ function vActivity() {
   <button class="b g" id="dla" style="margin-top:12px">Download activity</button>`;
 }
 
+export { S as contractsStore, byId, openLines, finishReview, sign, addLicenses, send, live, endDate, noticeDate, proposal, annual, mk, nextId, log as contractLog, childOf, longDate, shortDate };
+export type { Contract };
 const app = mountApp({
-  product: 'contracts',
+  product: 'automated-contracts',
   views: [
     { id: 'contracts', label: 'Contracts', render: vContracts, after: afterContracts },
     { id: 'request', label: 'New request', render: vRequest, after: afterRequest },
