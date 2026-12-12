@@ -19,7 +19,7 @@
     namePlain: "Business Data Stack",
     expandedName: "",
     tagline: "A California company based in San Diego.",
-    email: "tucker@businessdatastack.com",
+    email: "info@businessdatastack.com",
     /* Booking link (e.g. a Google Calendar appointment schedule). Empty = the
        header button goes to #/contact instead. */
     booking: "",
