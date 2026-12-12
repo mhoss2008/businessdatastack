@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Starting title and description, replaced per route by app.js from
+     content/pages.js. These are the values a crawler sees before any script
+     runs, so keep them matching the "#/" entry in content/pages.js. -->
+<title>Business Data Stack LLC</title>
+<meta name="description" content="Business Data Stack LLC is a San Diego company and the parent company of MiKai Bio, a rare disease research consulting practice.">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<!-- Structured data. Static, no network request; search engines read it inline.
+     This is the one place besides the fallback <title>/<meta> above where
+     copy is repeated outside content/. It has to be static, because a crawler
+     may read it before any script runs. If the company description changes
+     in content/pages.js, change it here too. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Business Data Stack LLC",
+  "url": "https://businessdatastack.com/",
+  "email": "tucker@businessdatastack.com",
+  "description": "Business Data Stack LLC is a San Diego company and the parent company of MiKai Bio, a rare disease research consulting practice.",
+  "brand": { "@type": "Brand", "name": "MiKai Bio", "url": "https://mikaibio.com/" },
+  "address": { "@type": "PostalAddress", "addressLocality": "San Diego", "addressRegion": "CA", "addressCountry": "US" }
+}
+</script>
+
+<!-- The single build version, then the versioned stylesheet. See version.js. -->
+<script src="version.js"></script>
+<script>
+  document.head.insertAdjacentHTML("beforeend",
+    '<link rel="stylesheet" href="styles.css?v=' + self.BUILD_VERSION + '">');
+</script>
+</head>
+<!--
+  There is deliberately almost no text in this file.
+
+  Every word a visitor reads comes from the data files in content/ and is
+  written into the empty slots below by app.js. If you are looking for a
+  sentence you saw on the site, it is in content/, not here.
+  See content/README.md.
+-->
+<body>
+
+<a class="skip-link" href="#main" id="skipLink"></a>
+
+<!-- Announcement bar -->
+<div class="announce" id="announce" hidden>
+  <div class="announce__inner">
+    <p class="announce__text" id="announceText"></p>
+    <button type="button" class="announce__close" id="announceClose">&#10005;</button>
+  </div>
+</div>
+
+<!-- Header: brand, visible nav (collapses behind the menu button on narrow
+     widths — no overlay, the list simply opens beneath the bar). -->
+<header class="site-header" id="masthead">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/" id="brandLink">
+      <svg class="brand-mark" viewBox="2 6 60 52" width="44" height="38" aria-hidden="true" focusable="false">
+        <!-- Business Data Stack mark (full file: logo.svg). -->
+        <path fill="#93C5FD" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" d="M32 28 58 41 32 54 6 41Z"/><path fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" d="M32 19 58 32 32 45 6 32Z"/><path fill="#1E3A8A" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" d="M32 10 58 23 32 36 6 23Z"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name" id="brandWord"></span>
+        <span class="brand-sub" id="brandSub"></span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <a class="btn btn-primary give-btn" href="#/contact" id="giveBtn"></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryNav">
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-btn-label" id="menuBtnLabel"></span>
+      </button>
+    </div>
+
+    <nav class="nav" id="topnav">
+      <ul class="nav-list" id="topnavList"></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- Hero: soft gradient field behind the per-route display copy -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <linearGradient id="hb1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1E3A8A" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#1D4ED8" stop-opacity=".26"/>
+          </linearGradient>
+          <linearGradient id="hb2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#60A5FA" stop-opacity=".24"/>
+            <stop offset="100%" stop-color="#BFDBFE" stop-opacity=".16"/>
+          </linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="46"/></filter>
+        </defs>
+        <rect width="1200" height="620" fill="#FAFBFE"/>
+        <g filter="url(#soft)">
+          <ellipse cx="930" cy="150" rx="330" ry="220" fill="url(#hb1)"/>
+          <ellipse cx="1120" cy="440" rx="270" ry="200" fill="url(#hb2)"/>
+          <ellipse cx="180" cy="540" rx="290" ry="180" fill="url(#hb1)" opacity=".55"/>
+        </g>
+        <path d="M0 500c180-70 320 40 520-10s340-150 680-70v200H0Z" fill="#1D4ED8" opacity=".05"/>
+        <path d="M0 560c220-60 340 30 560-20s360-110 640-40v120H0Z" fill="#1E3A8A" opacity=".05"/>
+      </svg>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy" id="heroCopy"></div>
+    </div>
+  </section>
+
+  <!-- Route body -->
+  <div id="view"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid" id="footInner"></div>
+    <p class="footer-disclaimer" id="footDisclaimer"></p>
+    <p class="footer-copy" id="footCopyright"></p>
+  </div>
+</footer>
+
+<!-- New-build prompt. Shown by app.js only when a newer service worker is waiting. -->
+<div class="updatebar" id="updateBar" hidden role="status" aria-live="polite">
+  <p id="updateText"></p>
+  <button type="button" class="btn btn-primary" id="updateBtn"></button>
+</div>
+
+<!-- Content data first, then the app. All versioned from version.js. -->
+<script>
+  (function () {
+    var q = "?v=" + self.BUILD_VERSION;
+    [
+      "content/site.js",
+      "content/pages.js",
+      "app.js"
+    ].forEach(function (src) {
+      var s = document.createElement("script");
+      s.src = src + q;
+      s.async = false;              /* preserve execution order */
+      document.head.appendChild(s);
+    });
+  })();
+</script>
+</body>
+</html>

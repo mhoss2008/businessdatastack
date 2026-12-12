@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64" role="img" aria-label="Business Data Stack">
+  <g transform="translate(-2 0)"><path fill="#93C5FD" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" d="M32 28 58 41 32 54 6 41Z"/><path fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" d="M32 19 58 32 32 45 6 32Z"/><path fill="#1E3A8A" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" d="M32 10 58 23 32 36 6 23Z"/></g>
+  <text x="72" y="30" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0B1B33">Business Data Stack</text>
+  <text x="72" y="52" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#4A5568" letter-spacing=".04em">LLC · San Diego</text>
+</svg>

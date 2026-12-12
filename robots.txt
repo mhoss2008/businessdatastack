@@ -1,0 +1,5 @@
+# businessdatastack.com
+User-agent: *
+Allow: /
+
+Sitemap: https://businessdatastack.com/sitemap.xml
