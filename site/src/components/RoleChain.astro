@@ -1,0 +1,29 @@
+---
+// The role chain: everything in the assurance suite keys off the job role defined at hiring.
+const steps = [
+  { t: 'Hiring role', d: 'From Greenhouse, or added by hand. One record per job.', who: 'Your ATS' },
+  { t: 'Role definition', d: 'What the job actually does, in plain words, from the job posting.', who: 'Defined once' },
+  { t: 'Access bundle', d: 'The access roles that job needs, grouped together and checked for conflicts.', who: 'Access Governance' },
+  { t: 'System roles', d: 'The matching role in each system: ERP, CRM, banking, Microsoft 365.', who: 'Access Governance' },
+  { t: 'Workflows and SOPs', d: 'Each duty mapped to the procedures that say how it is done.', who: 'Training Assurance' },
+  { t: 'Training gate', d: 'Access to a workflow unlocks only when its training is passed, and locks again if it lapses.', who: 'Training Assurance' },
+  { t: 'Audit of the work', d: 'Every transaction checked against the workflow: did they do it the way the SOP says?', who: 'Continuous Controls Monitoring' },
+];
+---
+<ol class="chain">
+  {steps.map((s, i) => (
+    <li><span class="n">{i + 1}</span><b>{s.t}</b><p>{s.d}</p><span class="who">{s.who}</span></li>
+  ))}
+</ol>
+<p class="note">When someone changes jobs, the new hiring role swaps the bundle, the training and the checks in one move. When they leave, it all comes off together.</p>
+<style>
+  .chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; counter-reset: s; }
+  .chain li { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px 14px; display: flex; flex-direction: column; }
+  .chain li:not(:last-child)::after { content: ''; position: absolute; right: -9px; top: 26px; border: 6px solid transparent; border-left-color: #94A3B8; z-index: 1; }
+  .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .chain b { color: var(--ink); font-size: 15px; line-height: 1.25; }
+  .chain p { font-size: 13.5px; line-height: 1.4; margin: 6px 0 10px; flex: 1; }
+  .who { font-size: 12px; font-weight: 650; color: var(--accent-dark, #1E40AF); background: var(--accent-soft, #DBEAFE); border-radius: 6px; padding: 3px 8px; align-self: flex-start; }
+  .note { margin: 18px 0 0; font-size: 15px; }
+  @media (max-width: 1100px) { .chain { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } .chain li::after { display: none; } }
+</style>

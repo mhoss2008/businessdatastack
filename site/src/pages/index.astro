@@ -5,6 +5,7 @@ import FixTable from '../components/FixTable.astro';
 import ProductCard from '../components/ProductCard.astro';
 import PostCard from '../components/PostCard.astro';
 import ReviewBand from '../components/ReviewBand.astro';
+import AssuranceStory from '../components/AssuranceStory.astro';
 import { PRODUCTS, FAMILIES } from '../data/products';
 import { SERVICES } from '../data/site-data';
 import { getCollection } from 'astro:content';
@@ -51,7 +52,20 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     </div>
   </section>
 
-  <section class="section band" id="products">
+  <section class="section band" id="assurance">
+    <div class="wrap">
+      <div class="head split-head">
+        <div>
+          <h2>One hire, from hiring role to audit</h2>
+          <p>The assurance suite starts from each hiring role: the access it gets, the training that unlocks it, checks on the work, and decisions in Microsoft Teams. Follow one new hire through it.</p>
+        </div>
+        <a class="btn ghost" href="/assurance/" data-cta="home-assurance">See the full map →</a>
+      </div>
+      <AssuranceStory id="home-story" compact />
+    </div>
+  </section>
+
+  <section class="section" id="products">
     <div class="wrap">
       <div class="head">
         <h2>Products</h2>
@@ -59,7 +73,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
       </div>
       {FAMILIES.map((f) => (
         <div class="family">
-          <h3 class="fam">{f.name}</h3>
+          <h3 class="fam">{f.href ? <a href={f.href}>{f.name}: see how it works →</a> : f.name}</h3>
           <div class="grid two">{[...PRODUCTS].filter((p) => p.family === f.id).sort((a, b) => a.order - b.order).map((p) => <ProductCard p={p} />)}</div>
         </div>
       ))}
@@ -67,7 +81,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     </div>
   </section>
 
-  <section class="section" id="consulting">
+  <section class="section band" id="consulting">
     <div class="wrap">
       <div class="head">
         <h2>Consulting</h2>
@@ -85,7 +99,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     </div>
   </section>
 
-  <section class="section band">
+  <section class="section">
     <div class="wrap">
       <div class="head row">
         <h2>From the blog</h2>
@@ -103,7 +117,11 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     if (m[h]) location.replace(m[h]); })();
 </script>
 <style>
+  .split-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .split-head > div { flex: 1 1 520px; }
+  .split-head .btn { flex: none; }
   .family + .family { margin-top: 40px; }
+  .fam a { color: var(--accent); text-decoration: none; } .fam a:hover { text-decoration: underline; }
   .fam { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
   .hero { padding-block: 56px 80px; }
   .hero-top { align-items: flex-end; margin-bottom: 36px; }

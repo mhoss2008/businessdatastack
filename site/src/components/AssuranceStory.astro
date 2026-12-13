@@ -1,0 +1,182 @@
+---
+// One worked example, told across the assurance suite: a hire, from hiring role to access, training gates,
+// audited work, a decision in Teams and filed evidence. Scroll-snap carousel: works without JavaScript; JS adds buttons and dots.
+import { productBySlug } from '../data/products';
+interface Props { id?: string; compact?: boolean }
+const { id = 'story', compact = false } = Astro.props;
+const P = (slug: string) => productBySlug(slug)!;
+const slides = [
+  { mod: null, step: 'Offer accepted', title: 'It starts with the hiring role', text: 'Jordan Lee accepts an offer as AP Specialist. The role comes straight from Greenhouse, or you add it by hand. Every access right, training and audit check that follows hangs off this one role.' },
+  { mod: null, step: 'Role defined once', title: 'The role says what the job actually is', text: 'The hiring role carries a plain definition of the work, taken from the job posting: set up vendors, change vendor bank details, process invoices, prepare payment runs. Each duty maps to the workflows and SOPs behind it.' },
+  { mod: 'access-governance', step: 'Before day one', title: 'The role becomes access, in every system', text: 'Access Governance groups the access roles for AP Specialist into one bundle and assigns the matching role in each system: AP clerk in the ERP, payment preparer (not releaser) at the bank. Segregation of duties is checked before anything is granted.' },
+  { mod: 'training-assurance', step: 'Day one', title: 'Training unlocks the access', text: 'The workflows require FIN-012 Vendor bank changes and FIN-020 Invoice processing. Until Jordan passes them, editing vendor bank details stays locked. If a refresher lapses or an SOP is revised, the access locks again.' },
+  { mod: 'continuous-controls-monitoring', step: 'Every day after', title: 'The work is audited against the workflow', text: 'Continuous Controls Monitoring checks every vendor bank change Jordan makes: was there a call-back, and did a second person approve it? One change has no call-back on record, and a payment is due Friday.' },
+  { mod: 'teams-assistant', step: 'Minutes later', title: 'The decision arrives in Teams', text: 'The BDS Assistant sends the AP manager one card with the facts and two buttons. No portal, no login, no ticket queue. The decision happens where people already work.' },
+  { mod: 'continuous-controls-monitoring', step: 'Same day', title: 'Re-checked, then filed as proof', text: 'The manager holds the payment and calls the supplier on a known number. The call-back is recorded, the re-check passes, and the whole trail, from hiring role to verified fix, lands in the quarter’s testing pack.' },
+];
+---
+<div class={`story${compact ? ' compact' : ''}`} id={id} data-story>
+  <div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="How the assurance suite works, step by step">
+    {slides.map((s, i) => {
+      const p = s.mod ? P(s.mod) : null;
+      const accent = p?.brand.accent ?? '#1D4ED8', deep = p?.brand.deep ?? '#0B1B33', tint = p?.brand.tint ?? '#DBEAFE';
+      return (
+        <article class="slide" role="group" aria-roledescription="slide" aria-label={`Step ${i + 1} of ${slides.length}: ${s.title}`} style={`--a:${accent};--d:${deep};--t:${tint}`}>
+          <div class="copy">
+            <p class="meta"><span class="n">{i + 1}</span>{s.step}</p>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {p ? <a class="mod" href={`/products/${p.slug}/`}><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={p.brand.glyph} /></svg></span>{p.name} →</a>
+               : <span class="mod plain"><span class="g sys">HR</span>{i === 0 ? 'Greenhouse, or roles added by hand' : 'One role definition, used everywhere'}</span>}
+          </div>
+          <div class="vis" aria-hidden="true">
+            {i === 0 && (
+              <div class="win">
+                <p class="wbar">Greenhouse · hired</p>
+                <div class="ev"><b>Jordan Lee</b><span class="chip ok">Offer accepted</span></div>
+                <dl><dt>Hiring role</dt><dd>AP Specialist</dd><dt>Department</dt><dd>Finance</dd><dt>Manager</dt><dd>Chris Walsh, AP manager</dd><dt>Start date</dt><dd>Monday</dd></dl>
+                <p class="ln mut" style="margin-top:10px">No ATS? Add hiring roles by hand.</p>
+              </div>
+            )}
+            {i === 1 && (
+              <div class="win">
+                <p class="wbar">Role definition · AP Specialist</p>
+                <div class="row"><div><b>Sets up vendors and changes bank details</b></div><span class="tag">FIN-012</span></div>
+                <div class="row"><div><b>Processes and matches invoices</b></div><span class="tag">FIN-020</span></div>
+                <div class="row"><div><b>Prepares payment runs</b><br><span class="mut">Does not release payments</span></div><span class="tag">FIN-025</span></div>
+              </div>
+            )}
+            {i === 2 && (
+              <div class="win">
+                <p class="wbar">Access Governance · access bundle</p>
+                <div class="ev"><b>AP Specialist bundle</b><span class="chip ok">No conflicts</span></div>
+                <div class="row"><div><b>ERP</b><br><span class="mut">AP clerk</span></div><span class="chip ok">Assigned</span></div>
+                <div class="row"><div><b>Banking portal</b><br><span class="mut">Payment preparer</span></div><span class="chip ok">Assigned</span></div>
+                <div class="row"><div><b>ERP · edit vendor bank details</b><br><span class="mut">Waiting on FIN-012</span></div><span class="chip warn">Locked</span></div>
+              </div>
+            )}
+            {i === 3 && (
+              <div class="win">
+                <p class="wbar">Training Assurance · training gates</p>
+                <table><thead><tr><th>Training</th><th>Status</th><th>Unlocks</th></tr></thead>
+                  <tbody><tr><td>FIN-020 rev D</td><td><span class="chip ok">Passed 96%</span></td><td>Invoice entry</td></tr>
+                  <tr><td>FIN-012 rev C</td><td><span class="chip warn">Due day 3</span></td><td>Vendor bank edits <span class="chip warn">Locked</span></td></tr></tbody></table>
+                <p class="ln mut">Lapsed refresher or new revision → access locks again</p>
+              </div>
+            )}
+            {i === 4 && (
+              <div class="win">
+                <p class="wbar">Continuous Controls Monitoring · FR-VM-01</p>
+                <div class="row"><div><b>Vendor bank changes by Jordan Lee</b><br><span class="mut">Call-back and second approver required</span></div><span class="chip ok">11 passed</span></div>
+                <div class="row"><div><b>Coastal Lumber Supply</b><br><span class="mut">No call-back on record · $87,550 due Friday</span></div><span class="chip bad">Exception</span></div>
+              </div>
+            )}
+            {i === 5 && (
+              <div class="win teams">
+                <p class="wbar"><span class="dot">BA</span>BDS Assistant · to Chris Walsh, AP manager</p>
+                <div class="card">
+                  <b>Bank change needs a call-back</b>
+                  <p>Jordan Lee changed bank details for <b>Coastal Lumber Supply</b>. No call-back is recorded, and $87,550 is scheduled to pay Friday.</p>
+                  <div class="btns"><span class="b1">Hold payment and call back</span><span class="b2">Call-back already done</span></div>
+                </div>
+              </div>
+            )}
+            {i === 6 && (
+              <div class="win">
+                <p class="wbar">Evidence log</p>
+                <ul class="log">
+                  <li><span>10:04</span>Chris Walsh chose <b>Hold payment and call back</b> in Teams</li>
+                  <li><span>10:31</span>Call-back to known number recorded · details confirmed</li>
+                  <li><span>10:35</span><span class="chip ok">Verified</span> Re-check passed: FR-VM-01, payment released</li>
+                </ul>
+                <div class="row pack"><div><b>Q4 2026 SOX testing pack</b><br><span class="mut">Role → access → training → work → fix, one trail</span></div><span class="chip ok">Filed</span></div>
+              </div>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <div class="ctrl">
+    <button type="button" class="nav prev" aria-label="Previous step">←</button>
+    <div class="dots">{slides.map((s, i) => <button type="button" aria-label={`Go to step ${i + 1}: ${s.title}`} data-i={i}></button>)}</div>
+    <button type="button" class="nav next" aria-label="Next step">→</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-story]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const slides = [...track.querySelectorAll<HTMLElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
+    const prev = root.querySelector<HTMLButtonElement>('.prev')!, next = root.querySelector<HTMLButtonElement>('.next')!;
+    let cur = 0;
+    const go = (i: number) => { i = Math.max(0, Math.min(slides.length - 1, i)); cur = i; track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    const mark = () => { cur = Math.round(track.scrollLeft / track.clientWidth); dots.forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'step' : 'false')); prev.disabled = cur === 0; next.disabled = cur === slides.length - 1; };
+    prev.addEventListener('click', () => go(cur - 1)); next.addEventListener('click', () => go(cur + 1));
+    dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.i!)));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+    let t = 0; track.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', mark); mark();
+  });
+</script>
+
+<style>
+  .story { position: relative; }
+  .track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 20px; outline-offset: 4px; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { scroll-snap-align: start; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; padding: 44px; background: linear-gradient(135deg, var(--t) 0%, #fff 70%); border: 1px solid var(--line); border-radius: 20px; min-height: 380px; }
+  .compact .slide { min-height: 340px; padding: 36px; }
+  .meta { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 14px; font-weight: 650; color: var(--d); }
+  .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--a); color: #fff; font-size: 14px; }
+  .copy h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.15; margin: 0 0 12px; color: var(--ink); }
+  .copy p { font-size: 1.05rem; margin: 0 0 18px; max-width: 46ch; }
+  .mod { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; color: var(--d); }
+  .mod:hover { text-decoration: underline; }
+  .mod.plain { color: var(--muted); font-weight: 600; }
+  .g { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--a); }
+  .g svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .g.sys { width: auto; padding: 0 8px; font-size: 11px; color: #fff; background: #334155; }
+  .win { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(11,27,51,.10); padding: 18px 20px; font-size: 14.5px; color: var(--body); }
+  .wbar { display: flex; align-items: center; gap: 8px; margin: -4px 0 14px; font-size: 12.5px; font-weight: 650; letter-spacing: .02em; color: var(--muted); }
+  .ev { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .ev b { color: var(--ink); font-size: 15.5px; }
+  .ev > span:not(.chip) { color: var(--muted); font-size: 13px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+  dt { color: var(--muted); } dd { margin: 0; color: var(--ink); font-weight: 550; }
+  .ln { margin: 0 0 8px; } .mut, .ln.mut { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 13.5px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 6px; color: var(--ink); font-weight: 550; }
+  .chip { display: inline-block; white-space: nowrap; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 650; }
+  .chip.ok { background: #DCFCE7; color: #166534; } .chip.warn { background: #FEF3C7; color: #92400E; } .chip.bad { background: #FEE2E2; color: #991B1B; }
+  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; padding-top: 0; }
+  .row b { color: var(--ink); }
+  .tag { display: inline-block; margin: 6px 6px 0 0; padding: 2px 8px; border-radius: 6px; background: var(--panel); font-size: 12px; font-weight: 600; color: var(--body); }
+  .teams { background: #F5F5FB; }
+  .dot { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #7C83FD; color: #fff; font-size: 10px; }
+  .teams .card { background: #fff; border: 1px solid #E0E2F0; border-left: 4px solid #7C83FD; border-radius: 10px; padding: 14px 16px; }
+  .teams .card b:first-child { display: block; color: var(--ink); font-size: 15.5px; margin-bottom: 6px; }
+  .teams .card p { margin: 0 0 12px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btns span { padding: 7px 12px; border-radius: 8px; font-weight: 650; font-size: 13.5px; }
+  .b1 { background: #4F46E5; color: #fff; } .b2 { border: 1px solid #CBD5E1; color: var(--ink); }
+  .log { list-style: none; margin: 0 0 6px; padding: 0; }
+  .log li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .log li > span:first-child { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 38px; }
+  .lock { font-size: 12px; }
+  .pack { border-top: 0; margin-top: 8px; background: #F0FDF4; border-radius: 10px; padding: 12px 14px; }
+  .ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; }
+  .ctrl .nav { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font-size: 18px; cursor: pointer; }
+  .ctrl .nav:disabled { opacity: .3; cursor: default; }
+  .ctrl .nav:not(:disabled):hover { background: var(--ink); color: #fff; }
+  .dots { display: flex; gap: 8px; }
+  .dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: #CBD5E1; cursor: pointer; }
+  .dots button[aria-current='step'] { width: 28px; border-radius: 6px; background: var(--accent); }
+  .dots button:focus-visible, .ctrl .nav:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 860px) {
+    .slide { grid-template-columns: 1fr; gap: 24px; padding: 26px 22px; min-height: 0; align-content: start; }
+    .compact .slide { padding: 24px 20px; }
+  }
+</style>

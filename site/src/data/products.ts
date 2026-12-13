@@ -1,8 +1,8 @@
 // Product catalog. Add a product here (plus an optional demo component) to get a full product page.
 
 export type Family = 'assurance' | 'operations';
-export const FAMILIES: { id: Family; name: string; intro: string }[] = [
-  { id: 'assurance', name: 'Assurance suite', intro: 'Modules for audit, compliance and resilience. Each one owns a distinct set of checks, and they all work the same way: continuous tests, exceptions with owners, fixes confirmed by re-check, and a timestamped evidence log mapped to one control library.' },
+export const FAMILIES: { id: Family; name: string; intro: string; href?: string }[] = [
+  { id: 'assurance', name: 'Assurance suite', href: '/assurance/', intro: 'One platform for audit, compliance and resilience, built on your job roles. Each hiring role sets the access people get and the training that unlocks it, the work is checked against the workflow, and decisions reach people in Teams. Every module keeps one evidence log mapped to one control library.' },
   { id: 'operations', name: 'Operations', intro: 'Products that take the manual work out of finance, revenue and day-to-day operations.' },
 ];
 
@@ -51,18 +51,18 @@ const commonFaq = [
 
 export const PRODUCTS: Product[] = [
   {
-    slug: 'teams-assistant', appView: 'teams', screenshot: '/screens/teams-assistant.webp', video: '/video/teams-assistant.mp4', brand: { accent: '#7C83FD', deep: '#1E1B4B', tint: '#E0E7FF', glyph: GLYPHS.chat }, order: 5, family: 'operations',
+    slug: 'teams-assistant', appView: 'teams', screenshot: '/screens/teams-assistant.webp', video: '/video/teams-assistant.mp4', brand: { accent: '#7C83FD', deep: '#1E1B4B', tint: '#E0E7FF', glyph: GLYPHS.chat }, order: 1, family: 'assurance',
     name: 'BDS Assistant for Teams',
-    short: 'One Microsoft Teams bot for access requests, contracts, purchasing and the month-end close. Your people are already in Teams.',
+    short: 'Where the assurance suite meets your people: exceptions, access decisions and training gates arrive as Teams cards, and every answer is written back as evidence.',
     headline: 'Your people are already in Teams. Run the business there.',
-    subhead: 'One Teams bot for access requests, contract approvals, purchase orders and the month-end close. Better compliance, faster turnaround and cleaner data, without asking anyone to learn another app.',
+    subhead: 'The front door to the assurance suite. Exceptions, access requests, training reminders and approvals from every module reach the right person as one Teams card, and every decision is written back as evidence. The same bot runs contract approvals, purchase orders and the month-end close.',
     value: 'Every request and approval in the tool people already use, recorded and routed by rule.',
     problem: [
       'Every system wants its own portal, its own login and its own inbox. People don’t move, so requests arrive by email and chat, approvals wait in queues nobody checks, and the audit trail lives in someone’s mailbox.',
       'The result is slow approvals, shadow processes and data that has to be re-keyed, which is exactly where compliance gaps and errors come from.',
     ],
     solution: 'A single Teams bot over your business systems. People ask in plain language; the bot raises a structured request, checks it against your rules, routes it to the right approver as an actionable card, and writes every decision back to the system of record with who, when and why.',
-    capabilities: ['Plain-language requests in Teams chat', 'Actionable approval cards routed by rule', 'Access requests checked against roles, with manager and IT security approval', 'Access review and leaver alerts with one-click revoke', 'Contract redlines to legal, clause by clause', 'Contract signature, renewals and license additions', 'PO requests and budget run-out alerts', 'Month-end close steps posted to owners on the right day', 'Close status and sign-off for the controller and CFO', 'Every decision written back to the system of record', 'Complete audit trail across products', 'Works with Entra ID single sign-on'],
+    capabilities: ['Exceptions from every assurance module as Teams cards', 'Training-gate notices: what is locked and how to unlock it', 'Plain-language requests in Teams chat', 'Actionable approval cards routed by rule', 'Access requests checked against roles, with manager and IT security approval', 'Access review and leaver alerts with one-click revoke', 'Contract redlines to legal, clause by clause', 'Contract signature, renewals and license additions', 'PO requests and budget run-out alerts', 'Month-end close steps posted to owners on the right day', 'Close status and sign-off for the controller and CFO', 'Every decision written back to the system of record', 'Complete audit trail across products', 'Works with Entra ID single sign-on'],
     how: [
       { title: 'Ask', text: 'People ask the bot in Teams, in their own words.' },
       { title: 'Check', text: 'The request is structured and checked against roles, budgets, contracts and policy.' },
@@ -145,21 +145,21 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'access-governance', appView: 'teams', screenshot: '/screens/access-governance.webp', video: '/video/access-governance.mp4', brand: { accent: '#8B5CF6', deep: '#2A1660', tint: '#EDE9FE', glyph: GLYPHS.key }, order: 1, family: 'assurance',
+    slug: 'access-governance', appView: 'teams', screenshot: '/screens/access-governance.webp', video: '/video/access-governance.mp4', brand: { accent: '#8B5CF6', deep: '#2A1660', tint: '#EDE9FE', glyph: GLYPHS.key }, order: 2, family: 'assurance',
     name: 'Access Governance',
-    short: 'Define a role once, then provision, review and revoke access everywhere.',
+    short: 'Turns each hiring role into an access bundle and the matching role in every system, then provisions, reviews and revokes it.',
     headline: 'Define a role once. Manage access everywhere.',
-    subhead: 'Employee onboarding, offboarding and access governance across your whole technology stack.',
+    subhead: 'Start from the hiring role in Greenhouse, or add roles by hand. Each one becomes an access bundle, checked for conflicts, and the matching role in every system. Onboarding, role changes and offboarding follow the role, with access gated by training.',
     value: 'One control plane for enterprise access management.',
     problem: [
       'Employee access is managed separately in dozens of applications. IT teams create accounts by hand, assign permissions, manage licenses and maintain sandbox access.',
       'Over time permissions drift, people accumulate access they no longer need, and offboarding becomes hard to verify.',
     ],
-    solution: 'A central access governance platform that turns business responsibilities into application-specific permissions and manages the full employee access lifecycle.',
-    capabilities: ['Employee and application discovery', 'Central user access inventory', 'Plain-language role definitions', 'AI-assisted permission mapping', 'Cross-system role alignment', 'Automated onboarding', 'Automated offboarding', 'License assignment and management', 'Production and sandbox access management', 'SSO configuration monitoring', 'SSO restoration after sandbox refreshes', 'Permission drift detection', 'Excessive access identification', 'Periodic access reviews', 'Approval workflows and audit trails'],
+    solution: 'A central access governance platform keyed to your hiring roles. Each role’s definition of the work becomes a bundle of access roles, and each bundle assigns the right role in every application. Access to sensitive workflows stays locked until Training Assurance confirms the training, and the full lifecycle is recorded.',
+    capabilities: ['Hiring roles from Greenhouse or added by hand', 'Access bundles grouped by hiring role', 'Access locked until required training is passed', 'Employee and application discovery', 'Central user access inventory', 'Plain-language role definitions', 'AI-assisted permission mapping', 'Cross-system role alignment', 'Automated onboarding', 'Automated offboarding', 'License assignment and management', 'Production and sandbox access management', 'SSO configuration monitoring', 'SSO restoration after sandbox refreshes', 'Permission drift detection', 'Excessive access identification', 'Periodic access reviews', 'Approval workflows and audit trails'],
     how: [
       { title: 'Discover', text: 'Inventory people, applications, licenses and current permissions.' },
-      { title: 'Define', text: 'Describe each role in plain language. AI proposes the matching permissions in every system.' },
+      { title: 'Define', text: 'Start from the hiring role and what the job does. AI proposes the access bundle and the matching role in every system.' },
       { title: 'Approve', text: 'Authorized people review and approve. Nothing is provisioned without approval.' },
       { title: 'Provision and monitor', text: 'Access is applied, licenses assigned, and drift is flagged as it appears.' },
     ],
@@ -168,7 +168,7 @@ export const PRODUCTS: Product[] = [
       { title: 'Role change', text: 'Moving from sales to operations removes the old access as the new access is granted.' },
       { title: 'Departure', text: 'Offboarding removes access and reclaims licenses everywhere, with proof for auditors.' },
     ],
-    integrations: ['Microsoft Entra ID', 'Okta', 'Salesforce', 'Acumatica and NetSuite', 'Jira and Confluence', 'Google Workspace', 'Slack'],
+    integrations: ['Greenhouse', 'Microsoft Entra ID', 'Okta', 'Salesforce', 'Acumatica and NetSuite', 'Jira and Confluence', 'Google Workspace', 'Slack'],
     benefits: [
       { title: 'Faster onboarding', text: 'New hires get the right access on day one, not day five.' },
       { title: 'Verified offboarding', text: 'Every system, every license, with a record you can show an auditor.' },
@@ -401,18 +401,18 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'training-assurance', appView: 'matrix', screenshot: '/screens/training-assurance.webp', video: '/video/training-assurance.mp4', brand: { accent: '#F59E0B', deep: '#451A03', tint: '#FEF3C7', glyph: GLYPHS.cap }, order: 2, family: 'assurance',
+    slug: 'training-assurance', appView: 'matrix', screenshot: '/screens/training-assurance.webp', video: '/video/training-assurance.mp4', brand: { accent: '#F59E0B', deep: '#451A03', tint: '#FEF3C7', glyph: GLYPHS.cap }, order: 3, family: 'assurance',
     name: 'Continuous Training Assurance',
-    short: 'Proves the right people completed the right training on the current revision, from system records instead of sign-in sheets.',
+    short: 'Assigns training from each role’s workflows, locks system access until it is passed, and proves it from system records instead of sign-in sheets.',
     headline: 'Don’t just track training. Prove it happened.',
-    subhead: 'Map roles and system permissions to the SOPs they require, then check every person against LMS and assessment records on the revision in effect. Missing, outdated, self-attested and failed training becomes an exception until a re-check clears it.',
+    subhead: 'Each hiring role’s duties map to the workflows and SOPs behind them, so training is assigned from the job itself. Access to a workflow stays locked until its training is passed on the revision in effect, and locks again if it lapses. Every gap becomes an exception until a re-check clears it.',
     value: 'System-generated training evidence that follows the job, the access and the current revision.',
     problem: [
       'Training is usually tracked, not proven. A spreadsheet says someone attended; nobody checks it was the right course, on the current revision, for the access they actually hold.',
       'Then an SOP is revised, a permission is granted, or a new system goes live, and the gap opens quietly. It surfaces in an audit, or in a material weakness disclosure that names inadequate training.',
     ],
     solution: 'A continuous check of training against the job. Requirements come from roles and from the system permissions people hold. Evidence comes straight from the LMS and assessment records, with identity, revision, date and score. Every gap is an exception with an owner, and only a re-check of the records closes it.',
-    capabilities: ['Role-based training requirements', 'Permission-based requirements from ERP, CRM and other systems', 'SOP revision tracking', 'Completion verified against LMS records', 'Assessment scores against a pass mark', 'Self-attestation flagged as insufficient evidence', 'Annual refresher tracking', 'Retraining triggered by new SOP revisions', 'Training matrix by person and SOP', 'Exceptions with owners and risk acceptance', 'Fixes confirmed by re-check', 'Timestamped evidence log for auditors'],
+    capabilities: ['Training assigned from hiring-role duties and workflows', 'Training gates: no training, no system access', 'Automatic lockout when training lapses or an SOP is revised', 'Role-based training requirements', 'Permission-based requirements from ERP, CRM and other systems', 'SOP revision tracking', 'Completion verified against LMS records', 'Assessment scores against a pass mark', 'Self-attestation flagged as insufficient evidence', 'Annual refresher tracking', 'Retraining triggered by new SOP revisions', 'Training matrix by person and SOP', 'Exceptions with owners and risk acceptance', 'Fixes confirmed by re-check', 'Timestamped evidence log for auditors'],
     how: [
       { title: 'Map', text: 'Link each role and each system permission to the SOPs it requires.' },
       { title: 'Collect', text: 'Read completions, revisions and scores from the LMS and assessment records.' },
@@ -424,7 +424,7 @@ export const PRODUCTS: Product[] = [
       { title: 'SOP revisions', text: 'A new revision of a controlled procedure flags everyone still trained on the old one.' },
       { title: 'Regulated quality systems', text: 'Competence evidence for ISO 9001, ISO 13485 and FDA-regulated processes stays current between audits.' },
     ],
-    integrations: ['Your LMS (export or API)', 'Document control system', 'Microsoft Entra ID', 'Acumatica', 'NetSuite', 'Salesforce', 'HR system'],
+    integrations: ['Greenhouse', 'Your LMS (export or API)', 'Document control system', 'Microsoft Entra ID', 'Acumatica', 'NetSuite', 'Salesforce', 'HR system'],
     benefits: [
       { title: 'Evidence, not attestation', text: 'Completion comes from the system that recorded it, with revision and score.' },
       { title: 'Training follows access', text: 'Granting a permission creates the training requirement that goes with it.' },
@@ -443,7 +443,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'vendor-assurance', appView: 'vendors', screenshot: '/screens/vendor-assurance.webp', video: '/video/vendor-assurance.mp4', brand: { accent: '#EF4444', deep: '#450A0A', tint: '#FEE2E2', glyph: GLYPHS.vendor }, order: 3, family: 'assurance',
+    slug: 'vendor-assurance', appView: 'vendors', screenshot: '/screens/vendor-assurance.webp', video: '/video/vendor-assurance.mp4', brand: { accent: '#EF4444', deep: '#450A0A', tint: '#FEE2E2', glyph: GLYPHS.vendor }, order: 4, family: 'assurance',
     name: 'Vendor Data Exposure Assurance',
     short: 'Shows what every vendor holds, whether it needs it, and whether their certificates, scope and contract terms are still current.',
     headline: 'Your vendors change every day. Why review them once a year?',
@@ -485,7 +485,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'continuity-assurance', appView: 'map', screenshot: '/screens/continuity-assurance.webp', video: '/video/continuity-assurance.mp4', brand: { accent: '#64748B', deep: '#0F172A', tint: '#E2E8F0', glyph: GLYPHS.buoy }, order: 4, family: 'assurance',
+    slug: 'continuity-assurance', appView: 'map', screenshot: '/screens/continuity-assurance.webp', video: '/video/continuity-assurance.mp4', brand: { accent: '#64748B', deep: '#0F172A', tint: '#E2E8F0', glyph: GLYPHS.buoy }, order: 5, family: 'assurance',
     name: 'Business Continuity Assurance',
     short: 'Maps which systems your revenue depends on, models revenue at risk, and keeps backups, restores and workarounds tested as systems change.',
     headline: 'Know what an outage costs before it happens.',

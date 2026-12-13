@@ -1,0 +1,85 @@
+---
+// The overall map of the assurance suite: your systems → modules → shared core → people in Teams → proof.
+import { productBySlug } from '../data/products';
+const mods = [
+  ['continuous-controls-monitoring', 'SOX and ISO controls, system changes'],
+  ['access-governance', 'Who can do what, in every system'],
+  ['training-assurance', 'Who is trained on what, on which revision'],
+  ['vendor-assurance', 'What vendors hold, and their evidence'],
+  ['continuity-assurance', 'Backups, restores and workarounds'],
+].map(([slug, watches]) => ({ p: productBySlug(slug)!, watches }));
+const teams = productBySlug('teams-assistant')!;
+---
+<div class="amap">
+  <section class="col sys">
+    <h3><span class="k">1</span>Your systems</h3>
+    <p class="sub">Stay where they are. Read through their APIs and exports.</p>
+    <ul>{['Hiring: Greenhouse, or roles added by hand', 'ERP: Acumatica, NetSuite', 'CRM: Salesforce', 'Identity: Entra ID', 'HR and LMS', 'Contracts, vendors, backups'].map((s) => <li>{s}</li>)}</ul>
+  </section>
+  <div class="arrow" aria-hidden="true"></div>
+  <section class="col mods">
+    <h3><span class="k">2</span>Assurance modules</h3>
+    <p class="sub">Each owns one set of checks, all keyed to your job roles. Nothing is tested twice.</p>
+    <ul>{mods.map(({ p, watches }) => (
+      <li><a href={`/products/${p.slug}/`} style={`--a:${p.brand.accent}`}><span class="g"><svg viewBox="0 0 24 24"><path d={p.brand.glyph} /></svg></span><span><b>{p.name}</b><small>{watches}</small></span></a></li>
+    ))}</ul>
+  </section>
+  <div class="arrow" aria-hidden="true"></div>
+  <section class="col core">
+    <h3><span class="k">3</span>Shared core</h3>
+    <p class="sub">One way of working across every module.</p>
+    <ul class="stack">
+      <li><b>Job roles</b><small>What each role does, the access it gets and the training it needs</small></li>
+      <li><b>Control library</b><small>Each check mapped once to SOX, ISO 27001, 9001 and 13485</small></li>
+      <li><b>Exceptions</b><small>Every failure, with an owner and a proposed grade</small></li>
+      <li><b>Evidence log</b><small>Every run, decision, fix and re-check, timestamped</small></li>
+    </ul>
+  </section>
+  <div class="arrow" aria-hidden="true"></div>
+  <section class="col people">
+    <h3><span class="k">4</span>People, in Teams</h3>
+    <p class="sub">Decisions go where people already work.</p>
+    <a class="teams" href={`/products/${teams.slug}/`} style={`--a:${teams.brand.accent}`}><span class="g"><svg viewBox="0 0 24 24"><path d={teams.brand.glyph} /></svg></span><span><b>{teams.name}</b><small>One card per decision: approve, fix, revoke or accept the risk. The answer is written back as evidence.</small></span></a>
+    <ul>{['Managers and approvers', 'Control and process owners', 'IT, quality and finance'].map((s) => <li>{s}</li>)}</ul>
+  </section>
+  <div class="arrow" aria-hidden="true"></div>
+  <section class="col proof">
+    <h3><span class="k">5</span>Proof</h3>
+    <p class="sub">Always current, never assembled the week before.</p>
+    <ul>{['SOX testing packs for auditors', 'ISO evidence for registrars', 'Recovery tests for insurers', 'Status for management and the board'].map((s) => <li>{s}</li>)}</ul>
+  </section>
+  <p class="loop" aria-hidden="true">↺ Every fix is re-checked automatically. Changes in any system restart the loop.</p>
+</div>
+
+<style>
+  .amap { display: grid; grid-template-columns: 1fr 22px 1.25fr 22px 1fr 22px 1.05fr 22px 0.95fr; gap: 10px; align-items: stretch; }
+  .col { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px; min-width: 0; }
+  .col h3 { display: flex; align-items: center; gap: 8px; font-size: 1.02rem; margin: 0 0 4px; color: var(--ink); }
+  .k { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; flex: none; }
+  .sub { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.4; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .sys li, .people ul li, .proof li { font-size: 13.5px; padding: 7px 10px; border-radius: 8px; background: var(--panel); color: var(--body); font-weight: 550; }
+  .mods a, .teams { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 10px; text-decoration: none; color: var(--body); border: 1px solid transparent; }
+  .mods a:hover, .teams:hover { border-color: var(--a); background: color-mix(in srgb, var(--a) 7%, #fff); }
+  .g { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; background: var(--a); }
+  .g svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  b { display: block; color: var(--ink); font-size: 14px; line-height: 1.25; }
+  small { display: block; font-size: 12.5px; line-height: 1.35; color: var(--muted); margin-top: 2px; }
+  .core { background: var(--ink); border-color: var(--ink); }
+  .core h3 { color: #fff; } .core .k { background: #fff; color: var(--ink); } .core .sub { color: #94A3B8; }
+  .stack li { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 10px 12px; }
+  .stack b { color: #fff; } .stack small { color: #CBD5E1; }
+  .teams { border-color: var(--a); background: color-mix(in srgb, var(--a) 8%, #fff); margin-bottom: 8px; }
+  .proof { background: #F0FDF4; border-color: #BBF7D0; }
+  .proof li { background: #fff; }
+  .arrow { position: relative; align-self: center; height: 2px; background: #94A3B8; }
+  .arrow::after { content: ''; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left-color: #94A3B8; border-right: 0; }
+  .loop { grid-column: 1 / -1; margin: 8px 0 0; text-align: center; font-size: 14px; font-weight: 600; color: var(--body); }
+  @media (max-width: 1100px) {
+    .amap { grid-template-columns: 1fr; }
+    .arrow { justify-self: center; width: 2px; height: 22px; }
+    .arrow::after { right: -5px; top: auto; bottom: -2px; border: 6px solid transparent; border-top-color: #94A3B8; border-bottom: 0; }
+    .sys ul, .proof ul, .people ul { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .mods ul { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  }
+</style>

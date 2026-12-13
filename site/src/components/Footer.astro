@@ -13,7 +13,7 @@ import { SERVICES } from '../data/site-data';
     </div>
     <nav aria-label="Products">
       <h2>Products</h2>
-      {FAMILIES.map((f) => <><h3 class="fam">{f.name}</h3>{[...PRODUCTS].filter((p) => p.family === f.id).sort((a, b) => a.order - b.order).map((p) => <a href={`/products/${p.slug}/`}>{p.name}</a>)}</>)}
+      {FAMILIES.map((f) => <><h3 class="fam">{f.href ? <a href={f.href}>{f.name} →</a> : f.name}</h3>{[...PRODUCTS].filter((p) => p.family === f.id).sort((a, b) => a.order - b.order).map((p) => <a href={`/products/${p.slug}/`}>{p.name}</a>)}</>)}
     </nav>
     <nav aria-label="Consulting">
       <h2>Consulting</h2>
@@ -42,6 +42,7 @@ import { SERVICES } from '../data/site-data';
   .brand { display: flex; align-items: center; gap: 10px; color: #fff !important; text-decoration: none; font-weight: 800; font-size: 19px; margin-bottom: 12px; }
   .about p { max-width: 340px; }
   nav { display: flex; flex-direction: column; gap: 10px; }
+  nav .fam a { color: inherit; padding: 0; }
   nav .fam { font-size: 12px; font-weight: 600; color: #64748B; margin: 10px 0 2px; text-transform: uppercase; letter-spacing: .05em; }
   nav h2 { font-size: 13px; font-weight: 700; color: #94A3B8; letter-spacing: .04em; margin-bottom: 4px; }
   nav a { color: #E2E8F0 !important; text-decoration: none; }

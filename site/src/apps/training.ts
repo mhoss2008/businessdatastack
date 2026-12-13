@@ -1,6 +1,6 @@
 // Continuous Training Assurance: proves the right people completed the right training on the current revision,
 // from LMS and assessment records rather than self-attestation.
-import { esc, $, table, chip, toast, readFile, parseCSV, download, toCSV } from './shared';
+import { esc, $, table, chip, kpis, toast, readFile, parseCSV, download, toCSV } from './shared';
 import { assurance, ago, age, today, type Check } from './assure';
 
 type Sop = { id: string; title: string; rev: string; annual: boolean };
@@ -113,7 +113,7 @@ assurance<D>({
   product: 'training-assurance', key: 'training_v1', sample, checks,
   owners: ['Dana Ortiz (Quality)', 'Lee Chen (Controller)', 'HR training coordinator'],
   noun: 'person and SOP',
-  intro: 'Every required course for every person, checked against LMS and assessment records on each run. Missing, outdated, self-attested and failed training becomes an exception until a re-check confirms it.',
+  intro: 'Every course each role’s workflows require, for every person, checked against LMS and assessment records on each run. System access stays locked until training is passed. Missing, outdated, self-attested and failed training becomes an exception until a re-check confirms it.',
   drift: [
     { label: 'publish SOP revision', apply: (d) => { const s = sopOf(d, 'QA-014'); s.rev = String.fromCharCode(s.rev.charCodeAt(0) + 1); return `QA-014 Complaint handling rev ${s.rev} published. Everyone trained on the old revision needs retraining.`; } },
     { label: 'grant ERP permission', apply: (d) => { const p = d.people.find((x) => x.name === 'Sam Patel')!; if (!p.perms.includes('ERP: Post journal entries')) p.perms.push('ERP: Post journal entries'); return 'Sam Patel was granted ERP: Post journal entries, which requires FIN-007.'; } },
@@ -151,9 +151,27 @@ assurance<D>({
         } catch (err: any) { toast(err.message); }
       });
     } },
+    { id: 'gates', label: 'Training gates', render: () => {
+      const d = ctx.get();
+      const rows = d.people.flatMap((p) => p.perms.map((perm) => {
+        const need = (d.perms[perm] ?? []).map((sop) => ({ sop, st: status(d, p.name, sop) }));
+        const blocking = need.filter((n) => n.st !== 'Current');
+        return { p, perm, need, blocking };
+      }));
+      const locked = rows.filter((r) => r.blocking.length);
+      return `<h2>Training gates</h2><p class="sub">No training, no access. Each system permission unlocks only when the training its workflow requires is passed on the revision in effect. A lapsed refresher or a new SOP revision locks it again, and the person and their manager are told in Teams how to unlock it.</p>
+      ${kpis([[String(locked.length), 'permissions locked', locked.length ? 'warn' : 'ok'], [String(rows.length - locked.length), 'permissions unlocked', 'ok']])}
+      ${table([
+        { k: 'p', h: 'Person', r: (r: any) => `<b>${esc(r.p.name)}</b><br><span class="hint">${esc(r.p.role)}</span>` },
+        { k: 'perm', h: 'System permission', r: (r: any) => esc(r.perm) },
+        { k: 'need', h: 'Requires', r: (r: any) => r.need.map((n: any) => `${esc(n.sop)} rev ${esc(sopOf(d, n.sop).rev)} ${chip(n.st, tone(n.st) as any)}`).join('<br>') },
+        { k: 'gate', h: 'Access', r: (r: any) => (r.blocking.length ? `${chip('Locked', 'bad')}<br><span class="hint">Unlocks when ${esc(r.blocking.map((b: any) => b.sop).join(', '))} is passed</span>` : chip('Unlocked', 'ok')) },
+      ], rows, 'No gated permissions.')}
+      <p class="hint" style="margin-top:8px">Fix a training exception and the matching permission unlocks on the next check. Try “Simulate: publish SOP revision” on the overview to see access lock again.</p>`;
+    } },
     { id: 'requirements', label: 'Requirements', render: () => {
       const d = ctx.get();
-      return `<h2>Requirements</h2><p class="sub">Training follows the job and the access. Roles set the baseline; system permissions add the SOPs for what a person can actually do.</p>
+      return `<h2>Requirements</h2><p class="sub">Training follows the job and the access. Hiring roles set the baseline from what the job does; system permissions add the SOPs for what a person can actually do, and stay locked until that training is passed.</p>
       <div class="row"><div class="col">${table([{ k: 'role', h: 'Role' }, { k: 'sops', h: 'Requires', r: (x: any) => esc(x.sops.join(', ')) }], Object.entries(d.roles).map(([role, sops]) => ({ role, sops })))}</div>
       <div class="col">${table([{ k: 'perm', h: 'System permission' }, { k: 'sops', h: 'Requires', r: (x: any) => esc(x.sops.join(', ')) }], Object.entries(d.perms).map(([perm, sops]) => ({ perm, sops })))}</div></div>
       <h3>SOPs in effect</h3>${table([{ k: 'id', h: 'SOP' }, { k: 'title', h: 'Title' }, { k: 'rev', h: 'Revision' }, { k: 'annual', h: 'Repeat', r: (s: Sop) => (s.annual ? 'Every 12 months' : 'On each new revision') }], d.sops)}`;

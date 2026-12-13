@@ -22,7 +22,9 @@ const products = [...PRODUCTS].sort((a, b) => a.order - b.order);
         <div class="ddmenu" id="ddmenu">
           {FAMILIES.map((f) => (
             <>
-              <p class="fam">{f.name}</p>
+              {f.href ? (
+                <a class="famlink" href={f.href}><span><b>{f.name}</b><small>See how the pieces work together, from hiring role to audit</small></span><span class="go">How it works →</span></a>
+              ) : <p class="fam">{f.name}</p>}
               <ul>
                 {products.filter((p) => p.family === f.id).map((p) => (
                   <li><a href={`/products/${p.slug}/`}>
@@ -80,6 +82,10 @@ const products = [...PRODUCTS].sort((a, b) => a.order - b.order);
   .dthumb { width: 104px; height: 64px; border-radius: 8px; padding: 6px 0 0 8px; overflow: hidden; flex: none; }
   .dthumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 5px 0 0 0; display: block; }
   .ddmenu .fam { margin: 8px 10px 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .famlink { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 2px 2px 8px; padding: 12px 14px; border-radius: 12px; text-decoration: none; background: linear-gradient(120deg, #EFF6FF, #F5F3FF); border: 1px solid #C7D2FE; }
+  .famlink:hover, .famlink:focus-visible { border-color: var(--accent); background: linear-gradient(120deg, #DBEAFE, #EDE9FE); }
+  .famlink b { font-size: 15px; } .famlink small { -webkit-line-clamp: 1; }
+  .famlink .go { flex: none; font-weight: 700; font-size: 14px; color: #fff; background: var(--accent); border-radius: 8px; padding: 7px 12px; }
   .ddmenu ul + .fam { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
   .ddmenu b { display: block; color: var(--ink); font-size: 15px; }
   .ddmenu small { font-size: 13px; line-height: 1.4; color: var(--muted); font-weight: 450; }
