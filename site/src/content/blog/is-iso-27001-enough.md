@@ -2,6 +2,7 @@
 title: "In today's world, is ISO 27001 enough?"
 description: "A breach at payment provider APEXX exposed data from Ryanair, Jet2 and Virgin Atlantic customers. APEXX advertises ISO 27001. What a certificate tells you about a vendor, and what it doesn't."
 date: 2026-12-12
+product: "vendor-assurance"
 tags: ["Security", "Compliance"]
 image:
   src: "https://images.unsplash.com/photo-1490430657723-4d607c1503fc?auto=format&fit=crop&w=1600&q=70"

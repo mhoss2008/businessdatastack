@@ -33,6 +33,9 @@ export const GLYPHS = {
   receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
   contract: 'M7 3h7l5 5v13H7zM14 3v5h5M10 12h6M10 15h6M10 18l1.5-1.5 1.5 1.5 1.5-1.5',
   chat: 'M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12h5',
+  cap: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6',
+  vendor: 'M4 21V8l7-4 7 4v13M9 21v-5h4v5M8 11h6M15 3l5 3',
+  buoy: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6',
 };
 
 const commonFaq = [
@@ -390,6 +393,131 @@ export const PRODUCTS: Product[] = [
       { label: 'Licenses extracted', value: '5 lines', tone: 'fixed' },
     ],
   },
+  {
+    slug: 'training-assurance', appView: 'matrix', screenshot: '/screens/training-assurance.webp', video: '/video/training-assurance.mp4', brand: { accent: '#F59E0B', deep: '#451A03', tint: '#FEF3C7', glyph: GLYPHS.cap }, order: 8,
+    name: 'Continuous Training Assurance',
+    short: 'Proves the right people completed the right training on the current revision, from system records instead of sign-in sheets.',
+    headline: 'Don’t just track training. Prove it happened.',
+    subhead: 'Map roles and system permissions to the SOPs they require, then check every person against LMS and assessment records on the revision in effect. Missing, outdated, self-attested and failed training becomes an exception until a re-check clears it.',
+    value: 'System-generated training evidence that follows the job, the access and the current revision.',
+    problem: [
+      'Training is usually tracked, not proven. A spreadsheet says someone attended; nobody checks it was the right course, on the current revision, for the access they actually hold.',
+      'Then an SOP is revised, a permission is granted, or a new system goes live, and the gap opens quietly. It surfaces in an audit, or in a material weakness disclosure that names inadequate training.',
+    ],
+    solution: 'A continuous check of training against the job. Requirements come from roles and from the system permissions people hold. Evidence comes straight from the LMS and assessment records, with identity, revision, date and score. Every gap is an exception with an owner, and only a re-check of the records closes it.',
+    capabilities: ['Role-based training requirements', 'Permission-based requirements from ERP, CRM and other systems', 'SOP revision tracking', 'Completion verified against LMS records', 'Assessment scores against a pass mark', 'Self-attestation flagged as insufficient evidence', 'Annual refresher tracking', 'Retraining triggered by new SOP revisions', 'Training matrix by person and SOP', 'Exceptions with owners and risk acceptance', 'Fixes confirmed by re-check', 'Timestamped evidence log for auditors'],
+    how: [
+      { title: 'Map', text: 'Link each role and each system permission to the SOPs it requires.' },
+      { title: 'Collect', text: 'Read completions, revisions and scores from the LMS and assessment records.' },
+      { title: 'Check', text: 'Every person is checked against what they need, on the revision in effect.' },
+      { title: 'Prove', text: 'Gaps are assigned and closed, and a re-check records the evidence.' },
+    ],
+    useCases: [
+      { title: 'ERP go-lives', text: 'Everyone who can post entries or change vendor bank details is trained before cutover, not after the audit.' },
+      { title: 'SOP revisions', text: 'A new revision of a controlled procedure flags everyone still trained on the old one.' },
+      { title: 'Regulated quality systems', text: 'Competence evidence for ISO 9001, ISO 13485 and FDA-regulated processes stays current between audits.' },
+    ],
+    integrations: ['Your LMS (export or API)', 'Document control system', 'Microsoft Entra ID', 'Acumatica', 'NetSuite', 'Salesforce', 'HR system'],
+    benefits: [
+      { title: 'Evidence, not attestation', text: 'Completion comes from the system that recorded it, with revision and score.' },
+      { title: 'Training follows access', text: 'Granting a permission creates the training requirement that goes with it.' },
+      { title: 'No silent drift', text: 'Revisions, new hires and role changes are caught on the next check.' },
+    ],
+    audience: ['Quality and regulatory teams', 'Controllers and internal audit', 'HR and training coordinators', 'Companies going through an ERP implementation'],
+    faq: [
+      { q: 'Does completion prove competence?', a: 'No, and the product does not claim it does. It proves who completed which training, on which revision, with what result, and flags anything weaker. Competence also depends on supervision and practice.' },
+      { q: 'Which LMS does it work with?', a: 'Any LMS that can export completion records with person, course, revision, date and score. The app on this page loads a CSV export today.' },
+      ...commonFaq,
+    ],
+    preview: [
+      { label: 'QA-014 rev E published', value: '4 people to retrain', tone: 'flag' },
+      { label: 'Vendor bank access', value: 'Training missing', tone: 'flag' },
+      { label: 'Re-check', value: 'Verified', tone: 'fixed' },
+    ],
+  },
+  {
+    slug: 'vendor-assurance', appView: 'vendors', screenshot: '/screens/vendor-assurance.webp', video: '/video/vendor-assurance.mp4', brand: { accent: '#EF4444', deep: '#450A0A', tint: '#FEE2E2', glyph: GLYPHS.vendor }, order: 9,
+    name: 'Vendor Data Exposure Assurance',
+    short: 'Shows what every vendor holds, whether it needs it, and whether their certificates, scope and contract terms are still current.',
+    headline: 'Your vendors change every day. Why review them once a year?',
+    subhead: 'Map what personal and payment data each vendor receives, flag what they don’t need, and keep certificates, scope, retention and contract terms under continuous check instead of an annual questionnaire.',
+    value: 'Less data in fewer places, and vendor evidence that is current every day, not just on review day.',
+    problem: [
+      'Vendor reviews happen at signing and then once a year, if that. In between, vendors add sub-processors, certificates lapse, and forms quietly start sending fields the vendor never needed.',
+      'A certificate on a website is not proof the service you use is covered. When a vendor is breached, what matters is what they held about your customers, and why.',
+    ],
+    solution: 'A vendor register built around data, not paperwork. Each vendor lists the data categories it receives against the ones the service actually needs, how long it keeps them, and the evidence behind the relationship. Checks run continuously, and each gap becomes an exception with an owner until a re-check confirms the fix.',
+    capabilities: ['Vendor and data flow inventory', 'Data categories received versus needed', 'Exposure ranking by sensitivity and volume', 'Certificate and audit report expiry tracking', 'Certificate scope against the service used', 'Retention against contract terms', 'Data processing agreement and breach notice checks', 'Sub-processor change tracking', 'Review cadence monitoring', 'Data map by category', 'Exceptions with owners and risk acceptance', 'Fixes confirmed by re-check, with an evidence log'],
+    how: [
+      { title: 'Inventory', text: 'List each vendor, the service it provides, and the data it receives.' },
+      { title: 'Minimize', text: 'Compare what each vendor gets with what the service needs, and cut the rest.' },
+      { title: 'Verify', text: 'Track certificates, scope, retention and contract terms against the dates that matter.' },
+      { title: 'Monitor', text: 'Changes on either side reopen the check, not next year’s questionnaire.' },
+    ],
+    useCases: [
+      { title: 'Payment and booking providers', text: 'Know exactly which customer fields travel with every payment request.' },
+      { title: 'Payroll and HR vendors', text: 'Government IDs and bank details stay with vendors whose evidence is current.' },
+      { title: 'Marketing tools', text: 'Stop sending dates of birth and order history to tools that only need an email address.' },
+    ],
+    integrations: ['Procurement and contract records', 'Accounts payable vendor master', 'Acumatica', 'NetSuite', 'Salesforce', 'Your vendor questionnaires'],
+    benefits: [
+      { title: 'Smaller blast radius', text: 'Data a vendor doesn’t hold can’t be exposed in their breach.' },
+      { title: 'Current evidence', text: 'Expired or out-of-scope certificates are flagged before they matter.' },
+      { title: 'Ready for regulators', text: 'Processor contracts, retention and reviews are documented when GDPR or CCPA questions come.' },
+    ],
+    audience: ['IT security and privacy leads', 'Procurement and finance', 'Companies handling payment or personal data', 'Mid-size companies with many SaaS vendors'],
+    faq: [
+      { q: 'Can you check controls inside the vendor?', a: 'Only as far as your contract and their evidence allow: certificates, audit reports, questionnaires and the data you send them. The product tracks that evidence and what you share, and flags gaps.' },
+      { q: 'Is ISO 27001 or SOC 2 enough?', a: 'They are valuable, but each covers a defined scope and period. The checks confirm the scope covers the service you use and that the report is current.' },
+      ...commonFaq,
+    ],
+    preview: [
+      { label: 'Marketing tool', value: 'Holds DOB it doesn’t need', tone: 'flag' },
+      { label: 'ISO 27001 scope', value: 'Doesn’t cover service', tone: 'flag' },
+      { label: 'Extra fields stopped', value: 'Verified', tone: 'fixed' },
+    ],
+  },
+  {
+    slug: 'continuity-assurance', appView: 'map', screenshot: '/screens/continuity-assurance.webp', video: '/video/continuity-assurance.mp4', brand: { accent: '#64748B', deep: '#0F172A', tint: '#E2E8F0', glyph: GLYPHS.buoy }, order: 10,
+    name: 'Business Continuity Assurance',
+    short: 'Maps which systems your revenue depends on, models revenue at risk, and keeps backups, restores and workarounds tested as systems change.',
+    headline: 'Know what an outage costs before it happens.',
+    subhead: 'Map the systems behind order intake, production, shipping and invoicing. Model revenue at risk for any outage, and keep backups, restore tests and manual workarounds tested every time those systems change.',
+    value: 'Recovery you have proven, priced in revenue, kept current as the business changes.',
+    problem: [
+      'Most continuity plans are written once and filed. Systems change, integrations are added and backups drift, and the first real test of recovery is the incident itself.',
+      'When it comes, the cost is rarely the ransom. It is days of orders not taken, products not built, shipments not sent and invoices not issued.',
+    ],
+    solution: 'A living map of which systems each revenue process depends on, with recovery targets, backup age, restore test results and contingency procedures for each. Revenue-at-risk modeling shows where to invest first, and continuous checks flag anything that drifts, such as a system that changed after its last restore test.',
+    capabilities: ['Process-to-system dependency mapping', 'Shared system and single point of failure analysis', 'Revenue at risk by system and outage length', 'Recovery time and recovery point targets', 'Backup age against the recovery point', 'Restore test tracking and measured restore time', 'Immutable and offline backup checks', 'Contingency procedures and tabletop exercises', 'Change detection that triggers retesting', 'Exceptions with owners and risk acceptance', 'Fixes confirmed by re-check', 'Evidence log for auditors and insurers'],
+    how: [
+      { title: 'Map', text: 'Link each revenue process to the systems it cannot run without.' },
+      { title: 'Price', text: 'Model what an outage of each system costs, net of workarounds.' },
+      { title: 'Test', text: 'Track backups, restore tests and tabletop exercises against targets.' },
+      { title: 'Keep current', text: 'Changes to systems and integrations reopen the tests that cover them.' },
+    ],
+    useCases: [
+      { title: 'Manufacturers', text: 'See how long the plant can run on paper if the MES or ERP goes down, and what it costs.' },
+      { title: 'Distribution and e-commerce', text: 'Know which shared systems would stop orders and shipments at once.' },
+      { title: 'Cyber insurance renewals', text: 'Show tested backups, restore times and practiced workarounds with dates.' },
+    ],
+    integrations: ['Backup and recovery tools', 'Acumatica', 'NetSuite', 'Warehouse and manufacturing systems', 'Microsoft Entra ID', 'IT service management'],
+    benefits: [
+      { title: 'Spend where it matters', text: 'Revenue at risk ranks which recovery gaps to close first.' },
+      { title: 'Proven recovery', text: 'Measured restore times replace assumptions in the plan.' },
+      { title: 'Plans that keep up', text: 'Upgrades and new integrations trigger retesting automatically.' },
+    ],
+    audience: ['COOs and CFOs', 'IT and operations leaders', 'Manufacturers and distributors', 'Companies renewing cyber insurance'],
+    faq: [
+      { q: 'Does this replace a business continuity plan?', a: 'No. It keeps the plan honest: the dependencies, tests and workarounds it relies on are checked continuously, and gaps are visible with their cost.' },
+      { q: 'Where do the revenue figures come from?', a: 'From your own sales by process, entered or loaded from the ERP. The app on this page uses sample figures.' },
+      ...commonFaq,
+    ],
+    preview: [
+      { label: 'ERP down 3 days', value: 'Revenue at risk shown', tone: 'flag' },
+      { label: 'WMS restore', value: 'Not tested in 300 days', tone: 'flag' },
+      { label: 'Restore test', value: 'Within target', tone: 'fixed' },
+    ],
+  },
 ];
-
 export const productBySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);

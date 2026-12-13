@@ -1,10 +1,10 @@
 """Capture a screenshot of every product app for product cards, the menu and product pages.
 
-Usage (from site/):  npm run build && python3 scripts/screenshots.py
+Usage (from site/):  npm run build && python3 scripts/screenshots.py [slug ...]
 Needs: pip install playwright pillow && playwright install chromium
 Each product in src/data/products.ts must have a screenshot; this regenerates them all.
 """
-import functools, http.server, re, socketserver, threading, pathlib
+import functools, http.server, re, socketserver, sys, threading, pathlib
 from io import BytesIO
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 src = (ROOT / 'src/data/products.ts').read_text()
 products = re.findall(r"slug: '([a-z0-9-]+)', appView: '([a-z0-9-]+)'", src)
+if sys.argv[1:]: products = [x for x in products if x[0] in sys.argv[1:]]  # only the named products
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 handler = functools.partial(Quiet, directory=str(ROOT / "dist"))

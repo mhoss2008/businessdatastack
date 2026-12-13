@@ -2,6 +2,7 @@
 title: "A penny of prevention: the true cost of a cybersecurity incident"
 description: "AGCO lost production to ransomware in 2022, kept investing in security, and disclosed a second material incident in December 2026. What an incident really costs, and why recovery readiness matters as much as prevention."
 date: 2026-12-09
+product: "continuity-assurance"
 tags: ["Security"]
 image:
   src: "https://images.unsplash.com/photo-1717702576954-c07131c54169?auto=format&fit=crop&w=1600&q=70"

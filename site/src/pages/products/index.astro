@@ -8,7 +8,7 @@ const sorted = [...PRODUCTS].sort((a, b) => a.order - b.order);
   <section class="wrap hero split">
     <h1>Software for the problems architecture reviews keep finding.</h1>
     <div>
-      <p class="lede">Eight products, each focused on one operational problem with a measurable outcome. All are in early access, each with a working app you can use in your browser on sample data or your own exports.</p>
+      <p class="lede">{["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen"][PRODUCTS.length] ?? PRODUCTS.length} products, each focused on one operational problem with a measurable outcome. All are in early access, each with a working app you can use in your browser on sample data or your own exports.</p>
       <div class="actions"><a class="btn" href="#list" data-cta="products-apps">Try the apps</a><a class="btn ghost" href="/review/" data-cta="products-review">Book a free review</a></div>
     </div>
   </section>

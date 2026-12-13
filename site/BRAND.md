@@ -56,3 +56,6 @@ Pick a hue that isn't taken, choose a glyph, write three floating cards, list it
 | Workforce Analytics | #84CC16 lime | #1C2E08 | #ECFCCB | rising bars |
 | 3-Day Close | #F43F5E rose | #4C0519 | #FFE4E6 | calendar with check |
 | Modern AP | #38BDF8 sky | #0C2D48 | #E0F2FE | receipt |
+| Continuous Training Assurance | #F59E0B amber | #451A03 | #FEF3C7 | mortarboard |
+| Vendor Data Exposure Assurance | #EF4444 red | #450A0A | #FEE2E2 | building with outbound arrow |
+| Business Continuity Assurance | #64748B slate | #0F172A | #E2E8F0 | lifebuoy |

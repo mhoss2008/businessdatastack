@@ -3,7 +3,7 @@ title: "Don't be the next Puma: an ERP go-live is not a controls sign-off"
 description: "Puma Biotechnology's new ERP went live on January 1, 2026. By September, management had found a material weakness in the controls around it. What happened, why it is common, and how to go live without it."
 date: 2026-11-16
 tags: ["ERP", "Compliance", "Security"]
-product: "access-governance"
+product: "training-assurance"
 image:
   src: "https://images.unsplash.com/photo-1762427354051-a9bdb181ae3b?auto=format&fit=crop&w=1600&q=70"
   alt: "A desk with a calculator, printed charts and binders"

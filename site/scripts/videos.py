@@ -63,6 +63,21 @@ BEATS = {
         ('legal', '', '#app-main .redline', 'Every change reaches legal as a redline: accept, reject or counter.'),
         ('licenses', '', '#app-main .tw', 'Licenses and prices are extracted from the signed contract.'),
     ],
+    'training-assurance': [
+        ('matrix', '', '#app-main .tw', 'Every person against every SOP their job and access require.'),
+        ('overview', "document.querySelector('[data-drift=\"0\"]').click();", '#app-main .kpis', 'A new SOP revision is published. Retraining is flagged at once.'),
+        ('exceptions', "document.querySelector('[data-fix]').click();", '#app-main .tw', 'Completion comes from the LMS. A re-check closes the gap.'),
+    ],
+    'vendor-assurance': [
+        ('vendors', '', '#app-main .tw', 'What every vendor holds, ranked by exposure.'),
+        ('datamap', '', '#app-main .tw', 'See where each kind of data goes, and what isn’t needed.'),
+        ('exceptions', "document.querySelector('[data-fix]').click();", '#app-main .tw', 'Expired or out-of-scope evidence, fixed and re-checked.'),
+    ],
+    'continuity-assurance': [
+        ('map', '', '#app-main .tw', 'The systems each revenue process cannot run without.'),
+        ('risk', '', '#app-main .kpis', 'What a three-day ERP outage puts at risk.'),
+        ('exceptions', "document.querySelector('[data-fix]').click();", '#app-main .tw', 'Backups and restore tests checked against targets.'),
+    ],
 }
 
 def capture(pg, base, slug):
