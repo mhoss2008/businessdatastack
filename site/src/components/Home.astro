@@ -14,20 +14,17 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
 <Base title="Business Data Stack" abHome={variant} canonicalPath="/" noindex={variant === 'b'}>
   {variant === 'b' ? (
   <section class="wrap hero heroB">
-    <div class="split hero-top">
-      <h1>Don’t be Bob. Be like Sally.</h1>
-      <div>
-        <p class="lede">Bob’s team of five runs between quality, admin and systems to keep the company SOX- and ISO-compliant. Sally runs it alone, because the Assurance suite does the checking. Watch the 77-second version.</p>
-        <div class="actions">
-          <a class="btn" href="/assurance/" data-cta="heroB-assurance">See the Assurance suite</a>
-          <a class="btn ghost" href="/review/" data-cta="heroB-review">Book the free review</a>
-        </div>
-      </div>
-    </div>
+    <h1 class="sr-only">Business Data Stack: SOX and ISO compliance with the Assurance suite</h1>
     <figure class="doodle">
       <video id="doodle" src="/video/bob-vs-sally.mp4" poster="/video/bob-vs-sally.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Doodle video: Bob and his team of five struggle to keep SOX and ISO compliance up to date while fighting breach attempts. Sally runs the Assurance suite alone and is always audit-ready."></video>
-      <figcaption>Bob vs Sally, in 77 seconds. No sound needed.</figcaption>
     </figure>
+    <div class="heroB-text">
+      <p class="lede">Bob’s team of five runs between quality, admin and systems to keep the company SOX- and ISO-compliant. Sally runs it alone, because the Assurance suite does the checking.</p>
+      <div class="actions">
+        <a class="btn" href="/assurance/" data-cta="heroB-assurance">See the Assurance suite</a>
+        <a class="btn ghost" href="/review/" data-cta="heroB-review">Book the free review</a>
+      </div>
+    </div>
   </section>
   ) : (
   <section class="wrap hero">
@@ -141,7 +138,11 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
 <style>
   .doodle { margin: 0; }
   .doodle video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--line); background: #fffdf8; box-shadow: 0 24px 60px rgba(11,27,51,.10); }
-  .doodle figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
+  .heroB { padding-top: 32px; }
+  .heroB-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
+  .heroB-text .lede { flex: 1 1 520px; margin: 0; }
+  .heroB-text .actions { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .slogan { padding-block: 88px; background: radial-gradient(1200px 400px at 85% -10%, rgba(20,184,166,.28), transparent 60%), radial-gradient(900px 380px at 0% 110%, rgba(124,131,253,.25), transparent 60%), var(--navy); text-align: center; }
   .slogan .kick { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5EEAD4; margin: 0 0 14px; }
   .slogan h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -.02em; max-width: 22ch; margin: 0 auto 20px; color: #fff; text-wrap: balance; }
