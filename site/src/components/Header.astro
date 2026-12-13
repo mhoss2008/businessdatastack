@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS, FAMILIES } from '../data/products';
 const path = Astro.url.pathname;
 const nav = [
   { href: '/consulting/', label: 'Consulting' },
@@ -20,14 +20,19 @@ const products = [...PRODUCTS].sort((a, b) => a.order - b.order);
           Products <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="ddmenu" id="ddmenu">
-          <ul>
-            {products.map((p) => (
-              <li><a href={`/products/${p.slug}/`}>
-                <span class="dthumb" style={`background:linear-gradient(150deg, ${p.brand.deep}, ${p.brand.accent})`}><img src={p.screenshot} alt="" width="96" height="60" loading="lazy"></span>
-                <span><b>{p.name}</b><small>{p.short}</small></span>
-              </a></li>
-            ))}
-          </ul>
+          {FAMILIES.map((f) => (
+            <>
+              <p class="fam">{f.name}</p>
+              <ul>
+                {products.filter((p) => p.family === f.id).map((p) => (
+                  <li><a href={`/products/${p.slug}/`}>
+                    <span class="dthumb" style={`background:linear-gradient(150deg, ${p.brand.deep}, ${p.brand.accent})`}><img src={p.screenshot} alt="" width="96" height="60" loading="lazy"></span>
+                    <span><b>{p.name}</b><small>{p.short}</small></span>
+                  </a></li>
+                ))}
+              </ul>
+            </>
+          ))}
           <a class="all" href="/products/">All products →</a>
         </div>
       </div>
@@ -74,6 +79,8 @@ const products = [...PRODUCTS].sort((a, b) => a.order - b.order);
   .ddmenu li a:hover, .ddmenu li a:focus-visible { background: var(--panel); }
   .dthumb { width: 104px; height: 64px; border-radius: 8px; padding: 6px 0 0 8px; overflow: hidden; flex: none; }
   .dthumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 5px 0 0 0; display: block; }
+  .ddmenu .fam { margin: 8px 10px 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .ddmenu ul + .fam { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
   .ddmenu b { display: block; color: var(--ink); font-size: 15px; }
   .ddmenu small { font-size: 13px; line-height: 1.4; color: var(--muted); font-weight: 450; }
   .ddmenu .all { display: block; padding: 10px; margin-top: 4px; border-top: 1px solid var(--line); font-weight: 650; text-decoration: none; }

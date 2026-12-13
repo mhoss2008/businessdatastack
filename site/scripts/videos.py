@@ -23,8 +23,9 @@ def product(slug):
 # Each beat: app view, JS to run first (sets up the moment), element to ring (CSS selector), caption.
 SIGN = "for (const n of ['Dana Ortiz','Quinn Hart','Lee Chen']) { const i=document.querySelector('[data-signname]'); const b=document.querySelector('[data-sign]'); if(!i||!b) break; i.value=n; b.click(); }"
 BEATS = {
-    'system-validation': [
-        ('overview', '', '#app-main .tw', 'Every SOP linked to what it depends on, in five systems.'),
+    'continuous-controls-monitoring': [
+        ('controls', '', '#app-main .tw', 'One control library, mapped to SOX and ISO.'),
+        ('tests', '', '#app-main .tw', 'Every journal entry and vendor change tested. Not a sample.'),
         ('review', '', '#app-main .box:has(table)', 'A dbt model changes. Validation re-runs on its own.'),
         ('review', "const t=document.querySelector('#devnote'); t.value='Severity mapping restored for Medium.'; document.querySelector('#fix').click();", None, None),
     ],
@@ -87,7 +88,7 @@ def capture(pg, base, slug):
     for view, setup, ring, cap in BEATS[slug]:
         pg.goto(f'{base}/products/{slug}/app/?embed=1#{view}'); pg.reload(); pg.wait_for_timeout(500)
         pg.add_style_tag(content='.banner{display:none!important}')
-        if slug == 'system-validation' and cap is None:
+        if slug == 'continuous-controls-monitoring' and cap is None:
             pg.evaluate(setup); pg.wait_for_timeout(200); pg.evaluate(SIGN); pg.wait_for_timeout(200)
             pg.evaluate("document.querySelector('.grid2').scrollIntoView({block:'center'})"); pg.wait_for_timeout(200)
             ring, cap = '#app-main .grid2', 'Fix, retest and sign off, with a full audit trail.'

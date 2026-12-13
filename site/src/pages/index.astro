@@ -5,7 +5,7 @@ import FixTable from '../components/FixTable.astro';
 import ProductCard from '../components/ProductCard.astro';
 import PostCard from '../components/PostCard.astro';
 import ReviewBand from '../components/ReviewBand.astro';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS, FAMILIES } from '../data/products';
 import { SERVICES } from '../data/site-data';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
@@ -57,7 +57,12 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
         <h2>Products</h2>
         <p>Software for the problems these reviews keep finding. All are in early access, each with a working app you can try in your browser on sample data or your own exports.</p>
       </div>
-      <div class="grid two">{PRODUCTS.map((p) => <ProductCard p={p} />)}</div>
+      {FAMILIES.map((f) => (
+        <div class="family">
+          <h3 class="fam">{f.name}</h3>
+          <div class="grid two">{[...PRODUCTS].filter((p) => p.family === f.id).sort((a, b) => a.order - b.order).map((p) => <ProductCard p={p} />)}</div>
+        </div>
+      ))}
       <p class="sample" style="margin-top:14px">Screenshots show each app running on sample data.</p>
     </div>
   </section>
@@ -98,6 +103,8 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     if (m[h]) location.replace(m[h]); })();
 </script>
 <style>
+  .family + .family { margin-top: 40px; }
+  .fam { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
   .hero { padding-block: 56px 80px; }
   .hero-top { align-items: flex-end; margin-bottom: 36px; }
   .hero-top h1 { flex: 1.2 1 480px; }

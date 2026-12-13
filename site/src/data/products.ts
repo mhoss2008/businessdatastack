@@ -1,7 +1,13 @@
 // Product catalog. Add a product here (plus an optional demo component) to get a full product page.
 
+export type Family = 'assurance' | 'operations';
+export const FAMILIES: { id: Family; name: string; intro: string }[] = [
+  { id: 'assurance', name: 'Assurance suite', intro: 'Modules for audit, compliance and resilience. Each one owns a distinct set of checks, and they all work the same way: continuous tests, exceptions with owners, fixes confirmed by re-check, and a timestamped evidence log mapped to one control library.' },
+  { id: 'operations', name: 'Operations', intro: 'Products that take the manual work out of finance, revenue and day-to-day operations.' },
+];
+
 export type Product = {
-  slug: string; order: number; name: string; short: string;
+  slug: string; order: number; family: Family; name: string; short: string;
   headline: string; subhead: string; value: string;
   problem: string[]; solution: string;
   capabilities: string[];
@@ -45,7 +51,7 @@ const commonFaq = [
 
 export const PRODUCTS: Product[] = [
   {
-    slug: 'teams-assistant', appView: 'teams', screenshot: '/screens/teams-assistant.webp', video: '/video/teams-assistant.mp4', brand: { accent: '#7C83FD', deep: '#1E1B4B', tint: '#E0E7FF', glyph: GLYPHS.chat }, order: 0,
+    slug: 'teams-assistant', appView: 'teams', screenshot: '/screens/teams-assistant.webp', video: '/video/teams-assistant.mp4', brand: { accent: '#7C83FD', deep: '#1E1B4B', tint: '#E0E7FF', glyph: GLYPHS.chat }, order: 5, family: 'operations',
     name: 'BDS Assistant for Teams',
     short: 'One Microsoft Teams bot for access requests, contracts, purchasing and the month-end close. Your people are already in Teams.',
     headline: 'Your people are already in Teams. Run the business there.',
@@ -96,49 +102,50 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
-    slug: 'system-validation', appView: 'review', screenshot: '/screens/system-validation.webp', video: '/video/system-validation.mp4', brand: { accent: '#14B8A6', deep: '#0B3B3A', tint: '#CCFBF1', glyph: GLYPHS.shield }, order: 1,
-    name: 'Automated System Validation',
-    short: 'Links every SOP to the systems it depends on and revalidates automatically when anything changes.',
-    headline: 'Maintain ISO compliance while your systems keep changing.',
-    subhead: 'Link each SOP to the flows, workflows, searches, tasks and models it depends on across Arena, Salesforce, NetSuite, Snowflake and dbt. When any of them changes, validation runs again automatically.',
-    value: 'Continuous validation instead of periodic documentation exercises.',
+    slug: 'continuous-controls-monitoring', appView: 'controls', screenshot: '/screens/continuous-controls-monitoring.webp', video: '/video/continuous-controls-monitoring.mp4', brand: { accent: '#14B8A6', deep: '#0B3B3A', tint: '#CCFBF1', glyph: GLYPHS.shield }, order: 0, family: 'assurance',
+    name: 'Continuous Controls Monitoring',
+    short: 'Tests your SOX and ISO controls continuously on full populations, revalidates systems when they change, and grades deficiencies before the audit does.',
+    headline: 'Every control tested. Every change caught. SOX- and ISO-ready all year.',
+    subhead: 'One control library mapped to SOX, ISO 27001, ISO 9001 and ISO 13485. Every journal entry, vendor bank change and invoice is tested, not a sample, and every change to Salesforce, NetSuite, Acumatica, Arena, Snowflake or dbt re-runs the validation that covers it.',
+    value: 'Continuous, full-population control testing instead of quarterly samples and annual documentation exercises.',
     problem: [
-      'Quality systems are validated once, but the systems underneath them keep changing: a Salesforce flow gets a new branch, a NetSuite approval threshold moves, a dbt model regroups a field, an Arena workflow renames an approver.',
-      'Each change is small and made by a different team. Few of them reach change control, so SOPs, test evidence and reality drift apart until an audit finds it.',
+      'Controls are tested a few times a year, on samples, by people pulling screenshots. In between, systems change every week: a flow gets a new branch, an approval threshold moves, a role picks up a permission it shouldn’t have.',
+      'Each gap is small and owned by a different team. Most never reach change control, so the first time anyone sees them is in the audit, or in a material weakness disclosure after an ERP go-live.',
     ],
-    solution: 'A validation platform that maps every SOP to the artifacts it calls directly or that act on its data, watches those artifacts for changes in every system, and automatically re-runs the validation workflows that cover them, with evidence, deviations and sign-off in one record.',
-    capabilities: ['SOP-to-artifact traceability across systems', 'Links tagged as “calls directly” or “acts on data”', 'Artifact discovery in Arena, Salesforce, NetSuite, Snowflake and dbt', 'Change detection with version history', 'Impact analysis to the SOP section', 'Automatic re-run of linked validation workflows', 'Step-level results with captured evidence', 'Deviations with investigation and fix verification', 'Risk-based revalidation', 'Salesforce Flow version comparison', 'Electronic sign-off by Quality and the system owner', 'Exportable validation records and full audit trail'],
+    solution: 'A controls platform with two tracks on one engine. For SOX, it tests financial reporting and IT general controls against their full populations, proposes a deficiency grade for every failure, and builds the quarterly testing pack. For ISO, it links every SOP to the system artifacts it depends on, detects changes, and re-runs validation automatically. Both feed one control library and one evidence trail.',
+    capabilities: ['Control library mapped to SOX, ISO 27001, ISO 9001 and ISO 13485', 'Full-population tests, not samples', 'Journal entry approval and segregation-of-duties tests', 'Vendor master and bank change verification', 'Three-way match and payment controls', 'IT general controls: change management, access, operations', 'Access results from Access Governance', 'Proposed deficiency grading against materiality', 'Quarterly SOX and ISO testing packs', 'SOP-to-artifact traceability across systems', 'Change detection and automatic revalidation', 'Deviations, electronic sign-off and full audit trail'],
     how: [
-      { title: 'Link', text: 'Tag each SOP section with the artifacts it calls directly and the ones that act on its data.' },
-      { title: 'Watch', text: 'Every linked artifact is monitored for new versions in its own system.' },
-      { title: 'Revalidate', text: 'When one changes, the workflows that cover it run again automatically and capture evidence.' },
-      { title: 'Approve', text: 'Deviations are investigated and retested; Quality and the system owner sign off.' },
+      { title: 'Map', text: 'Load your controls once and map each one to SOX and the ISO clauses it supports.' },
+      { title: 'Test', text: 'Every transaction, change and account in each control’s population is tested continuously.' },
+      { title: 'Grade', text: 'Failures become exceptions with owners and a proposed deficiency grade.' },
+      { title: 'Prove', text: 'Fixes are re-tested, and the testing pack and audit trail build themselves.' },
     ],
     useCases: [
-      { title: 'Complaint handling', text: 'A Salesforce flow change triggers the complaint-intake workflow and flags the SOP sections to update.' },
-      { title: 'Data you trend on', text: 'A dbt model change that breaks reconciliation to Salesforce is caught before management review uses it.' },
-      { title: 'Returns and change orders', text: 'NetSuite RMA approvals and Arena ECO routing are retested whenever their workflows change.' },
+      { title: 'SOX after an ERP go-live', text: 'Change management, access and journal entry controls are tested from day one, not discovered in the third-quarter filing.' },
+      { title: 'Pre-IPO and acquisition readiness', text: 'Private companies build SOX-grade evidence before they are required to.' },
+      { title: 'ISO quality systems', text: 'A Salesforce flow or dbt model change triggers the validation workflows and flags the SOP sections to update.' },
     ],
-    integrations: ['Arena PLM and QMS', 'Salesforce', 'NetSuite', 'Snowflake', 'dbt', 'Jira', 'Document control systems'],
+    integrations: ['Acumatica', 'NetSuite', 'Salesforce', 'Arena PLM and QMS', 'Snowflake', 'dbt', 'Microsoft Entra ID', 'Jira'],
     benefits: [
-      { title: 'Audit-ready all the time', text: 'Every change has its impact, test evidence and approvals in one record.' },
-      { title: 'No silent drift', text: 'Changes in any system are seen and traced to the SOPs that depend on them.' },
-      { title: 'Revalidation without the busywork', text: 'Workflows run themselves on change; people review results instead of rerunning scripts.' },
+      { title: 'No surprises at year end', text: 'Deficiencies surface the day they happen, with a proposed grade and an owner.' },
+      { title: 'Less testing labor', text: 'Full-population tests replace sampling and screenshot collection.' },
+      { title: 'One library, two audits', text: 'The same controls and evidence serve your SOX auditor and your ISO registrar.' },
     ],
-    audience: ['ISO 13485 and ISO 9001 manufacturers', 'Medical device and life sciences companies', 'Quality and regulatory teams', 'Business systems and data teams'],
+    audience: ['Controllers, CFOs and internal audit', 'Public and pre-IPO companies', 'ISO 13485 and ISO 9001 manufacturers', 'Quality, IT and business systems teams'],
     faq: [
-      { q: 'Does this make us ISO compliant?', a: 'No software does that on its own. It keeps the evidence your quality system needs current: what changed, which SOPs depend on it, how it was retested and who approved it.' },
-      { q: 'What counts as an artifact?', a: 'Anything a process calls or that touches its data: Salesforce flows and validation rules, NetSuite workflows and saved searches, Arena change-order workflows and lifecycles, Snowflake tasks, dbt models and tests.' },
+      { q: 'Does this make us SOX or ISO compliant?', a: 'No software does that on its own. It tests your controls continuously and keeps the evidence current. Management and your auditor still evaluate the results, and the deficiency grades it proposes are prompts for that judgment.' },
+      { q: 'Is this the product that used to be Automated System Validation?', a: 'Yes. System validation is now the ISO track of Continuous Controls Monitoring, alongside SOX control testing, on the same engine.' },
+      { q: 'How does it work with Access Governance?', a: 'Access Governance owns the access and segregation-of-duties checks. Continuous Controls Monitoring uses its results for the SOX and ISO access controls, so nothing is tested twice.' },
       ...commonFaq,
     ],
     preview: [
-      { label: 'dbt model fct_complaints', value: 'Changed', tone: 'flag' },
-      { label: 'Linked SOPs traced', value: 'QA-014, QA-030', tone: 'plain' },
-      { label: 'Revalidation re-ran', value: 'Automatically', tone: 'fixed' },
+      { label: 'JE-21140 · $112,500', value: 'No approval', tone: 'flag' },
+      { label: 'dbt model changed', value: 'Revalidated', tone: 'plain' },
+      { label: 'FR-JE-01', value: 'Remediated', tone: 'fixed' },
     ],
   },
   {
-    slug: 'access-governance', appView: 'teams', screenshot: '/screens/access-governance.webp', video: '/video/access-governance.mp4', brand: { accent: '#8B5CF6', deep: '#2A1660', tint: '#EDE9FE', glyph: GLYPHS.key }, order: 2,
+    slug: 'access-governance', appView: 'teams', screenshot: '/screens/access-governance.webp', video: '/video/access-governance.mp4', brand: { accent: '#8B5CF6', deep: '#2A1660', tint: '#EDE9FE', glyph: GLYPHS.key }, order: 1, family: 'assurance',
     name: 'Access Governance',
     short: 'Define a role once, then provision, review and revoke access everywhere.',
     headline: 'Define a role once. Manage access everywhere.',
@@ -179,7 +186,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'revenue-assurance', appView: 'report', screenshot: '/screens/revenue-assurance.webp', video: '/video/revenue-assurance.mp4', brand: { accent: '#F97316', deep: '#4A1D0A', tint: '#FFEDD5', glyph: GLYPHS.funnel }, order: 3,
+    slug: 'revenue-assurance', appView: 'report', screenshot: '/screens/revenue-assurance.webp', video: '/video/revenue-assurance.mp4', brand: { accent: '#F97316', deep: '#4A1D0A', tint: '#FFEDD5', glyph: GLYPHS.funnel }, order: 9, family: 'operations',
     callout: {
       eyebrow: 'Audience check',
       title: 'Are you targeting your audience correctly?',
@@ -229,7 +236,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'workforce-analytics', appView: 'dashboard', screenshot: '/screens/workforce-analytics.webp', video: '/video/workforce-analytics.mp4', brand: { accent: '#84CC16', deep: '#1C2E08', tint: '#ECFCCB', glyph: GLYPHS.bars }, order: 4,
+    slug: 'workforce-analytics', appView: 'dashboard', screenshot: '/screens/workforce-analytics.webp', video: '/video/workforce-analytics.mp4', brand: { accent: '#84CC16', deep: '#1C2E08', tint: '#ECFCCB', glyph: GLYPHS.bars }, order: 10, family: 'operations',
     name: 'Workforce Analytics',
     short: 'Connects payroll hours to the work your teams actually deliver.',
     headline: 'Connect what you pay your workforce to what your workforce delivers.',
@@ -270,7 +277,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'three-day-close', appView: 'checklist', screenshot: '/screens/three-day-close.webp', video: '/video/three-day-close.mp4', brand: { accent: '#F43F5E', deep: '#4C0519', tint: '#FFE4E6', glyph: GLYPHS.calendar }, order: 5,
+    slug: 'three-day-close', appView: 'checklist', screenshot: '/screens/three-day-close.webp', video: '/video/three-day-close.mp4', brand: { accent: '#F43F5E', deep: '#4C0519', tint: '#FFE4E6', glyph: GLYPHS.calendar }, order: 6, family: 'operations',
     name: '3-Day Close',
     short: 'Documents every step of your month-end close, then automates the busywork so you close in three days.',
     headline: 'Close the books in three days, not ten.',
@@ -311,7 +318,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'modern-ap', appView: 'teams', screenshot: '/screens/modern-ap.webp', video: '/video/modern-ap.mp4', brand: { accent: '#38BDF8', deep: '#0C2D48', tint: '#E0F2FE', glyph: GLYPHS.receipt }, order: 6,
+    slug: 'modern-ap', appView: 'teams', screenshot: '/screens/modern-ap.webp', video: '/video/modern-ap.mp4', brand: { accent: '#38BDF8', deep: '#0C2D48', tint: '#E0F2FE', glyph: GLYPHS.receipt }, order: 7, family: 'operations',
     name: 'Modern AP',
     short: 'Ask for a PO in plain language. Budgets that are about to run out renew themselves and route to the right reviewer.',
     headline: 'Purchase orders that write, renew and route themselves.',
@@ -352,7 +359,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'automated-contracts', appView: 'legal', screenshot: '/screens/automated-contracts.webp', video: '/video/automated-contracts.mp4', brand: { accent: '#D946EF', deep: '#3B0A45', tint: '#FAE8FF', glyph: GLYPHS.contract }, order: 7,
+    slug: 'automated-contracts', appView: 'legal', screenshot: '/screens/automated-contracts.webp', video: '/video/automated-contracts.mp4', brand: { accent: '#D946EF', deep: '#3B0A45', tint: '#FAE8FF', glyph: GLYPHS.contract }, order: 8, family: 'operations',
     name: 'Automated Contracts',
     short: 'Contract requests, a counterparty portal with redlining, legal routing, renewals and a license ledger extracted from the signed paper.',
     headline: 'Contracts that collect, negotiate and renew themselves.',
@@ -394,7 +401,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'training-assurance', appView: 'matrix', screenshot: '/screens/training-assurance.webp', video: '/video/training-assurance.mp4', brand: { accent: '#F59E0B', deep: '#451A03', tint: '#FEF3C7', glyph: GLYPHS.cap }, order: 8,
+    slug: 'training-assurance', appView: 'matrix', screenshot: '/screens/training-assurance.webp', video: '/video/training-assurance.mp4', brand: { accent: '#F59E0B', deep: '#451A03', tint: '#FEF3C7', glyph: GLYPHS.cap }, order: 2, family: 'assurance',
     name: 'Continuous Training Assurance',
     short: 'Proves the right people completed the right training on the current revision, from system records instead of sign-in sheets.',
     headline: 'Don’t just track training. Prove it happened.',
@@ -436,7 +443,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'vendor-assurance', appView: 'vendors', screenshot: '/screens/vendor-assurance.webp', video: '/video/vendor-assurance.mp4', brand: { accent: '#EF4444', deep: '#450A0A', tint: '#FEE2E2', glyph: GLYPHS.vendor }, order: 9,
+    slug: 'vendor-assurance', appView: 'vendors', screenshot: '/screens/vendor-assurance.webp', video: '/video/vendor-assurance.mp4', brand: { accent: '#EF4444', deep: '#450A0A', tint: '#FEE2E2', glyph: GLYPHS.vendor }, order: 3, family: 'assurance',
     name: 'Vendor Data Exposure Assurance',
     short: 'Shows what every vendor holds, whether it needs it, and whether their certificates, scope and contract terms are still current.',
     headline: 'Your vendors change every day. Why review them once a year?',
@@ -478,7 +485,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: 'continuity-assurance', appView: 'map', screenshot: '/screens/continuity-assurance.webp', video: '/video/continuity-assurance.mp4', brand: { accent: '#64748B', deep: '#0F172A', tint: '#E2E8F0', glyph: GLYPHS.buoy }, order: 10,
+    slug: 'continuity-assurance', appView: 'map', screenshot: '/screens/continuity-assurance.webp', video: '/video/continuity-assurance.mp4', brand: { accent: '#64748B', deep: '#0F172A', tint: '#E2E8F0', glyph: GLYPHS.buoy }, order: 4, family: 'assurance',
     name: 'Business Continuity Assurance',
     short: 'Maps which systems your revenue depends on, models revenue at risk, and keeps backups, restores and workarounds tested as systems change.',
     headline: 'Know what an outage costs before it happens.',

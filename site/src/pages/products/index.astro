@@ -1,20 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { PRODUCTS } from '../../data/products';
+import { PRODUCTS, FAMILIES } from '../../data/products';
 const sorted = [...PRODUCTS].sort((a, b) => a.order - b.order);
 ---
-<Base title="Products" description="Early-access software from Business Data Stack: Automated System Validation, Access Governance, Revenue Funnel Assurance, Workforce Analytics, 3-Day Close and Modern AP.">
+<Base title="Products" description="Early-access software from Business Data Stack: an assurance suite for SOX, ISO, access, training, vendor and continuity controls, and operations products for close, AP, contracts and revenue.">
   <section class="wrap hero split">
     <h1>Software for the problems architecture reviews keep finding.</h1>
     <div>
-      <p class="lede">{["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen"][PRODUCTS.length] ?? PRODUCTS.length} products, each focused on one operational problem with a measurable outcome. All are in early access, each with a working app you can use in your browser on sample data or your own exports.</p>
+      <p class="lede">{["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen"][PRODUCTS.length] ?? PRODUCTS.length} products in two families: an assurance suite for audit, compliance and resilience, and operations products for finance and revenue work. Each is focused on one problem with a measurable outcome. All are in early access, each with a working app you can use in your browser on sample data or your own exports.</p>
       <div class="actions"><a class="btn" href="#list" data-cta="products-apps">Try the apps</a><a class="btn ghost" href="/review/" data-cta="products-review">Book a free review</a></div>
     </div>
   </section>
   <section class="section band" id="list">
     <div class="wrap">
-      <div class="grid two">{sorted.map((p) => <ProductCard p={p} />)}</div>
+      {FAMILIES.map((f, i) => (
+        <div class="family" id={f.id}>
+          <div class="head"><h2>{f.name}</h2><p>{f.intro}</p></div>
+          <div class="grid two">{sorted.filter((p) => p.family === f.id).map((p) => <ProductCard p={p} />)}</div>
+        </div>
+      ))}
       <p class="sample" style="margin-top:14px">Screenshots show each app running on sample data.</p>
     </div>
   </section>
@@ -32,4 +37,6 @@ const sorted = [...PRODUCTS].sort((a, b) => a.order - b.order);
   .hero { padding-block: 64px 64px; align-items: flex-end; }
   .hero h1 { flex: 1.2 1 480px; }
   .hero .lede { margin-bottom: 20px; }
+  .family + .family { margin-top: 64px; }
+  .family .head { margin-bottom: 24px; }
 </style>

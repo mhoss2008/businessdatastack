@@ -50,7 +50,7 @@ Pick a hue that isn't taken, choose a glyph, write three floating cards, list it
 
 | Product | Accent | Deep | Tint | Glyph |
 |---|---|---|---|---|
-| Automated System Validation | #14B8A6 teal | #0B3B3A | #CCFBF1 | shield with check |
+| Continuous Controls Monitoring | #14B8A6 teal | #0B3B3A | #CCFBF1 | shield with check |
 | Access Governance | #8B5CF6 violet | #2A1660 | #EDE9FE | key |
 | Revenue Funnel Assurance | #F97316 orange | #4A1D0A | #FFEDD5 | funnel |
 | Workforce Analytics | #84CC16 lime | #1C2E08 | #ECFCCB | rising bars |

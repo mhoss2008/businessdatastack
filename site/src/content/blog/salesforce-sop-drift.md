@@ -3,7 +3,7 @@ title: "Your Salesforce flows changed. Did your SOPs?"
 description: "Why validated Salesforce processes drift away from their SOPs and validation evidence, how to spot it, and how to keep documentation in step with every change."
 date: 2026-10-28
 tags: ["Salesforce", "Compliance"]
-product: "system-validation"
+product: "continuous-controls-monitoring"
 image:
   src: "https://images.unsplash.com/photo-1754548930574-6a995e5eb5a7?auto=format&fit=crop&w=1600&q=70"
   alt: "A hand ticking off items on a printed checklist"
@@ -52,4 +52,4 @@ The durable fix is to treat documentation and validation as part of every change
 - **Assess** each change: which SOPs and tests does it touch, and how risky is it?
 - **Revise and revalidate** in the same change record, with review and approval by the right people.
 
-That is the workflow behind [Automated System Validation](/products/system-validation/). It links each SOP to the artifacts it depends on in Salesforce and your other systems, detects changes, re-runs the linked validation workflows automatically, and leaves every approval with your quality team. You can try the app on the product page, with sample flows or your own Flow metadata files.
+That is the workflow behind the system validation track of [Continuous Controls Monitoring](/products/continuous-controls-monitoring/). It links each SOP to the artifacts it depends on in Salesforce and your other systems, detects changes, re-runs the linked validation workflows automatically, and leaves every approval with your quality team. You can try the app on the product page, with sample flows or your own Flow metadata files.

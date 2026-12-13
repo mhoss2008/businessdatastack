@@ -1,4 +1,4 @@
-// Sample environment for Automated System Validation: SOPs, the artifacts they depend on in five systems,
+// Sample environment for Continuous Controls Monitoring (system validation track): SOPs, the artifacts they depend on in five systems,
 // automated validation workflows, and change history.
 
 export type System = 'Arena' | 'Salesforce' | 'NetSuite' | 'Snowflake' | 'dbt';

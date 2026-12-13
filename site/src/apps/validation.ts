@@ -1,6 +1,7 @@
 import { esc, $, $$, store, mountApp, table, kpis, chip, toast, readFile, download, toCSV, parseCSV, now, when } from './shared';
 import { parseFlow, diffFlows } from './flowdiff';
 import { FLOW_V7, FLOW_V8 } from './validation-sample';
+import { controlViews } from './controls';
 import { SYSTEMS, ARTIFACTS, SOPS, LINKS, WORKFLOWS, CHANGE_LIBRARY, type Artifact, type Link, type Sop, type Workflow, type LinkKind } from './validation-data';
 
 type Result = { step: string; text: string; expect: string; status: 'Pass' | 'Fail'; actual: string; evidence: string };
@@ -88,7 +89,7 @@ function vOverview() {
   const open = s.changes.filter((c) => c.status !== 'Approved');
   const dev = s.changes.filter((c) => c.status.startsWith('Failed'));
   const cell = (sop: string, a: string) => { const l = s.links.filter((x) => x.sop === sop && x.artifact === a); if (!l.length) return ''; const direct = l.some((x) => x.kind === 'Calls directly'); return `<span title="${esc(l.map((x) => `§${x.section} ${x.kind}`).join(', '))}" class="pill ${direct ? 'info' : 'plain'}">${direct ? 'Calls' : 'Data'}</span>`; };
-  return `<h2>Validation overview</h2><p class="sub">Every SOP is linked to the artifacts it depends on, in every system. When any artifact changes, the linked validation workflows run again automatically.</p>
+  return `<h2>System validation</h2><p class="sub">The ISO quality track. Every SOP is linked to the artifacts it depends on, in every system. When any artifact changes, the linked validation workflows run again automatically.</p>
   ${kpis([[String(s.sops.length), 'SOPs'], [String(s.artifacts.length), `artifacts in ${new Set(s.artifacts.map((a) => a.system)).size} systems`], [String(s.links.length), 'SOP links'], [String(open.length), 'changes open', open.length ? 'warn' : 'ok'], [String(dev.length), 'deviations', dev.length ? 'bad' : 'ok']])}
   <div class="box"><div class="flex"><b>Automatic revalidation</b>${s.autoRun ? chip('On', 'ok') : chip('Off', 'warn')}<span class="hint">When a change is detected, linked workflows run with no one pressing a button.</span><span class="spacer"></span><button class="b g" id="toggleauto">${s.autoRun ? 'Turn off' : 'Turn on'}</button><button class="b" id="detect">Check systems for changes</button></div></div>
   <h3>Traceability: artifacts × SOPs</h3>
@@ -263,11 +264,18 @@ function vAudit() {
   ${table([{ k: 'at', h: 'When', r: (a) => esc(when(a.at)) }, { k: 'who', h: 'Who' }, { k: 'what', h: 'Event' }], S.get().audit)}`;
 }
 
+// Change management results feed the SOX/ISO change-management control (ITGC-CM-01).
+const cc = controlViews(() => {
+  const s = S.get();
+  return { total: s.changes.length, items: s.changes.filter((c) => c.status !== 'Approved').map((c) => ({ id: c.id, ref: `${c.id} · ${art(s, c.artifact).name}`, detail: c.status === 'Failed: deviation open' ? 'Revalidation failed; deviation open.' : c.status === 'Detected' ? 'Change detected; revalidation not complete.' : 'Revalidation passed; approval outstanding.', sev: c.status === 'Failed: deviation open' ? 'open' as const : 'pending' as const })) };
+}, () => app);
+
 const app = mountApp({
-  product: 'system-validation',
-  onReset: () => S.reset(),
+  product: 'continuous-controls-monitoring',
+  onReset: () => { S.reset(); cc.reset(); },
   views: [
-    { id: 'overview', label: 'Overview', render: vOverview, after: afterOverview },
+    ...cc.views,
+    { id: 'overview', label: 'System validation', render: vOverview, after: afterOverview },
     { id: 'changes', label: 'Changes', render: vChanges, after: bindOpen },
     { id: 'review', label: 'Change review', render: vReview, after: afterReview },
     { id: 'artifacts', label: 'Artifacts', render: vArtifacts, after: afterArtifacts },

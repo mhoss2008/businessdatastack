@@ -11,7 +11,7 @@ export const SYSTEMS: Record<string, SystemNode> = {
     fix: 'Revenue Funnel Assurance', fixHref: '/products/revenue-assurance/', kind: 'Product' },
   crm: { key: 'crm', name: 'CRM', tool: 'Salesforce', flag: 'Undocumented flow changes', after: 'Each flow change is detected, the SOP revision is drafted and revalidation runs before release.',
     detail: 'The complaint intake flow changed after validation. The SOP that describes it no longer matches.',
-    fix: 'Automated System Validation', fixHref: '/products/system-validation/', kind: 'Product' },
+    fix: 'Continuous Controls Monitoring', fixHref: '/products/continuous-controls-monitoring/', kind: 'Product' },
   erp: { key: 'erp', name: 'ERP', tool: 'Acumatica or NetSuite', flag: 'Upgrade-blocking customizations', after: 'Old customizations are replaced with standard features, so upgrades are routine again.',
     detail: 'Custom screens built years ago turn every upgrade into a project.',
     fix: 'ERP modernization', fixHref: '/consulting/#erp', kind: 'Consulting' },
@@ -28,7 +28,7 @@ export const SYSTEMS: Record<string, SystemNode> = {
 
 export const FIXES: { finding: string; fix: string; href: string; kind: 'Product' | 'Consulting' }[] = [
   { finding: 'Requests and approvals live in email and nobody uses the portals', fix: 'BDS Assistant for Teams', href: '/products/teams-assistant/', kind: 'Product' },
-  { finding: 'System changes are not reflected in SOPs or validation evidence', fix: 'Automated System Validation', href: '/products/system-validation/', kind: 'Product' },
+  { finding: 'System changes are not reflected in SOPs or validation evidence', fix: 'Continuous Controls Monitoring', href: '/products/continuous-controls-monitoring/', kind: 'Product' },
   { finding: 'People keep access after they change roles or leave', fix: 'Access Governance', href: '/products/access-governance/', kind: 'Product' },
   { finding: 'Marketing numbers cannot be traced to real leads and revenue', fix: 'Revenue Funnel Assurance', href: '/products/revenue-assurance/', kind: 'Product' },
   { finding: 'Labor cost is not connected to work delivered', fix: 'Workforce Analytics', href: '/products/workforce-analytics/', kind: 'Product' },
