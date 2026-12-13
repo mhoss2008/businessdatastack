@@ -1,9 +1,15 @@
 ---
 title: "Your Salesforce flows changed. Did your SOPs?"
 description: "Why validated Salesforce processes drift away from their SOPs and validation evidence, how to spot it, and how to keep documentation in step with every change."
-date: 2026-12-10
+date: 2026-10-28
 tags: ["Salesforce", "Compliance"]
 product: "system-validation"
+image:
+  src: "https://images.unsplash.com/photo-1754548930574-6a995e5eb5a7?auto=format&fit=crop&w=1600&q=70"
+  alt: "A hand ticking off items on a printed checklist"
+  credit: "Jakub Żerdzicki"
+  creditUrl: "https://unsplash.com/photos/a-hand-marks-off-items-on-a-checklist-yKnIbJV0RbY"
+  source: "Unsplash"
 ---
 
 In regulated companies, Salesforce often runs processes that an auditor cares about: complaint intake, service records, field corrections, returns. Those processes were validated once, and the SOPs that describe them were approved once. Salesforce, however, keeps changing.

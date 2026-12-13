@@ -17,7 +17,8 @@ const d = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: '
   </section>
   {featured && (
     <section class="wrap">
-      <a class="feat" href={`/blog/${featured.id}/`}>
+      <a class={`feat${featured.data.image ? ' has-img' : ''}`} href={`/blog/${featured.id}/`}>
+        {featured.data.image && <img class="feat-img" src={featured.data.image.src} alt="" width="1600" height="900" decoding="async" />}
         <div class="meta"><span class="chip product">Featured</span><span>{d(featured.data.date)}</span></div>
         <h2>{featured.data.title}</h2>
         <p class="lede">{featured.data.description}</p>
@@ -30,6 +31,8 @@ const d = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: '
   </section>
 </Base>
 <style>
+  .feat.has-img { position: relative; }
+  .feat-img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px; margin-bottom: 24px; }
   .hero { padding-block: 64px 32px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .tags a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; }

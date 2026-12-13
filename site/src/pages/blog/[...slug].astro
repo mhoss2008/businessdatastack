@@ -14,7 +14,8 @@ const product = post.data.product ? productBySlug(post.data.product) : undefined
 const related = posts.filter((p) => p.id !== post.id && p.data.tags.some((t) => post.data.tags.includes(t))).slice(0, 3);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const date = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), author: { '@type': 'Organization', name: post.data.author }, publisher: { '@type': 'Organization', name: 'Business Data Stack LLC' } };
+const img = post.data.image;
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), ...(img ? { image: img.src } : {}), author: { '@type': 'Organization', name: post.data.author }, publisher: { '@type': 'Organization', name: 'Business Data Stack LLC' } };
 ---
 <Base title={post.data.title} description={post.data.description} type="article">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -25,6 +26,14 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
       <h1>{post.data.title}</h1>
       <p class="muted">{post.data.author} · <time datetime={post.data.date.toISOString()}>{date}</time></p>
     </header>
+    {img && (
+      <figure class="lead">
+        <img src={img.src} alt={img.alt} width="1600" height="900" fetchpriority="high" decoding="async" />
+        {img.credit && (
+          <figcaption>Photo: {img.creditUrl ? <a href={img.creditUrl} rel="noopener" target="_blank">{img.credit}</a> : img.credit}{img.source && <> on {img.source}</>}</figcaption>
+        )}
+      </figure>
+    )}
     <div class="body">
       <div class="prose"><Content /></div>
       <aside>
@@ -59,6 +68,10 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .tags a { text-decoration: none; }
   header h1 { margin-bottom: 12px; }
+  .lead { margin: 0 0 40px; max-width: 1100px; }
+  .lead img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px; background: var(--panel, #eef2f7); }
+  .lead figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .lead figcaption a { color: inherit; }
   .body { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
   .body .prose { flex: 1 1 560px; }
   aside { flex: 0 1 300px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 96px; }

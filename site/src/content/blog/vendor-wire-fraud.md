@@ -4,6 +4,12 @@ description: "Case study: how a construction business wired $87,550 to a scammer
 date: 2026-12-12
 tags: ["Security", "ERP"]
 featured: true
+image:
+  src: "https://images.unsplash.com/photo-1634672652995-ee7525bce595?auto=format&fit=crop&w=1600&q=70"
+  alt: "Stacked lumber at a building supply yard"
+  credit: "Patrick Robert Doyle"
+  creditUrl: "https://unsplash.com/photos/a-pile-of-wood-sitting-next-to-each-other-yVRn-d6JGzo"
+  source: "Unsplash"
 ---
 
 A construction business owner paid a real invoice to a criminal. Here is how it happened, what to do in the first 72 hours if it happens to you, and the controls that stop it.

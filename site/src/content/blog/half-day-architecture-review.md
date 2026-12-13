@@ -1,8 +1,14 @@
 ---
 title: "What we look at in a half-day architecture review"
 description: "The four hours, hour by hour: how we map a company's systems, trace the workflows that matter, find the manual work and risk, and agree a modernization roadmap."
-date: 2026-12-11
+date: 2026-10-06
 tags: ["Architecture review", "ERP", "Salesforce"]
+image:
+  src: "https://images.unsplash.com/photo-1676276374803-36e48196d5ac?auto=format&fit=crop&w=1600&q=70"
+  alt: "A whiteboard covered in sticky notes from a planning session"
+  credit: "Walls.io"
+  creditUrl: "https://unsplash.com/photos/a-white-board-with-a-bunch-of-stickers-on-it-C5GeaRZp2D4"
+  source: "Unsplash"
 ---
 
 Most companies we meet can name their systems. Far fewer can draw how those systems connect, who owns each hand-off, and where people quietly fill the gaps with exports and spreadsheets. That drawing is the starting point for every sensible modernization decision, and it is what our free half-day architecture review produces.

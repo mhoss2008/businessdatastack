@@ -11,6 +11,14 @@ const blog = defineCollection({
     product: z.string().optional(), // related product slug, shown as a callout
     author: z.string().default('Business Data Stack'),
     featured: z.boolean().default(false),
+    // Optional lead photo, shown at the top of the post and on its card.
+    image: z.object({
+      src: z.string(),          // full image URL (e.g. images.unsplash.com) or a /public path
+      alt: z.string(),
+      credit: z.string().optional(),     // photographer name
+      creditUrl: z.string().optional(),  // link to the photo's page
+      source: z.string().optional(),     // e.g. "Unsplash"
+    }).optional(),
     draft: z.boolean().default(false),
   }),
 });
