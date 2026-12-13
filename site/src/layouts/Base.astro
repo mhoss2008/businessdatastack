@@ -4,10 +4,10 @@ import { SITE } from '../config';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title: string; description?: string; type?: 'website' | 'article'; noindex?: boolean; }
-const { title, description = SITE.description, type = 'website', noindex = false } = Astro.props;
+interface Props { title: string; description?: string; type?: 'website' | 'article'; noindex?: boolean; canonicalPath?: string; abHome?: 'a' | 'b' }
+const { title, description = SITE.description, type = 'website', noindex = false, canonicalPath, abHome } = Astro.props;
 const fullTitle = title === SITE.name ? `${SITE.name} — Systems modernization, products and consulting` : `${title} — ${SITE.name}`;
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).href;
 const og = new URL('/og.png', SITE.url).href;
 ---
 <!DOCTYPE html>
@@ -33,7 +33,25 @@ const og = new URL('/og.png', SITE.url).href;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
-<script is:inline define:vars={{ gaId: SITE.gaId }}>
+<script is:inline define:vars={{ abPage: abHome ?? null }}>
+/* A/B test "home_doodle": A = standard home (/), B = Bob vs Sally video home (/b/).
+   Sticky 50/50 assignment per browser; ?v=a or ?v=b forces a variant; bots always see A.
+   The variant is attached to every tracked event as ab_home. */
+(function(){
+  var K = 'bds_ab_home', v = null;
+  try {
+    var q = new URLSearchParams(location.search).get('v');
+    var bot = navigator.webdriver || /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent);
+    v = (q === 'a' || q === 'b') ? q : localStorage.getItem(K);
+    if (abPage && v !== 'a' && v !== 'b') v = bot ? 'a' : (abPage === 'b' ? 'b' : (Math.random() < 0.5 ? 'a' : 'b'));
+    if (v === 'a' || v === 'b') { if (!bot) localStorage.setItem(K, v); }
+    if (abPage === 'a' && v === 'b' && !bot) { var u = new URLSearchParams(location.search); u.delete('v'); var qs = u.toString(); location.replace('/b/' + (qs ? '?' + qs : '') + location.hash); return; }
+    if (abPage === 'b' && v === 'a' && q !== 'b') { var u2 = new URLSearchParams(location.search); u2.delete('v'); var qs2 = u2.toString(); location.replace('/' + (qs2 ? '?' + qs2 : '') + location.hash); return; }
+  } catch (e) {}
+  window.bdsAb = (v === 'a' || v === 'b') ? v : null;
+})();
+</script>
+<script is:inline define:vars={{ gaId: SITE.gaId, abPage: abHome ?? null }}>
 /* First- and last-touch attribution, kept in this browser and sent only with a form. */
 (function(){
   try {
@@ -46,14 +64,16 @@ const og = new URL('/og.png', SITE.url).href;
     var pages = JSON.parse(sessionStorage.getItem('bds_pages') || '[]'); pages.push(location.pathname); sessionStorage.setItem('bds_pages', JSON.stringify(pages.slice(-20)));
   } catch (e) {}
   window.dataLayer = window.dataLayer || [];
-  window.bdsTrack = function(name, params){ window.dataLayer.push(Object.assign({ event: name }, params || {})); if (window.gtag) window.gtag('event', name, params || {}); };
+  window.bdsTrack = function(name, params){ params = Object.assign({}, params || {}); if (window.bdsAb) params.ab_home = window.bdsAb; window.dataLayer.push(Object.assign({ event: name }, params)); if (window.gtag) window.gtag('event', name, params); };
   window.bdsLoadAnalytics = function(){
     if (!gaId || window.gtag) return;
     window.gtag = function(){ window.dataLayer.push(arguments); };
     window.gtag('js', new Date()); window.gtag('config', gaId);
+    if (window.bdsAb) window.gtag('set', 'user_properties', { ab_home: window.bdsAb });
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId); document.head.appendChild(s);
   };
   try { if (localStorage.getItem('bds_consent') === 'yes') window.bdsLoadAnalytics(); } catch (e) {}
+  if (abPage && window.bdsAb) window.bdsTrack('experiment_view', { experiment: 'home_doodle', variant: window.bdsAb, page: location.pathname });
 })();
 </script>
 </head>
