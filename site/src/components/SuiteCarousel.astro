@@ -1,0 +1,158 @@
+---
+// The assurance suite, one slide per module, with the BDS Assistant in Teams at the center of every slide:
+// each module's finding arrives as a Teams card, so the team works in one place.
+import { productBySlug } from '../data/products';
+interface Props { id?: string }
+const { id = 'suite' } = Astro.props;
+const P = (slug: string) => productBySlug(slug)!;
+const teams = P('teams-assistant');
+const mods = ['continuous-controls-monitoring', 'access-governance', 'training-assurance', 'vendor-assurance', 'continuity-assurance'].map(P);
+type Card = { to: string; title: string; body: string; b1: string; b2: string };
+const slides: { slug: string | null; title: string; text: string; watches?: string; catches?: string; card?: Card }[] = [
+  { slug: null, title: 'Five modules. One place your team works.', text: 'Each module watches one part of the business. The BDS Assistant brings what they find to the right person in Microsoft Teams, as one card with the facts and the choices, and writes the answer back as evidence. Nobody has to learn another tool.' },
+  { slug: 'continuous-controls-monitoring', title: 'Every control tested, all year', watches: 'SOX and ISO controls, tested on every transaction, and every change to your systems.', catches: 'A $112,500 journal entry posted with no approval.', text: 'Instead of finding it in next quarter’s sample, the controller sees it the same day.',
+    card: { to: 'Lee Chen, Controller', title: 'Journal entry needs approval', body: 'JE-21140 for <b>$112,500</b> was posted with no approval. Control FR-JE-01 requires a second person over $10,000.', b1: 'Review and approve', b2: 'Reverse the entry' } },
+  { slug: 'access-governance', title: 'Access that matches the job', watches: 'Every account in every system, against the access bundle for each hiring role.', catches: 'A customer service rep who can post journal entries.', text: 'The manager decides in one click, and the change is made in the system and recorded.',
+    card: { to: 'Dana Ortiz, Customer service manager', title: 'Access outside the role', body: 'Sam Patel can <b>post journal entries</b> in the ERP. That isn’t part of the Customer service rep role.', b1: 'Revoke access', b2: 'Keep it and update the role' } },
+  { slug: 'training-assurance', title: 'No training, no access', watches: 'The training each role’s workflows require, on the revision in effect.', catches: 'A new AP specialist who hasn’t passed the bank change procedure.', text: 'Access stays locked until the training is passed. The person is told exactly how to unlock it.',
+    card: { to: 'Jordan Lee, AP Specialist', title: 'Access locked until training', body: 'Editing vendor bank details unlocks when you pass <b>FIN-012 rev C</b>. It takes about 20 minutes.', b1: 'Start training', b2: 'Ask my manager' } },
+  { slug: 'vendor-assurance', title: 'Know what every vendor holds', watches: 'What each vendor receives, whether it needs it, and whether its evidence is current.', catches: 'A payroll vendor’s security report about to expire.', text: 'Procurement acts before the gap, not after the vendor’s breach notice.',
+    card: { to: 'Procurement', title: 'Vendor evidence expiring', body: 'Northwind Payroll’s SOC 2 report expires in <b>35 days</b>. They hold payroll, bank details and IDs for 210 employees.', b1: 'Request the new report', b2: 'Accept the risk' } },
+  { slug: 'continuity-assurance', title: 'Recovery you’ve actually tested', watches: 'Backups, restore tests and workarounds for every system your revenue depends on.', catches: 'A warehouse system backup 26 hours old, against a 4-hour target.', text: 'IT fixes it before it matters, with the revenue at stake on the card.',
+    card: { to: 'IT operations', title: 'Backup older than target', body: 'The WMS backup is <b>26 hours old</b>; the target is 4. Warehouse and shipping, $210,000 a day, depends on it.', b1: 'Run backup now', b2: 'Schedule a restore test' } },
+  { slug: 'teams-assistant', title: 'Every answer becomes proof', text: 'Each decision made in Teams is written back to the system and the evidence log, with who, when and why. Re-checks confirm the fix. At audit time, the testing pack is already built.' },
+];
+---
+<div class="suite" id={id} data-carousel>
+  <div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="The assurance suite, module by module">
+    {slides.map((s, i) => {
+      const p = s.slug ? P(s.slug) : null;
+      const accent = p?.brand.accent ?? teams.brand.accent, deep = p?.brand.deep ?? teams.brand.deep, tint = p?.brand.tint ?? teams.brand.tint;
+      return (
+        <article class={`slide${!s.card ? ' hubslide' : ''}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.title}`} style={`--a:${accent};--d:${deep};--t:${tint}`}>
+          <div class="copy">
+            <p class="meta">{p && s.card ? <><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={p.brand.glyph} /></svg></span>{p.name}</> : <><span class="g" style={`background:${teams.brand.accent}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={teams.brand.glyph} /></svg></span>{i === 0 ? 'The Assurance suite' : teams.name}</>}</p>
+            <h3>{s.title}</h3>
+            {s.watches && <p class="kv"><b>Watches</b>{s.watches}</p>}
+            {s.catches && <p class="kv"><b>Catches</b>{s.catches}</p>}
+            <p>{s.text}</p>
+            {p && s.card && <a class="go" href={`/products/${p.slug}/`}>See {p.name} and try the app →</a>}
+            {i === 0 && <a class="go" href="/assurance/">See how it all fits together →</a>}
+            {i === slides.length - 1 && <a class="go" href={`/products/${teams.slug}/`}>See the BDS Assistant for Teams →</a>}
+          </div>
+          <div class="vis" aria-hidden="true">
+            {i === 0 && (
+              <div class="hub">
+                <div class="center"><span class="g big" style={`background:${teams.brand.accent}`}><svg viewBox="0 0 24 24"><path d={teams.brand.glyph} /></svg></span><b>BDS Assistant</b><small>in Microsoft Teams</small></div>
+                {mods.map((m, k) => <div class={`sat s${k}`} style={`--a:${m.brand.accent}`}><span class="g"><svg viewBox="0 0 24 24"><path d={m.brand.glyph} /></svg></span><span>{m.name.replace('Continuous ', '').replace(' Assurance', '')}</span></div>)}
+                <svg class="spokes" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="50" y2="8" /><line x1="50" y1="50" x2="92" y2="36" /><line x1="50" y1="50" x2="78" y2="90" /><line x1="50" y1="50" x2="22" y2="90" /><line x1="50" y1="50" x2="8" y2="36" /></svg>
+              </div>
+            )}
+            {s.card && (
+              <div class="teamswin">
+                <p class="tbar"><span class="dot">BA</span>BDS Assistant <span class="to">to {s.card.to}</span></p>
+                <div class="tcard">
+                  <span class="from">From {p!.name}</span>
+                  <b class="t">{s.card.title}</b>
+                  <p set:html={s.card.body} />
+                  <div class="btns"><span class="b1">{s.card.b1}</span><span class="b2">{s.card.b2}</span></div>
+                </div>
+              </div>
+            )}
+            {i === slides.length - 1 && (
+              <div class="teamswin">
+                <p class="tbar"><span class="dot">BA</span>Evidence log · this week</p>
+                <ul class="elog">
+                  {[[mods[0], 'Lee Chen approved JE-21140 in Teams', 'Verified'], [mods[1], 'Dana Ortiz revoked journal entry access for Sam Patel', 'Verified'], [mods[2], 'Jordan Lee passed FIN-012 rev C; access unlocked', 'Verified'], [mods[3], 'Northwind Payroll sent its new SOC 2 report', 'Verified'], [mods[4], 'WMS backup ran; restore test scheduled', 'Verified']].map(([m, t, st]: any) => (
+                    <li style={`--a:${m.brand.accent}`}><span class="g sm"><svg viewBox="0 0 24 24"><path d={m.brand.glyph} /></svg></span><span class="lt">{t}</span><span class="vchip">{st}</span></li>
+                  ))}
+                </ul>
+                <div class="vpack"><b>Q4 testing pack</b><span>Built from these records</span></div>
+              </div>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <div class="ctrl">
+    <button type="button" class="nav prev" aria-label="Previous slide">←</button>
+    <div class="dots">{slides.map((s, i) => <button type="button" aria-label={`Go to slide ${i + 1}: ${s.title}`} data-i={i} style={`--a:${s.slug ? P(s.slug).brand.accent : teams.brand.accent}`}></button>)}</div>
+    <button type="button" class="nav next" aria-label="Next slide">→</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const slides = [...track.querySelectorAll<HTMLElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
+    const prev = root.querySelector<HTMLButtonElement>('.prev')!, next = root.querySelector<HTMLButtonElement>('.next')!;
+    let cur = 0;
+    const go = (i: number) => { i = Math.max(0, Math.min(slides.length - 1, i)); cur = i; track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    const mark = () => { cur = Math.round(track.scrollLeft / track.clientWidth); dots.forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'step' : 'false')); prev.disabled = cur === 0; next.disabled = cur === slides.length - 1; };
+    prev.addEventListener('click', () => go(cur - 1)); next.addEventListener('click', () => go(cur + 1));
+    dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.i!)));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+    let t = 0; track.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', mark); mark();
+  });
+</script>
+
+<style>
+  .track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 20px; outline-offset: 4px; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { scroll-snap-align: start; display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; padding: 40px 44px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(135deg, var(--t) 0%, #fff 72%); min-height: 400px; }
+  .meta { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-weight: 700; color: var(--d); }
+  .g { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; background: var(--a); }
+  .g svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .g.big { width: 52px; height: 52px; border-radius: 14px; } .g.big svg { width: 28px; height: 28px; }
+  .g.sm { width: 24px; height: 24px; border-radius: 6px; } .g.sm svg { width: 14px; height: 14px; }
+  .copy h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.12; margin: 0 0 14px; color: var(--ink); }
+  .copy p { margin: 0 0 12px; font-size: 1.04rem; max-width: 48ch; }
+  .kv b { display: inline-block; min-width: 76px; color: var(--d); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+  .go { display: inline-block; margin-top: 8px; font-weight: 650; color: var(--d); }
+  .teamswin { background: #F5F5FB; border: 1px solid #E0E2F0; border-radius: 14px; box-shadow: 0 18px 40px rgba(11,27,51,.10); padding: 16px 18px 18px; font-size: 14.5px; }
+  .tbar { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .tbar .to { font-weight: 500; color: var(--muted); }
+  .dot { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #7C83FD; color: #fff; font-size: 10px; font-weight: 700; }
+  .tcard { background: #fff; border: 1px solid #E0E2F0; border-left: 5px solid var(--a); border-radius: 10px; padding: 14px 16px; }
+  .from { display: inline-block; font-size: 12px; font-weight: 700; color: var(--d); background: var(--t); border-radius: 6px; padding: 2px 8px; margin-bottom: 8px; }
+  .t { display: block; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+  .tcard p { margin: 0 0 12px; color: var(--body); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btns span { padding: 7px 12px; border-radius: 8px; font-weight: 650; font-size: 13.5px; }
+  .b1 { background: #4F46E5; color: #fff; } .b2 { border: 1px solid #CBD5E1; color: var(--ink); background: #fff; }
+  .hub { position: relative; aspect-ratio: 1.25; max-width: 520px; margin: 0 auto; width: 100%; }
+  .spokes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .spokes line { stroke: #A5B4FC; stroke-width: .5; stroke-dasharray: 2 1.5; vector-effect: non-scaling-stroke; }
+  .center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; display: grid; justify-items: center; gap: 6px; text-align: center; background: #fff; border: 2px solid #7C83FD; border-radius: 20px; padding: 18px 22px; box-shadow: 0 16px 40px rgba(79,70,229,.22); }
+  .center b { color: var(--ink); font-size: 16px; } .center small { color: var(--muted); font-size: 13px; }
+  .sat { position: absolute; z-index: 1; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--a); border-radius: 12px; padding: 8px 12px 8px 10px; font-size: 13.5px; font-weight: 650; color: var(--ink); white-space: nowrap; box-shadow: 0 8px 20px rgba(11,27,51,.08); }
+  .s0 { left: 50%; top: 8%; } .s1 { left: 88%; top: 36%; } .s2 { left: 76%; top: 90%; } .s3 { left: 24%; top: 90%; } .s4 { left: 12%; top: 36%; }
+  .elog { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+  .elog li { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #E0E2F0; border-left: 4px solid var(--a); border-radius: 8px; padding: 8px 10px; }
+  .lt { flex: 1; font-size: 13.5px; color: var(--ink); }
+  .vchip { font-size: 12px; font-weight: 700; color: #166534; background: #DCFCE7; border-radius: 999px; padding: 2px 9px; }
+  .vpack { display: flex; justify-content: space-between; gap: 12px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 10px 14px; font-size: 13.5px; }
+  .vpack b { color: var(--ink); } .vpack span { color: var(--muted); }
+  .ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; }
+  .ctrl .nav { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font-size: 18px; cursor: pointer; }
+  .ctrl .nav:disabled { opacity: .3; cursor: default; }
+  .ctrl .nav:not(:disabled):hover { background: var(--ink); color: #fff; }
+  .dots { display: flex; gap: 8px; }
+  .dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: #CBD5E1; cursor: pointer; }
+  .dots button[aria-current='step'] { width: 28px; border-radius: 6px; background: var(--a); }
+  .dots button:focus-visible, .ctrl .nav:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 860px) {
+    .slide { grid-template-columns: 1fr; gap: 22px; padding: 26px 22px; min-height: 0; align-content: start; }
+    /* On phones the hub becomes a stack: the assistant first, the modules under it. */
+    .hub { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .spokes { display: none; }
+    .center, .sat { position: static; transform: none; }
+    .center { grid-column: 1 / -1; padding: 14px; margin-bottom: 4px; }
+    .sat { font-size: 12.5px; padding: 7px 8px; white-space: normal; }
+    .sat .g { width: 22px; height: 22px; } .sat .g svg { width: 13px; height: 13px; }
+    .g.big { width: 40px; height: 40px; }
+  }
+</style>

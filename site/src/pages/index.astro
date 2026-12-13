@@ -2,11 +2,9 @@
 import Base from '../layouts/Base.astro';
 import SystemsMap from '../components/SystemsMap.astro';
 import FixTable from '../components/FixTable.astro';
-import ProductCard from '../components/ProductCard.astro';
 import PostCard from '../components/PostCard.astro';
 import ReviewBand from '../components/ReviewBand.astro';
-import AssuranceStory from '../components/AssuranceStory.astro';
-import { PRODUCTS, FAMILIES } from '../data/products';
+import SuiteCarousel from '../components/SuiteCarousel.astro';
 import { SERVICES } from '../data/site-data';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
@@ -65,32 +63,17 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     <div class="wrap">
       <div class="head split-head">
         <div>
-          <h2>One hire, from hiring role to audit</h2>
-          <p>The assurance suite starts from each hiring role: the access it gets, the training that unlocks it, checks on the work, and decisions in Microsoft Teams. Follow one new hire through it.</p>
+          <h2>The Assurance suite, module by module</h2>
+          <p>Five modules each watch one part of the business. The BDS Assistant in Microsoft Teams pulls it together, so your team sees every finding and makes every decision in one place.</p>
         </div>
-        <a class="btn ghost" href="/assurance/" data-cta="home-assurance">See the full map →</a>
+        <a class="btn ghost" href="/assurance/" data-cta="home-assurance">See how it fits together →</a>
       </div>
-      <AssuranceStory id="home-story" compact />
+      <SuiteCarousel id="home-suite" />
+      <p class="more">Looking for close, AP, contracts or revenue tools? <a href="/products/" data-cta="home-all-products">See all products →</a></p>
     </div>
   </section>
 
-  <section class="section" id="products">
-    <div class="wrap">
-      <div class="head">
-        <h2>Products</h2>
-        <p>Software for the problems these reviews keep finding. All are in early access, each with a working app you can try in your browser on sample data or your own exports.</p>
-      </div>
-      {FAMILIES.map((f) => (
-        <div class="family">
-          <h3 class="fam">{f.href ? <a href={f.href}>{f.name}: see how it works →</a> : f.name}</h3>
-          <div class="grid two">{[...PRODUCTS].filter((p) => p.family === f.id).sort((a, b) => a.order - b.order).map((p) => <ProductCard p={p} />)}</div>
-        </div>
-      ))}
-      <p class="sample" style="margin-top:14px">Screenshots show each app running on sample data.</p>
-    </div>
-  </section>
-
-  <section class="section band" id="consulting">
+  <section class="section" id="consulting">
     <div class="wrap">
       <div class="head">
         <h2>Consulting</h2>
@@ -108,7 +91,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section band">
     <div class="wrap">
       <div class="head row">
         <h2>From the blog</h2>
@@ -136,6 +119,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
   .split-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
   .split-head > div { flex: 1 1 520px; }
   .split-head .btn { flex: none; }
+  .more { margin: 22px 0 0; text-align: center; font-size: 15px; }
   .family + .family { margin-top: 40px; }
   .fam a { color: var(--accent); text-decoration: none; } .fam a:hover { text-decoration: underline; }
   .fam { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }

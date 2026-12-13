@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AssuranceStory from '../components/AssuranceStory.astro';
+import SuiteCarousel from '../components/SuiteCarousel.astro';
 import AssuranceMap from '../components/AssuranceMap.astro';
 import RoleChain from '../components/RoleChain.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -34,12 +35,22 @@ const terms: [string, string][] = [
       <h1>From “we think we’re compliant” to proof, every day.</h1>
       <div>
         <p class="lede">Audits fail on small things nobody saw: access that doesn’t match the job, training that never happened, a step skipped in a workflow. The assurance suite starts from each hiring role, sets the access and training that go with it, checks the work continuously, takes each decision to the right person in Microsoft Teams, and keeps the proof.</p>
-        <div class="actions"><a class="btn" href="#story" data-cta="assurance-story">Follow one hire, start to finish</a><a class="btn ghost" href="/review/" data-cta="assurance-review">Book a free review</a></div>
+        <div class="actions"><a class="btn" href="#suite" data-cta="assurance-suite">See the modules</a><a class="btn ghost" href="/review/" data-cta="assurance-review">Book a free review</a></div>
       </div>
     </div>
   </section>
 
-  <section class="section band" id="how">
+  <section class="section band" id="suite">
+    <div class="wrap">
+      <div class="head">
+        <h2>Five modules, one place to work</h2>
+        <p>Each module watches one part of the business. The BDS Assistant brings every finding to the right person in Microsoft Teams and writes the answer back as evidence.</p>
+      </div>
+      <SuiteCarousel id="suite-carousel" />
+    </div>
+  </section>
+
+  <section class="section" id="how">
     <div class="wrap">
       <div class="head">
         <h2>One hire, start to finish</h2>
@@ -49,7 +60,7 @@ const terms: [string, string][] = [
     </div>
   </section>
 
-  <section class="section" id="roles">
+  <section class="section band" id="roles">
     <div class="wrap">
       <div class="head">
         <h2>It all starts with the role</h2>
@@ -59,7 +70,7 @@ const terms: [string, string][] = [
     </div>
   </section>
 
-  <section class="section band" id="map">
+  <section class="section" id="map">
     <div class="wrap">
       <div class="head">
         <h2>How the pieces fit</h2>
@@ -69,7 +80,7 @@ const terms: [string, string][] = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section band">
     <div class="wrap split why">
       <div>
         <h2>Why it sticks</h2>
@@ -83,7 +94,7 @@ const terms: [string, string][] = [
     </div>
   </section>
 
-  <section class="section band" id="modules">
+  <section class="section" id="modules">
     <div class="wrap">
       <div class="head">
         <h2>The modules</h2>
@@ -93,7 +104,7 @@ const terms: [string, string][] = [
     </div>
   </section>
 
-  <section class="section" id="definitions">
+  <section class="section band" id="definitions">
     <div class="wrap">
       <div class="head">
         <h2>Definitions</h2>
