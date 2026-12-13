@@ -16,6 +16,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
   <section class="wrap hero heroB">
     <h1 class="sr-only">Business Data Stack: SOX and ISO compliance with the Assurance suite</h1>
     <figure class="doodle">
+      <button type="button" class="soundbtn" id="doodle-sound" aria-label="Play the video from the start with sound"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Play with sound</button>
       <video id="doodle" src="/video/bob-vs-sally.mp4" poster="/video/bob-vs-sally.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Doodle video: Bob and his team of five struggle to keep SOX and ISO compliance up to date while fighting breach attempts. Sally runs the Assurance suite alone and is always audit-ready."></video>
     </figure>
     <div class="heroB-text">
@@ -127,6 +128,10 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
   if (v) {
     const seen = new Set<number>();
     v.addEventListener('timeupdate', () => { if (!v.duration) return; for (const q of [25, 50, 75, 95]) if (!seen.has(q) && v.currentTime / v.duration * 100 >= q) { seen.add(q); (window as any).bdsTrack?.('doodle_progress', { percent: q }); } });
+    const sb = document.getElementById('doodle-sound') as HTMLButtonElement | null;
+    // Autoplay starts muted (browsers require it). The button restarts it from the top with sound and stops the loop.
+    sb?.addEventListener('click', () => { v.muted = false; v.loop = false; v.currentTime = 0; void v.play(); sb.hidden = true; (window as any).bdsTrack?.('doodle_sound_on', {}); });
+    v.addEventListener('volumechange', () => { if (!v.muted && sb) { sb.hidden = true; v.loop = false; } });
     v.addEventListener('volumechange', () => (window as any).bdsTrack?.('doodle_unmute', { muted: v.muted }), { once: true });
   }
 </script>
@@ -136,7 +141,10 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     if (m[h]) location.replace(m[h]); })();
 </script>
 <style>
-  .doodle { margin: 0; }
+  .doodle { margin: 0; position: relative; }
+  .soundbtn { position: absolute; z-index: 2; right: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 650; font-size: 15px; cursor: pointer; box-shadow: 0 8px 24px rgba(11,27,51,.25); }
+  .soundbtn:hover { background: var(--accent); }
+  .soundbtn[hidden] { display: none; }
   .doodle video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--line); background: #fffdf8; box-shadow: 0 24px 60px rgba(11,27,51,.10); }
   .heroB { padding-top: 32px; }
   .heroB-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
