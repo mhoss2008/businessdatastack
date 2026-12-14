@@ -4,13 +4,14 @@ import ReviewBand from '../components/ReviewBand.astro';
 import { SERVICES } from '../data/site-data';
 import { PRODUCTS } from '../data/products';
 const related: Record<string, string[]> = {
+  'ai-enablement': ['teams-assistant', 'modern-ap'],
   erp: ['three-day-close', 'modern-ap'],
   salesforce: ['continuous-controls-monitoring', 'revenue-assurance', 'automated-contracts'],
   data: ['revenue-assurance', 'workforce-analytics'],
   automation: ['teams-assistant', 'modern-ap', 'automated-contracts'],
 };
 ---
-<Base title="Consulting" description="ERP modernization, Salesforce and CRM, data and analytics, and AI and workflow automation consulting from Business Data Stack.">
+<Base title="Consulting" description="AI Enablement days, ERP modernization, Salesforce and CRM, data and analytics, and AI and workflow automation consulting from Business Data Stack.">
   <section class="wrap hero">
     <h1>Consulting for the systems you already own.</h1>
     <p class="lede" style="margin-top:18px">When the fix is a project rather than a product, we design it, build it with your team and hand it over documented. Most engagements start with a free architecture review.</p>
@@ -22,13 +23,14 @@ const related: Record<string, string[]> = {
       <div class="wrap svc">
         <div class="lead">
           <span class="mono">Service {i + 1} of {SERVICES.length}</span>
-          <h2>{s.name}</h2>
+          <h2>{s.name}{s.badge && <span class="chip product badge">{s.badge}</span>}</h2>
           <p class="lede">{s.intro}</p>
           <h3>Signs you need it</h3>
           <ul class="signs">{s.signs.map((x) => <li><span class="flag">{x}</span></li>)}</ul>
+          {s.page && <div class="actions" style="margin-top:22px"><a class="btn" href={s.page} data-cta={`consulting-${s.id}`}>See how the day runs</a></div>}
         </div>
         <div class="card">
-          <h3>What we do</h3>
+          <h3>{s.page ? 'The day' : 'What we do'}</h3>
           <ul class="work">{s.work.map((w) => <li>{w}</li>)}</ul>
           <h3 style="margin-top:20px">Related products</h3>
           <div class="rel">{related[s.id].map((slug) => { const p = PRODUCTS.find((x) => x.slug === slug)!; return <a class="link" href={`/products/${p.slug}/`}>{p.name} →</a>; })}</div>
@@ -52,5 +54,6 @@ const related: Record<string, string[]> = {
   .svc .card { flex: 1 1 380px; }
   .signs { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .work { margin: 8px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+  .badge { font-size: 13px; vertical-align: middle; margin-left: 12px; }
   .rel { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 </style>

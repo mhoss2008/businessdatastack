@@ -3,14 +3,14 @@ import { SITE } from '../config';
 import { PRODUCTS } from '../data/products';
 
 interface Props {
-  kind: 'review' | 'product' | 'contact';
+  kind: 'review' | 'product' | 'contact' | 'enablement';
   product?: string;
   id?: string;
   submitLabel?: string;
   dark?: boolean;
 }
 const { kind, product = '', id = `form-${kind}`, submitLabel, dark = true } = Astro.props;
-const label = submitLabel ?? (kind === 'review' ? 'Request my free review' : kind === 'product' ? 'Send request' : 'Send message');
+const label = submitLabel ?? (kind === 'enablement' ? 'Request a date' : kind === 'review' ? 'Request my free review' : kind === 'product' ? 'Send request' : 'Send message');
 const sizes = ['1–50', '51–200', '201–1,000', '1,001–5,000', '5,000+'];
 ---
 <div class:list={[dark && 'form-card']}>
@@ -20,7 +20,7 @@ const sizes = ['1–50', '51–200', '201–1,000', '1,001–5,000', '5,000+'];
       <label>Name<input name="first_name" autocomplete="name" required></label>
       <label>Business email<input name="email" type="email" autocomplete="email" required></label>
       <label>Company<input name="company" autocomplete="organization"></label>
-      <label>Topic<select name="topic"><option>General question</option><option>Architecture review</option><option>Products and early access</option><option>Consulting project</option><option>Partnership</option><option>Billing or vendor</option></select></label>
+      <label>Topic<select name="topic"><option>General question</option><option>Architecture review</option><option>Products and early access</option><option>AI Enablement day</option><option>Consulting project</option><option>Partnership</option><option>Billing or vendor</option></select></label>
       <label class="full">Message<textarea name="challenge" required></textarea></label>
     </>
   ) : (
@@ -31,7 +31,14 @@ const sizes = ['1–50', '51–200', '201–1,000', '1,001–5,000', '5,000+'];
       <label>Company<input name="company" autocomplete="organization" required></label>
       <label>Job title<input name="job_title" autocomplete="organization-title"></label>
       <label>Company size<select name="company_size"><option value="">Select</option>{sizes.map((s) => <option>{s}</option>)}</select></label>
-      {kind === 'review' ? (
+      {kind === 'enablement' ? (
+        <>
+          <input type="hidden" name="topic" value="AI Enablement day">
+          <label>I'd like to<select name="request"><option>Book a date</option><option>Get pricing</option><option>Talk it through first</option></select></label>
+          <label>Office location<input name="location" placeholder="City"></label>
+          <label class="full">AI and automation tools you already have<input name="systems" placeholder="e.g. Microsoft 365 Copilot, ChatGPT, Claude, Power Automate"></label>
+        </>
+      ) : kind === 'review' ? (
         <label class="full">Main systems<input name="systems" placeholder="e.g. NetSuite, Salesforce, ADP, Entra"></label>
       ) : (
         <>
@@ -39,7 +46,7 @@ const sizes = ['1–50', '51–200', '201–1,000', '1,001–5,000', '5,000+'];
           <label>I'd like to<select name="request"><option>Request early access</option><option>Schedule a demo</option><option>Become a pilot customer</option></select></label>
         </>
       )}
-      <label class="full">{kind === 'review' ? 'What should we look at first?' : 'Primary business challenge'}<textarea name="challenge"></textarea></label>
+      <label class="full">{kind === 'enablement' ? 'Which team would take part, and what slows them down?' : kind === 'review' ? 'What should we look at first?' : 'Primary business challenge'}<textarea name="challenge"></textarea></label>
       {kind === 'product' && <label class="full check"><input type="checkbox" name="pilot" value="yes">I'm interested in a pilot program</label>}
     </>
   )}
@@ -89,7 +96,7 @@ const sizes = ['1–50', '51–200', '201–1,000', '1,001–5,000', '5,000+'];
         return;
       }
       // No endpoint configured yet: hand off to the visitor's email app.
-      const subject = { review: 'Free architecture review request', product: `Product interest: ${data.product || ''}`, contact: `Website question: ${data.topic || ''}` }[f.dataset.lead!] || 'Website enquiry';
+      const subject = { enablement: 'AI Enablement day request', review: 'Free architecture review request', product: `Product interest: ${data.product || ''}`, contact: `Website question: ${data.topic || ''}` }[f.dataset.lead!] || 'Website enquiry';
       const body = Object.entries(data).filter(([k, v]) => k !== 'website' && v).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`).join('\n');
       (window as any).bdsTrack?.('generate_lead', { form: f.dataset.lead, product: data.product || '', method: 'mailto' });
       location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

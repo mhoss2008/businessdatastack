@@ -44,7 +44,12 @@ export const FIXES: { finding: string; fix: string; href: string; kind: 'Product
   { finding: 'Staff re-key data between systems', fix: 'AI and workflow automation', href: '/consulting/#automation', kind: 'Consulting' },
 ];
 
-export const SERVICES = [
+export const SERVICES: { id: string; name: string; short: string; intro: string; work: string[]; signs: string[]; page?: string; badge?: string }[] = [
+  { id: 'ai-enablement', name: 'AI Enablement', badge: 'Full day · On site', page: '/consulting/ai-enablement/',
+    short: 'One day on site with one team: map how they work, then build two working AI solutions with them.',
+    intro: 'A full day at your office with one team. In the morning we map how they work today and where it hurts, then decide what to fix with the tools you already pay for. In the afternoon we build two working solutions with them.',
+    work: ['Morning: map one group’s current process and pain points', 'Brainstorm solutions with the tools you already have', 'Afternoon: two build sessions, side by side with your team', 'Two working solutions by the end of the day', 'A write-up of the process map, the solutions and what to build next'],
+    signs: ['People are curious about AI but don’t know where to start', 'You pay for Copilot or ChatGPT licenses that few people use well', 'Teams lose hours to copy-paste, summaries and status updates'] },
   { id: 'erp', name: 'ERP modernization',
     short: 'Selection, migration and process redesign on Acumatica and NetSuite.',
     intro: 'When the ERP no longer matches how the business runs, every month-end, upgrade and new hire costs more than it should.',

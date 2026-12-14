@@ -10,7 +10,7 @@ const COLUMNS = [
   'company_size', 'systems', 'topic', 'challenge', 'pilot', 'page',
   'ft_source', 'ft_medium', 'ft_campaign', 'ft_term', 'ft_content', 'ft_click_id', 'ft_referrer', 'ft_landing', 'ft_at',
   'lt_source', 'lt_medium', 'lt_campaign', 'lt_click_id', 'lt_referrer', 'lt_landing',
-  'pages_this_visit', 'seconds_on_form', 'status',
+  'pages_this_visit', 'seconds_on_form', 'status', 'location',
 ];
 
 function doPost(e) {
@@ -34,7 +34,7 @@ function doPost(e) {
       ft_source: fp.utm_source, ft_medium: fp.utm_medium, ft_campaign: fp.utm_campaign, ft_term: fp.utm_term, ft_content: fp.utm_content,
       ft_click_id: click(fp), ft_referrer: ft.referrer, ft_landing: ft.landing, ft_at: ft.at,
       lt_source: lp.utm_source, lt_medium: lp.utm_medium, lt_campaign: lp.utm_campaign, lt_click_id: click(lp), lt_referrer: lt.referrer, lt_landing: lt.landing,
-      pages_this_visit: (d.pages_this_visit || []).join(' > '), seconds_on_form: d.seconds_on_form, status: 'New',
+      pages_this_visit: (d.pages_this_visit || []).join(' > '), seconds_on_form: d.seconds_on_form, status: 'New', location: d.location,
     };
     const sh = sheet_();
     sh.appendRow(COLUMNS.map((c) => clean_(row[c])));

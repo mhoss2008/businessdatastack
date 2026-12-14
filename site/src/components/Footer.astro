@@ -17,7 +17,7 @@ import { SERVICES } from '../data/site-data';
     </nav>
     <nav aria-label="Consulting">
       <h2>Consulting</h2>
-      {SERVICES.map((s) => <a href={`/consulting/#${s.id}`}>{s.name}</a>)}
+      {SERVICES.map((s) => <a href={s.page ?? `/consulting/#${s.id}`}>{s.name}</a>)}
     </nav>
     <nav aria-label="Company">
       <h2>Company</h2>

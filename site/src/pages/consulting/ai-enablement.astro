@@ -1,0 +1,144 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE } from '../../config';
+
+const day = [
+  { t: '9:00', h: 'Map the work', part: 'Morning', d: 'We pick one group and walk through how they work today, step by step, with real examples on screen. We mark every pain point, hand-off, re-keyed field and wait.' },
+  { t: '10:30', h: 'Break', part: 'Morning', d: '', brk: true },
+  { t: '10:45', h: 'Brainstorm solutions', part: 'Morning', d: 'Together we list what could be automated or assisted, starting with the tools you already pay for. We pick the two ideas that save the most time and can be built today.' },
+  { t: '12:00', h: 'Lunch', part: 'Midday', d: '', brk: true },
+  { t: '12:45', h: 'Build session 1', part: 'Afternoon', d: 'We build the first solution in your environment, alongside the people who will use it, and test it on real work.' },
+  { t: '2:30', h: 'Build session 2', part: 'Afternoon', d: 'We build and test the second solution the same way.' },
+  { t: '4:15', h: 'Show and hand over', part: 'Afternoon', d: 'The team demos both solutions. We go over how to run them, who owns them, and what to build next.' },
+];
+const tools = ['Microsoft 365 Copilot', 'Copilot Studio', 'Power Automate', 'Microsoft Teams', 'ChatGPT', 'Claude', 'Google Workspace', 'Salesforce', 'NetSuite', 'Acumatica'];
+const ideas = [
+  ['Inbox triage', 'Read incoming requests, invoices or orders, pull out the key fields and route them, with a person approving.'],
+  ['Report drafting', 'Turn the weekly export into a written summary and a short list of exceptions to look at.'],
+  ['Approvals in Teams', 'Replace an email approval chain with a Teams card that records who approved what and when.'],
+  ['Meeting follow-up', 'Turn notes or transcripts into tasks, owners and dates in the tool the team already uses.'],
+  ['Standard replies', 'Draft answers to common customer or vendor questions from your own policies and past answers.'],
+  ['Data clean-up', 'Find duplicates, gaps and mismatches between two systems, and prepare the fix for review.'],
+];
+const faq = [
+  { q: 'How do you choose the group?', a: 'Pick a team of three to eight people with a repetitive process that matters, such as AP, customer service, sales operations or project accounting. We help you decide on a short call before the day.' },
+  { q: 'Will we really have two working solutions by the end of the day?', a: 'That is the goal, and we scope the morning so it is realistic. Each solution is used on real examples before we leave. If an idea needs more than an afternoon, we build a working first version and write down what is left.' },
+  { q: 'Which tools do you use?', a: 'The ones you already have whenever possible: Microsoft 365 and Copilot, Power Automate, Teams, ChatGPT or Claude, Google Workspace, and your ERP and CRM. If a solution would need something new, we say so and explain why.' },
+  { q: 'What do you need from us?', a: 'A room with a screen for the day, the team for the whole session, a manager who can make decisions, and someone with admin rights to the tools so we can build in your environment.' },
+  { q: 'What about our data?', a: 'We build inside your own accounts and tenant, under your existing security settings. We don’t copy your data elsewhere, and we are happy to sign your NDA beforehand.' },
+  { q: 'What happens afterwards?', a: 'Within a few business days you get a write-up: the process map, the ideas list, how each solution works and who owns it, and what to build next. If you want help with the next round, we can talk about that separately.' },
+];
+---
+<Base title="AI Enablement: one day, two working solutions" description="A full day on site: we map one team's process and pain points, brainstorm what your current tools can do, then build two working AI solutions with the team by the end of the day.">
+  <section class="wrap hero split">
+    <div>
+      <span class="chip product">Consulting · Full day · On site</span>
+      <h1 style="margin:16px 0 18px">AI Enablement: one day, two working solutions.</h1>
+      <p class="lede">We spend a day at your office with one team. In the morning we map how they work and where it hurts. In the afternoon we build two solutions with them, using the tools you already have, and they leave using them.</p>
+      <div class="actions" style="margin-top:22px">
+        <a class="btn" href="#request" data-cta="enablement-hero">Book an AI Enablement day</a>
+        <a class="btn ghost" href="#day" data-cta="enablement-agenda">See how the day runs</a>
+      </div>
+    </div>
+    <aside class="dayard" aria-label="The day at a glance">
+      <div class="half am"><span class="mono">Morning</span><b>Map and decide</b><ol><li>Map one group’s process and pain points</li><li>Break</li><li>Brainstorm what your current tools can do</li></ol></div>
+      <div class="half pm"><span class="mono">Afternoon</span><b>Build</b><ol><li>Build session 1</li><li>Build session 2</li><li>Show and hand over</li></ol></div>
+      <div class="out"><span>End of the day</span><b>2 working solutions</b></div>
+    </aside>
+  </section>
+
+  <section class="section band" id="day">
+    <div class="wrap">
+      <div class="head"><h2>How the day runs</h2><p>Times are a guide; we fit the day around your schedule.</p></div>
+      <ol class="timeline">
+        {day.map((s) => (
+          <li class:list={[s.brk && 'brk']}>
+            <span class="time mono">{s.t}</span>
+            <div><span class="part mono">{s.part}</span><h3>{s.h}</h3>{s.d && <p>{s.d}</p>}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>What you leave with</h2>
+        <ul class="gets">
+          <li><b>Two working solutions.</b> Built in your tools and used on real work before we leave.</li>
+          <li><b>A process map.</b> How the team works today, with every pain point and hand-off marked.</li>
+          <li><b>A ranked list of ideas.</b> What else to automate, and which ideas your current tools can handle.</li>
+          <li><b>A team that has done it.</b> The people who use the solutions helped build them, so they can change them.</li>
+          <li><b>A short write-up.</b> How each solution works, who owns it and what to build next.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who should be in the room</h2>
+        <ul class="gets">
+          <li>The team that does the work, usually three to eight people.</li>
+          <li>Their manager, so decisions can be made on the day.</li>
+          <li>Someone with admin rights to the tools, so we can build in your environment.</li>
+        </ul>
+        <h3 style="margin-top:28px">We start with what you already have</h3>
+        <div class="tools">{tools.map((t) => <span class="chip">{t}</span>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="head"><h2>The kind of thing teams build</h2><p>Examples of solutions that fit in one build session. Yours come from the morning’s map.</p></div>
+      <div class="ideas">{ideas.map(([h, d]) => <div class="idea"><h3>{h}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section" id="request">
+    <div class="wrap split">
+      <div>
+        <h2 style="margin-bottom:12px">Book an AI Enablement day</h2>
+        <p class="lede">Tell us which team you have in mind and what slows them down. We reply within one business day to set up a short planning call and pick a date.</p>
+        <p class="muted">Prefer email? Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        <p class="muted">Not sure AI is the answer yet? Start with the <a href="/review/">free half-day architecture review</a>.</p>
+      </div>
+      <LeadForm kind="enablement" id="enablement-form" />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap"><div class="head"><h2>Questions</h2></div><Faq items={faq} /></div>
+  </section>
+</Base>
+<style>
+  .hero { padding-block: 56px 80px; align-items: center; }
+  .dayard { flex: 1 1 420px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .half { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 18px 48px rgba(11,27,51,.08); border-top: 4px solid var(--accent); }
+  .half.pm { border-top-color: #7C3AED; }
+  .half b { display: block; font-size: 19px; color: var(--ink); margin: 4px 0 10px; }
+  .half ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 14.5px; }
+  .out { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--ink); color: #fff; border-radius: 14px; padding: 16px 20px; }
+  .out span { opacity: .8; } .out b { font-size: 20px; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 860px; }
+  .timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); position: relative; }
+  .timeline li:first-child { border-top: 0; }
+  .timeline .time { font-size: 15px; font-weight: 700; color: var(--accent); padding-top: 2px; }
+  .timeline .part { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .timeline h3 { margin: 2px 0 6px; }
+  .timeline p { margin: 0; max-width: 640px; }
+  .timeline li.brk { padding: 10px 0; }
+  .timeline li.brk h3 { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .timeline li.brk .part { display: none; }
+  .timeline li.brk .time { color: var(--muted); font-weight: 600; }
+  .gets { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .gets li { padding-left: 30px; position: relative; }
+  .gets li::before { content: ''; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 5px #DBEAFE; }
+  .gets b { color: var(--ink); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px; }
+  .idea { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .idea h3 { margin: 0 0 6px; }
+  .idea p { margin: 0; font-size: 15px; }
+  @media (max-width: 560px) { .dayard { grid-template-columns: 1fr; } .timeline li { grid-template-columns: 56px 1fr; gap: 12px; } }
+</style>
